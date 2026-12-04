@@ -1,0 +1,40 @@
+# Dependencies
+node_modules/
+
+# Next.js / build outputs
+.next/
+out/
+build/
+dist/
+coverage/
+.turbo/
+.vercel/
+*.tsbuildinfo
+next-env.d.ts
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Local project docs & AI agent configuration
+docs/
+AGENTS.md
+Agent.md
+.agents/
+.agent/
+skills-lock.json
