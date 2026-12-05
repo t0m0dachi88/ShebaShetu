@@ -82,7 +82,7 @@ export default function HospitalVerificationPage() {
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
           <div className="space-y-1.5">
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="text-xs font-bold text-[var(--color-muted)] tabular-nums">
+              <span className="text-xs font-bold text-[var(--color-muted)] tabular-nums whitespace-nowrap shrink-0">
                 {req.referenceCode}
               </span>
               <StatusBadge tone={isVerified ? "success" : "warning"}>
@@ -240,7 +240,6 @@ export default function HospitalVerificationPage() {
                       </span>
                     </div>
                     <StatusBadge tone="warning">
-                      <Clock className="w-3.5 h-3.5" aria-hidden="true" />
                       {t(
                         `${remaining} days remaining`,
                         `${remaining} দিন বাকি`

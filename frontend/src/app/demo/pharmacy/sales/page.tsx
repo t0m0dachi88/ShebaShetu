@@ -484,22 +484,22 @@ export default function PharmacySalesPage() {
               <tbody className="divide-y divide-[var(--border-default)]">
                 {filteredSales.map((sale) => (
                   <tr key={sale.id} className="hover:bg-[var(--neutral-50)]">
-                    <td className="py-3 pr-4 font-bold text-[var(--color-primary)] tabular-nums">
+                    <td className="py-3 pr-4 font-bold text-[var(--color-primary)] tabular-nums whitespace-nowrap">
                       {sale.id}
                     </td>
                     <td className="py-3 px-3 font-bold text-[var(--color-heading)]">
                       {sale.medicineName}
                     </td>
-                    <td className="py-3 px-3 text-right font-bold tabular-nums">
+                    <td className="py-3 px-3 text-right font-bold tabular-nums whitespace-nowrap">
                       {sale.quantity}
                     </td>
-                    <td className="py-3 px-3 text-right tabular-nums">
+                    <td className="py-3 px-3 text-right tabular-nums whitespace-nowrap">
                       {formatBDT(sale.unitPrice)}
                     </td>
-                    <td className="py-3 px-3 text-right font-bold text-[var(--color-heading)] tabular-nums">
+                    <td className="py-3 px-3 text-right font-bold text-[var(--color-heading)] tabular-nums whitespace-nowrap">
                       {formatBDT(sale.totalAmount)}
                     </td>
-                    <td className="py-3 px-3">
+                    <td className="py-3 px-3 whitespace-nowrap">
                       <StatusBadge
                         tone={
                           sale.channel === "shebasetu_pickup" ? "teal" : "info"

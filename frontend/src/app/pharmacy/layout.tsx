@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -64,6 +64,10 @@ export default function DedicatedPharmacyLayout({
 }) {
   const pathname = usePathname();
   const { state } = useDemo();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
 
   const activePharmacy =
     state.pharmacies.find((p) => p.id === state.activePharmacyId) ??

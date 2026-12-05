@@ -105,7 +105,18 @@ export function AccountMenu() {
                       onClick={() => {
                         setOpen(false);
                         const res = loginAsAccount(acc.id);
-                        if (res.ok) router.push(res.redirectTo);
+                        if (res.ok) {
+                          try {
+                            window.sessionStorage.setItem(
+                              "shebasetu_role_redirect",
+                              res.redirectTo
+                            );
+                          } catch {
+                            // Ignore storage errors
+                          }
+                          window.scrollTo(0, 0);
+                          router.push(res.redirectTo);
+                        }
                       }}
                       className={cn(
                         "w-full text-left px-2.5 py-2 rounded-[9px] text-xs transition-colors",

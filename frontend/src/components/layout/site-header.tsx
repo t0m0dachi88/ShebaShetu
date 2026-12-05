@@ -31,6 +31,7 @@ export function SiteHeader() {
 
   useEffect(() => {
     setMobileOpen(false);
+    window.scrollTo(0, 0);
   }, [pathname]);
 
   useEffect(() => {

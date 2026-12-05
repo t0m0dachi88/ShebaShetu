@@ -320,27 +320,27 @@ function PharmacyInventoryContent() {
                             {item.genericName} · {item.packLabel}
                           </p>
                         </td>
-                        <td className="py-3.5 px-3 tabular-nums">
-                          <p className="font-medium text-[var(--color-heading)]">
+                        <td className="py-3.5 px-3 tabular-nums whitespace-nowrap">
+                          <p className="font-medium text-[var(--color-heading)] whitespace-nowrap">
                             {item.sku}
                           </p>
-                          <p className="text-xs text-[var(--color-muted)]">
+                          <p className="text-xs text-[var(--color-muted)] whitespace-nowrap">
                             Batch {item.batchNumber}
                           </p>
                         </td>
-                        <td className="py-3.5 px-3 text-right font-semibold text-[var(--color-heading)] tabular-nums">
+                        <td className="py-3.5 px-3 text-right font-semibold text-[var(--color-heading)] tabular-nums whitespace-nowrap">
                           {formatBDT(item.price)}
                         </td>
-                        <td className="py-3.5 px-3 text-right font-extrabold text-[var(--color-primary)] tabular-nums">
+                        <td className="py-3.5 px-3 text-right font-extrabold text-[var(--color-primary)] tabular-nums whitespace-nowrap">
                           {item.availableStock}
                         </td>
-                        <td className="py-3.5 px-3 text-right font-bold text-[var(--status-warning-fg)] tabular-nums">
+                        <td className="py-3.5 px-3 text-right font-bold text-[var(--status-warning-fg)] tabular-nums whitespace-nowrap">
                           {item.reservedStock}
                         </td>
-                        <td className="py-3.5 px-3 text-right font-bold text-[var(--color-heading)] tabular-nums">
+                        <td className="py-3.5 px-3 text-right font-bold text-[var(--color-heading)] tabular-nums whitespace-nowrap">
                           {item.physicalStock}
                         </td>
-                        <td className="py-3.5 px-3 space-y-1">
+                        <td className="py-3.5 px-3 space-y-1 whitespace-nowrap">
                           <div>
                             {status === "in_stock" ? (
                               <StatusBadge tone="success">In Stock</StatusBadge>
@@ -353,7 +353,7 @@ function PharmacyInventoryContent() {
                             )}
                           </div>
                           <p
-                            className={`text-[11px] tabular-nums ${
+                            className={`text-[11px] tabular-nums whitespace-nowrap ${
                               expSoon
                                 ? "font-bold text-[var(--status-warning-fg)]"
                                 : "text-[var(--color-muted)]"
@@ -363,7 +363,7 @@ function PharmacyInventoryContent() {
                             {expSoon ? " (≤90d)" : ""}
                           </p>
                         </td>
-                        <td className="py-3.5 pl-3 text-right">
+                        <td className="py-3.5 pl-3 text-right whitespace-nowrap">
                           <SecondaryButton
                             size="sm"
                             onClick={() => openAdjustModal(item)}
@@ -530,11 +530,15 @@ function PharmacyInventoryContent() {
                               Ambiguity Verified by Staff
                             </StatusBadge>
                           ) : (
-                            <StatusBadge tone="warning">
-                              <AlertTriangle
-                                className="w-3.5 h-3.5"
-                                aria-hidden="true"
-                              />
+                            <StatusBadge
+                              tone="warning"
+                              icon={
+                                <AlertTriangle
+                                  className="w-3.5 h-3.5 shrink-0"
+                                  aria-hidden="true"
+                                />
+                              }
+                            >
                               Flagged · Needs Human Review
                             </StatusBadge>
                           )

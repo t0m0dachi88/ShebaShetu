@@ -69,6 +69,14 @@ type StockSourceFilter = "all" | "digital" | "manual";
 
 const cleanArea = (area: string) => area.replace(/\s*\(Illustrative\)/, "");
 
+function compactPackSize(packLabel: string): string {
+  const countMatch = packLabel.match(/(\d+)\s*(tablets?|capsules?|sachets?)/i);
+  if (countMatch) return `${countMatch[1]}s`;
+  const mlMatch = packLabel.match(/(\d+\s*ml)/i);
+  if (mlMatch) return mlMatch[1].replace(/\s+/g, "");
+  return packLabel;
+}
+
 function AvailabilityLine({ avail }: { avail: Availability }) {
   let tone: "success" | "warning" | "danger" | "neutral" = "neutral";
   let text = "";
@@ -434,18 +442,48 @@ function PatientMedicinesInner() {
     }
   };
 
+  const trimmedQuery = query.trim();
+  const smartRequestSubject =
+    trimmedQuery || t("your medicine", "আপনার কাঙ্ক্ষিত ওষুধ");
+
+  const showProminentSmartRequest =
+    !rxBundle &&
+    (stockSource === "manual" ||
+      results.length === 0 ||
+      quickMedicineCards.length === 0 ||
+      (trimmedQuery.length > 0 &&
+        (quickMedicineCards.length <= 2 ||
+          quickMedicineCards.some(
+            (c) =>
+              c.topRow.avail.kind !== "in_stock" &&
+              c.topRow.avail.kind !== "manual_confirmed"
+          ))));
+
   const handleSmartRequestBroadcast = () => {
-    const targetMed = medicine ?? state.catalogue[0];
-    if (!targetMed) return;
     const onboardingPharmacies = state.pharmacies.filter(
       (p) => p.inventoryMode === "manual_transition"
     );
+    const matchedMed = trimmedQuery
+      ? results[0] ?? null
+      : null;
+
+    if (!matchedMed) {
+      pushToast(
+        `SmartRequest broadcast to ${Math.max(
+          1,
+          onboardingPharmacies.length
+        )} nearby onboarding pharmacy counter(s) in ${area} for “${smartRequestSubject}”.`,
+        "info"
+      );
+      return;
+    }
+
     let sentCount = 0;
     for (const pharma of onboardingPharmacies) {
       const res = submitManualCheck({
         customerName: user?.name,
         pharmacyId: pharma.id,
-        medicineId: targetMed.id,
+        medicineId: matchedMed.id,
         requestedQuantity: 1,
         requestType: "smart_request",
       });
@@ -453,7 +491,7 @@ function PatientMedicinesInner() {
     }
     if (sentCount === 0) {
       pushToast(
-        `SmartRequest already active for ${targetMed.name} across nearby onboarding pharmacies.`,
+        `SmartRequest already active for ${matchedMed.name} across nearby onboarding pharmacies.`,
         "info"
       );
     }
@@ -863,6 +901,9 @@ function PatientMedicinesInner() {
               const { pharmacy, avail } = topRow;
               const canReserve =
                 avail.kind === "in_stock" || avail.kind === "manual_confirmed";
+              const displayPrice = canReserve
+                ? avail.price
+                : med.indicativePriceBDT;
 
               return (
                 <article
@@ -870,109 +911,125 @@ function PatientMedicinesInner() {
                   className="ss-glass-card rounded-[18px] p-5 flex flex-col justify-between gap-4"
                 >
                   <div className="space-y-3">
-                    <div className="flex items-start justify-between gap-2.5">
+                    {/* Top Row: Medicine Name + Prominent Price */}
+                    <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
-                        <h2 className="text-base font-bold text-[var(--color-heading)] leading-snug">
+                        <h2 className="text-base font-bold text-[var(--color-heading)] leading-snug truncate">
                           {med.name}
                         </h2>
-                        <p className="text-xs font-semibold text-[var(--color-primary)] mt-0.5">
-                          {med.genericName} · {med.packLabel}
+                        <p className="text-xs text-[var(--color-muted)] mt-0.5 truncate">
+                          {med.genericName}
                         </p>
                       </div>
 
-                      {avail.kind === "in_stock" ? (
-                        <StatusBadge tone={avail.low ? "warning" : "success"}>
-                          {avail.low ? "Low Stock" : "Digital Stock"}
-                        </StatusBadge>
-                      ) : avail.kind === "manual_confirmed" ? (
-                        <StatusBadge tone="warning">Manual Confirmed</StatusBadge>
-                      ) : avail.kind === "manual_pending" ? (
-                        <StatusBadge tone="info">Checking Shelf</StatusBadge>
-                      ) : (
-                        <StatusBadge tone="neutral">Shelf Check</StatusBadge>
-                      )}
+                      <div className="text-right shrink-0">
+                        <p className="text-base font-extrabold text-[var(--color-primary)] tabular-nums whitespace-nowrap">
+                          {formatBDT(displayPrice)}
+                        </p>
+                        {!canReserve ? (
+                          <p className="text-[10px] text-[var(--color-muted)] whitespace-nowrap">
+                            MRP est.
+                          </p>
+                        ) : null}
+                      </div>
                     </div>
 
-                    <div className="ss-recessed rounded-[12px] p-3 space-y-1">
-                      <p className="text-xs font-bold text-[var(--color-heading)] flex items-center gap-1.5">
-                        <span className="truncate">{pharmacy.name}</span>
-                        {pharmacy.verificationStatus === "verified" ? (
-                          <ShieldCheck
-                            className="w-3.5 h-3.5 text-[var(--color-primary)] shrink-0"
-                            aria-hidden="true"
-                          />
-                        ) : null}
-                        <span className="text-[var(--color-muted)] font-medium shrink-0">
-                          ({pharmacy.distanceKm} km)
-                        </span>
-                      </p>
+                    {/* Pharmacy + Consolidated Single Metadata Row */}
+                    <div className="pt-2.5 border-t border-[var(--border-default)] space-y-1.5">
+                      <div className="flex items-center justify-between gap-2">
+                        <p className="text-xs font-semibold text-[var(--color-heading)] flex items-center gap-1 min-w-0">
+                          <span className="truncate">{pharmacy.name}</span>
+                          {pharmacy.verificationStatus === "verified" ? (
+                            <ShieldCheck
+                              className="w-3.5 h-3.5 text-[var(--color-primary)] shrink-0"
+                              aria-hidden="true"
+                            />
+                          ) : null}
+                        </p>
 
-                      {canReserve ? (
-                        <p className="text-xs text-[var(--color-body)]">
-                          Available:{" "}
-                          <strong className="text-[var(--color-heading)] tabular-nums">
-                            {avail.qty} packs
-                          </strong>{" "}
-                          · Price:{" "}
-                          <strong className="text-[var(--color-primary)] tabular-nums">
-                            {formatBDT(avail.price)}
-                          </strong>
+                        {avail.kind === "in_stock" ? (
+                          <StatusBadge tone={avail.low ? "warning" : "success"}>
+                            {avail.low ? "Low Stock" : "Digital"}
+                          </StatusBadge>
+                        ) : avail.kind === "manual_confirmed" ? (
+                          <StatusBadge tone="warning">Manual</StatusBadge>
+                        ) : avail.kind === "manual_pending" ? (
+                          <StatusBadge tone="info">Checking</StatusBadge>
+                        ) : (
+                          <StatusBadge tone="neutral">Ask Shelf</StatusBadge>
+                        )}
+                      </div>
+
+                      <div className="flex items-center justify-between gap-2 text-xs text-[var(--color-muted)] tabular-nums">
+                        <p className="flex flex-wrap items-center gap-1.5">
+                          <span className="whitespace-nowrap">
+                            {compactPackSize(med.packLabel)}
+                          </span>
+                          <span aria-hidden="true">·</span>
+                          <span className="whitespace-nowrap">
+                            {pharmacy.distanceKm} km
+                          </span>
+                          <span aria-hidden="true">·</span>
+                          <span
+                            className={cn(
+                              "whitespace-nowrap",
+                              canReserve &&
+                                "font-semibold text-[var(--color-heading)]"
+                            )}
+                          >
+                            {canReserve
+                              ? `${avail.qty} packs`
+                              : "Unconfirmed"}
+                          </span>
                         </p>
-                      ) : (
-                        <p className="text-xs text-[var(--color-muted)]">
-                          Indicative MRP {formatBDT(med.indicativePriceBDT)} ·
-                          Ask staff to check physical shelf
-                        </p>
-                      )}
+
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setSelectedId(med.id);
+                            setViewMode("compare");
+                          }}
+                          className="text-[11px] font-semibold text-[var(--color-primary)] hover:underline whitespace-nowrap shrink-0"
+                        >
+                          {t(
+                            `All ${totalPharmacies} stores`,
+                            `সব ${totalPharmacies}টি দোকান`
+                          )}
+                        </button>
+                      </div>
                     </div>
                   </div>
 
-                  <div className="space-y-2">
-                    {canReserve ? (
-                      <PrimaryButton
-                        size="md"
-                        className="w-full"
-                        onClick={() => {
-                          setSelectedId(med.id);
-                          setReserveTarget({ medicine: med, row: topRow });
-                          setReserveQty(1);
-                          setReservedId(null);
-                        }}
-                      >
-                        {t(
-                          "Reserve for In-Person Pickup",
-                          "সরাসরি সংগ্রহের জন্য রিজার্ভ করুন"
-                        )}
-                      </PrimaryButton>
-                    ) : (
-                      <SecondaryButton
-                        size="md"
-                        className="w-full"
-                        onClick={() => {
-                          setSelectedId(med.id);
-                          setAskTarget({ medicine: med, pharmacy });
-                          setAskQty(1);
-                          setAskSentId(null);
-                        }}
-                      >
-                        {t("Request Manual Shelf Check", "ম্যানুয়াল স্টক যাচাই")}
-                      </SecondaryButton>
-                    )}
-
-                    <button
-                      type="button"
+                  {canReserve ? (
+                    <PrimaryButton
+                      size="md"
+                      className="w-full"
                       onClick={() => {
                         setSelectedId(med.id);
-                        setViewMode("compare");
+                        setReserveTarget({ medicine: med, row: topRow });
+                        setReserveQty(1);
+                        setReservedId(null);
                       }}
-                      className="w-full text-center text-xs font-semibold text-[var(--color-muted)] hover:text-[var(--color-primary)] transition-colors py-1"
                     >
                       {t(
-                        `Compare all ${totalPharmacies} nearby pharmacies →`,
-                        `নিকটস্থ সব (${totalPharmacies}টি) ফার্মেসি তুলনা করুন →`
+                        "Reserve for In-Person Pickup",
+                        "সরাসরি সংগ্রহের জন্য রিজার্ভ করুন"
                       )}
-                    </button>
-                  </div>
+                    </PrimaryButton>
+                  ) : (
+                    <SecondaryButton
+                      size="md"
+                      className="w-full"
+                      onClick={() => {
+                        setSelectedId(med.id);
+                        setAskTarget({ medicine: med, pharmacy });
+                        setAskQty(1);
+                        setAskSentId(null);
+                      }}
+                    >
+                      {t("Request Manual Shelf Check", "ম্যানুয়াল স্টক যাচাই")}
+                    </SecondaryButton>
+                  )}
                 </article>
               );
             })}
@@ -1183,39 +1240,56 @@ function PatientMedicinesInner() {
         </div>
       )}
 
-      {/* SmartRequest Broadcast Banner (Manual Shelf Check for Onboarding Pharmacies) */}
-      <section className="ss-glass-card rounded-[18px] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="space-y-0.5">
-          <h2 className="text-sm sm:text-base font-bold text-[var(--color-heading)]">
-            {t(
-              "Medicine not listed in digital inventory?",
-              "ডিজিটাল তালিকায় কাঙ্ক্ষিত ওষুধ পাচ্ছেন না?"
-            )}
-          </h2>
-          <p className="text-xs sm:text-sm text-[var(--color-body)]">
-            Send a{" "}
-            <strong className="text-[var(--color-primary)]">SmartRequest</strong>{" "}
-            to nearby onboarding pharmacies in{" "}
-            <span className="font-semibold text-[var(--color-heading)]">
-              {area}
-            </span>{" "}
-            to manually verify their physical shelf for{" "}
-            <span className="font-semibold text-[var(--color-heading)]">
-              {medicine?.name ?? "your medicine"}
-            </span>
-            .
-          </p>
-        </div>
+      {/* Conditional SmartRequest Banner — Prominent only when search results are low or unconfirmed */}
+      {showProminentSmartRequest ? (
+        <section className="ss-glass-card rounded-[18px] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-[var(--color-primary)]/40">
+          <div className="space-y-0.5">
+            <h2 className="text-sm sm:text-base font-bold text-[var(--color-heading)]">
+              {t(
+                "Medicine not listed in digital inventory?",
+                "ডিজিটাল তালিকায় কাঙ্ক্ষিত ওষুধ পাচ্ছেন না?"
+              )}
+            </h2>
+            <p className="text-xs sm:text-sm text-[var(--color-body)]">
+              Send a{" "}
+              <strong className="text-[var(--color-primary)]">
+                SmartRequest
+              </strong>{" "}
+              to nearby onboarding pharmacies in{" "}
+              <span className="font-semibold text-[var(--color-heading)]">
+                {area}
+              </span>{" "}
+              to manually verify their physical shelf for{" "}
+              <span className="font-semibold text-[var(--color-heading)]">
+                {smartRequestSubject}
+              </span>
+              .
+            </p>
+          </div>
 
-        <PrimaryButton
-          size="md"
-          onClick={handleSmartRequestBroadcast}
-          className="shrink-0"
-        >
-          <Send className="w-4 h-4" aria-hidden="true" />
-          {t("Send SmartRequest", "স্মার্টরিকোয়েস্ট পাঠান")}
-        </PrimaryButton>
-      </section>
+          <PrimaryButton
+            size="md"
+            onClick={handleSmartRequestBroadcast}
+            className="shrink-0"
+          >
+            <Send className="w-4 h-4" aria-hidden="true" />
+            {t("Send SmartRequest", "স্মার্টরিকোয়েস্ট পাঠান")}
+          </PrimaryButton>
+        </section>
+      ) : !rxBundle ? (
+        <div className="ss-recessed rounded-[14px] px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs text-[var(--color-muted)]">
+          <span>
+            {t(
+              `Need an unlisted strength or brand in ${area}? Ask onboarding pharmacies to check their physical shelf for ${smartRequestSubject}.`,
+              `${area}-এ তালিকাভুক্ত নয় এমন কোনো ওষুধ খুঁজছেন? ম্যানুয়াল শেলফ যাচাইয়ের অনুরোধ পাঠান।`
+            )}
+          </span>
+          <SecondaryButton size="sm" onClick={handleSmartRequestBroadcast}>
+            <Send className="w-3.5 h-3.5" aria-hidden="true" />
+            {t("Send SmartRequest", "স্মার্টরিকোয়েস্ট")}
+          </SecondaryButton>
+        </div>
+      ) : null}
 
       {/* Prescription Image-to-Search Modal */}
       <PrescriptionScannerModal

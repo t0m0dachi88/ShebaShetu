@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -73,6 +73,10 @@ export default function PatientAppLayout({
   ).length;
 
   const isAppHome = pathname === "/app";
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
 
   return (
     <RoleGuard allowedRole="patient">

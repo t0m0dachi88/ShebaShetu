@@ -192,13 +192,15 @@ export function StatusBadge({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold rounded-full border leading-none whitespace-nowrap",
+        "inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold rounded-full border leading-none whitespace-nowrap shrink-0",
         styles[tone],
         className
       )}
     >
       {icon !== undefined ? icon : defaultIcons[tone]}
-      <span>{children}</span>
+      <span className="inline-flex items-center gap-1 whitespace-nowrap">
+        {children}
+      </span>
     </span>
   );
 }

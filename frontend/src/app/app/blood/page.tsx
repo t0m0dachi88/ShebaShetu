@@ -86,68 +86,117 @@ function BloodProgressStepper({
   verified: boolean;
 }) {
   const { t } = useLanguage();
-  const milestones = [
-    { label: t("Submitted", "অনুরোধ জমা"), done: true },
-    { label: t("Hospital verified", "হাসপাতাল যাচাইকৃত"), done: verified },
+  const isDiscoveryRunning = [
+    "Searching",
+    "Responses received",
+    "Coordination underway",
+    "Fulfilled",
+  ].includes(status);
+  const isCoordinating = ["Coordination underway", "Fulfilled"].includes(
+    status
+  );
+  const isFulfilled = status === "Fulfilled";
+
+  const milestones: {
+    key: string;
+    label: string;
+    stepState: "done" | "pending_verification" | "upcoming";
+  }[] = [
     {
+      key: "submitted",
+      label: t("Submitted", "অনুরোধ জমা"),
+      stepState: "done",
+    },
+    {
+      key: "verification",
+      label: verified
+        ? t("Hospital verified", "হাসপাতাল যাচাইকৃত")
+        : t("Pending verification", "যাচাই অপেক্ষমাণ"),
+      stepState: verified ? "done" : "pending_verification",
+    },
+    {
+      key: "matching",
       label: t("Matching", "দাতা অনুসন্ধান"),
-      done: [
-        "Searching",
-        "Responses received",
-        "Coordination underway",
-        "Fulfilled",
-      ].includes(status),
+      stepState: isDiscoveryRunning ? "done" : "upcoming",
     },
     {
+      key: "coordinating",
       label: t("Coordinating", "সমন্বয় চলছে"),
-      done: ["Coordination underway", "Fulfilled"].includes(status),
+      stepState: isCoordinating ? "done" : "upcoming",
     },
-    { label: t("Fulfilled", "সম্পন্ন"), done: status === "Fulfilled" },
+    {
+      key: "fulfilled",
+      label: t("Fulfilled", "সম্পন্ন"),
+      stepState: isFulfilled ? "done" : "upcoming",
+    },
   ];
 
-  const activeIdx = milestones.findLastIndex((m) => m.done);
+  const activeIdx = milestones.findLastIndex((m) => m.stepState === "done");
 
   return (
     <ol
       aria-label={t("Blood request progress", "রক্তের অনুরোধের অগ্রগতি")}
-      className="grid grid-cols-5 gap-1.5 sm:gap-2"
+      className="grid grid-cols-2 sm:grid-cols-5 gap-2.5 sm:gap-2"
     >
-      {milestones.map((m, idx) => (
-        <li key={m.label} className="space-y-1.5">
-          <div className="flex items-center gap-1.5">
-            <span
-              className={cn(
-                "w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold shrink-0 border",
-                m.done
-                  ? "bg-[#C81E3A] border-[#C81E3A] text-white"
-                  : "border-[var(--border-strong)] text-[var(--color-muted)]"
-              )}
-              aria-hidden="true"
-            >
-              {m.done ? <Check className="w-3 h-3" /> : idx + 1}
-            </span>
-            {idx < milestones.length - 1 ? (
+      {milestones.map((m, idx) => {
+        const isDone = m.stepState === "done";
+        const isPendingVerif = m.stepState === "pending_verification";
+
+        return (
+          <li key={m.key} className="space-y-1.5 min-w-0">
+            <div className="flex items-center gap-1.5">
               <span
                 className={cn(
-                  "h-0.5 flex-1 rounded-full",
-                  idx < activeIdx ? "bg-[#C81E3A]" : "bg-[var(--border-default)]"
+                  "w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold shrink-0 border",
+                  isDone
+                    ? "bg-[#C81E3A] border-[#C81E3A] text-white"
+                    : isPendingVerif
+                    ? "bg-[var(--status-warning-bg)] border-[var(--status-warning-border)] text-[var(--status-warning-fg)]"
+                    : "border-[var(--border-strong)] text-[var(--color-muted)]"
                 )}
                 aria-hidden="true"
-              />
-            ) : null}
-          </div>
-          <p
-            className={cn(
-              "text-[11px] leading-tight",
-              m.done
-                ? "font-semibold text-[var(--color-heading)]"
-                : "text-[var(--color-muted)]"
+              >
+                {isDone ? (
+                  <Check className="w-3 h-3" />
+                ) : isPendingVerif ? (
+                  <Clock className="w-3 h-3" />
+                ) : (
+                  idx + 1
+                )}
+              </span>
+              {idx < milestones.length - 1 ? (
+                <span
+                  className={cn(
+                    "hidden sm:block h-0.5 flex-1 rounded-full",
+                    idx < activeIdx
+                      ? isPendingVerif || (!verified && idx === 0)
+                        ? "bg-amber-500/60"
+                        : "bg-[#C81E3A]"
+                      : "bg-[var(--border-default)]"
+                  )}
+                  aria-hidden="true"
+                />
+              ) : null}
+            </div>
+            {isPendingVerif ? (
+              <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold whitespace-nowrap bg-[var(--status-warning-bg)] text-[var(--status-warning-fg)] border border-[var(--status-warning-border)]">
+                {m.label}
+              </span>
+            ) : (
+              <p
+                className={cn(
+                  "text-[11px] leading-tight whitespace-nowrap truncate",
+                  isDone
+                    ? "font-semibold text-[var(--color-heading)]"
+                    : "text-[var(--color-muted)]"
+                )}
+              >
+                {m.label}
+              </p>
             )}
-          >
-            {m.label}
-          </p>
-        </li>
-      ))}
+          </li>
+        );
+      })}
     </ol>
   );
 }
@@ -364,7 +413,7 @@ function PatientBloodContent() {
                 </div>
                 <div>
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="text-xs font-bold text-[var(--color-muted)] tabular-nums">
+                    <span className="text-xs font-bold text-[var(--color-muted)] tabular-nums whitespace-nowrap shrink-0">
                       {req.referenceCode}
                     </span>
                     {isVerified ? (
@@ -700,15 +749,21 @@ function PatientBloodContent() {
 
                 {trackedInCooldown ? (
                   <StatusBadge tone="warning">
-                    <Clock className="w-3.5 h-3.5" aria-hidden="true" />
                     {t(
                       `Recovery lock · ${trackedRemaining} days remaining`,
                       `সুরক্ষা লক · ${trackedRemaining} দিন বাকি`
                     )}
                   </StatusBadge>
                 ) : (
-                  <StatusBadge tone="success">
-                    <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
+                  <StatusBadge
+                    tone="success"
+                    icon={
+                      <ShieldCheck
+                        className="w-3.5 h-3.5 shrink-0"
+                        aria-hidden="true"
+                      />
+                    }
+                  >
                     {t(
                       "120-day platform cooldown cleared",
                       "১২০ দিনের প্ল্যাটফর্ম বিরতি সম্পন্ন"

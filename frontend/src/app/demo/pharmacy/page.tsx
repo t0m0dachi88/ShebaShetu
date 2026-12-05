@@ -185,8 +185,8 @@ export default function PharmacyOverviewPage() {
                   className="rounded-[12px] border border-[var(--border-default)] p-3.5 bg-[var(--neutral-50)]/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                 >
                   <div>
-                    <div className="flex items-center gap-2">
-                      <span className="text-xs font-bold text-[var(--color-primary)] tabular-nums">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="text-xs font-bold text-[var(--color-primary)] tabular-nums whitespace-nowrap shrink-0">
                         {res.id}
                       </span>
                       <StatusBadge tone="warning">Pending Reservation</StatusBadge>
@@ -276,13 +276,22 @@ export default function PharmacyOverviewPage() {
                     key={item.id}
                     className="rounded-[12px] border border-[var(--border-default)] p-3.5 flex items-center justify-between gap-3"
                   >
-                    <div>
-                      <p className="text-sm font-bold text-[var(--color-heading)]">
+                    <div className="min-w-0">
+                      <p className="text-sm font-bold text-[var(--color-heading)] truncate">
                         {item.name}
                       </p>
-                      <p className="text-xs text-[var(--color-muted)] tabular-nums">
-                        Avail: {item.availableStock} · Res: {item.reservedStock} ·
-                        Exp: {item.expiryDate}
+                      <p className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[var(--color-muted)] tabular-nums">
+                        <span className="whitespace-nowrap shrink-0">
+                          Avail: {item.availableStock}
+                        </span>
+                        <span aria-hidden="true">·</span>
+                        <span className="whitespace-nowrap shrink-0">
+                          Res: {item.reservedStock}
+                        </span>
+                        <span aria-hidden="true">·</span>
+                        <span className="whitespace-nowrap shrink-0">
+                          Exp: {item.expiryDate}
+                        </span>
                       </p>
                     </div>
                     {expSoon ? (
@@ -290,11 +299,13 @@ export default function PharmacyOverviewPage() {
                     ) : (
                       <StatusBadge
                         tone={item.availableStock === 0 ? "danger" : "warning"}
+                        icon={
+                          <AlertTriangle
+                            className="w-3.5 h-3.5 shrink-0"
+                            aria-hidden="true"
+                          />
+                        }
                       >
-                        <AlertTriangle
-                          className="w-3.5 h-3.5"
-                          aria-hidden="true"
-                        />
                         {item.availableStock === 0 ? "Out" : "Low Stock"}
                       </StatusBadge>
                     )}

@@ -193,7 +193,7 @@ export default function PharmacyReservationsPage() {
               >
                 <div>
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="text-xs font-bold text-[var(--color-primary)] tabular-nums">
+                    <span className="text-xs font-bold text-[var(--color-primary)] tabular-nums whitespace-nowrap shrink-0">
                       {req.id}
                     </span>
                     <StatusBadge
@@ -323,15 +323,28 @@ export default function PharmacyReservationsPage() {
                   <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                     <div>
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className="text-xs font-bold text-[var(--color-primary)] tabular-nums">
-                          {res.id} · Pickup Code {res.pickupCode}
+                        <span className="text-xs font-bold text-[var(--color-primary)] tabular-nums whitespace-nowrap shrink-0">
+                          {res.id}
+                        </span>
+                        <span
+                          aria-hidden="true"
+                          className="text-xs text-[var(--color-muted)]"
+                        >
+                          ·
+                        </span>
+                        <span className="text-xs font-bold text-[var(--color-primary)] tabular-nums whitespace-nowrap shrink-0">
+                          Pickup Code {res.pickupCode}
                         </span>
                         {res.requiresPrescriptionReview ? (
-                          <StatusBadge tone="warning">
-                            <ShieldAlert
-                              className="w-3.5 h-3.5"
-                              aria-hidden="true"
-                            />
+                          <StatusBadge
+                            tone="warning"
+                            icon={
+                              <ShieldAlert
+                                className="w-3.5 h-3.5 shrink-0"
+                                aria-hidden="true"
+                              />
+                            }
+                          >
                             Verify Prescription at Counter
                           </StatusBadge>
                         ) : null}

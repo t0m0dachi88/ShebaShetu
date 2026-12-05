@@ -56,69 +56,107 @@ function BloodProgressStepper({
   status: BloodRequestStatus;
   verified: boolean;
 }) {
-  const milestones = [
-    { label: "Submitted", done: true },
-    { label: "Hospital verified", done: verified },
+  const isDiscoveryRunning = [
+    "Searching",
+    "Responses received",
+    "Coordination underway",
+    "Fulfilled",
+  ].includes(status);
+  const isCoordinating = ["Coordination underway", "Fulfilled"].includes(
+    status
+  );
+  const isFulfilled = status === "Fulfilled";
+
+  const milestones: {
+    key: string;
+    label: string;
+    stepState: "done" | "pending_verification" | "upcoming";
+  }[] = [
+    { key: "submitted", label: "Submitted", stepState: "done" },
     {
+      key: "verification",
+      label: verified ? "Hospital verified" : "Pending verification",
+      stepState: verified ? "done" : "pending_verification",
+    },
+    {
+      key: "matching",
       label: "Matching",
-      done: [
-        "Searching",
-        "Responses received",
-        "Coordination underway",
-        "Fulfilled",
-      ].includes(status),
+      stepState: isDiscoveryRunning ? "done" : "upcoming",
     },
     {
+      key: "coordinating",
       label: "Coordinating",
-      done: ["Coordination underway", "Fulfilled"].includes(status),
+      stepState: isCoordinating ? "done" : "upcoming",
     },
-    { label: "Fulfilled", done: status === "Fulfilled" },
+    {
+      key: "fulfilled",
+      label: "Fulfilled",
+      stepState: isFulfilled ? "done" : "upcoming",
+    },
   ];
 
-  const activeIdx = milestones.findLastIndex((m) => m.done);
+  const activeIdx = milestones.findLastIndex((m) => m.stepState === "done");
 
   return (
     <ol
       aria-label="Blood request progress"
-      className="grid grid-cols-5 gap-1.5 sm:gap-2"
+      className="grid grid-cols-2 sm:grid-cols-5 gap-2.5 sm:gap-2"
     >
       {milestones.map((m, idx) => {
-        const isDone = m.done;
-        const isCurrent = idx === activeIdx && status !== "Fulfilled";
+        const isDone = m.stepState === "done";
+        const isPendingVerif = m.stepState === "pending_verification";
         return (
-          <li key={m.label} className="space-y-1.5">
+          <li key={m.key} className="space-y-1.5 min-w-0">
             <div className="flex items-center gap-1.5">
               <span
                 className={cn(
                   "w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold shrink-0 border",
                   isDone
                     ? "bg-[#E11D48] border-[#E11D48] text-white"
+                    : isPendingVerif
+                    ? "bg-[var(--status-warning-bg)] border-[var(--status-warning-border)] text-[var(--status-warning-fg)]"
                     : "bg-white border-[var(--border-strong)] text-[var(--color-muted)]"
                 )}
                 aria-hidden="true"
               >
-                {isDone ? <Check className="w-3 h-3" /> : idx + 1}
+                {isDone ? (
+                  <Check className="w-3 h-3" />
+                ) : isPendingVerif ? (
+                  <Clock className="w-3 h-3" />
+                ) : (
+                  idx + 1
+                )}
               </span>
               {idx < milestones.length - 1 ? (
                 <span
                   className={cn(
-                    "h-0.5 flex-1 rounded-full",
-                    idx < activeIdx ? "bg-[#E11D48]" : "bg-[var(--border-default)]"
+                    "hidden sm:block h-0.5 flex-1 rounded-full",
+                    idx < activeIdx
+                      ? isPendingVerif || (!verified && idx === 0)
+                        ? "bg-amber-500/60"
+                        : "bg-[#E11D48]"
+                      : "bg-[var(--border-default)]"
                   )}
                   aria-hidden="true"
                 />
               ) : null}
             </div>
-            <p
-              className={cn(
-                "text-[11px] leading-tight",
-                isCurrent || isDone
-                  ? "font-semibold text-[var(--color-heading)]"
-                  : "text-[var(--color-muted)]"
-              )}
-            >
-              {m.label}
-            </p>
+            {isPendingVerif ? (
+              <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold whitespace-nowrap bg-[var(--status-warning-bg)] text-[var(--status-warning-fg)] border border-[var(--status-warning-border)]">
+                {m.label}
+              </span>
+            ) : (
+              <p
+                className={cn(
+                  "text-[11px] leading-tight whitespace-nowrap truncate",
+                  isDone
+                    ? "font-semibold text-[var(--color-heading)]"
+                    : "text-[var(--color-muted)]"
+                )}
+              >
+                {m.label}
+              </p>
+            )}
           </li>
         );
       })}

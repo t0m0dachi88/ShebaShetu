@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -25,6 +25,10 @@ export function DemoBanner() {
   const pathname = usePathname();
   const { state, resetDemo } = useDemo();
   const [resetOpen, setResetOpen] = useState(false);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
 
   const activePharmacy =
     state.pharmacies.find((p) => p.id === state.activePharmacyId) ??

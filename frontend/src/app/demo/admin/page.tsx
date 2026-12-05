@@ -283,13 +283,7 @@ export default function AdminOverviewPage() {
                   </td>
                   <td className="py-3.5 pl-3 text-right">
                     {p.verificationStatus === "verified" ? (
-                      <StatusBadge tone="teal">
-                        <CheckCircle2
-                          className="w-3.5 h-3.5"
-                          aria-hidden="true"
-                        />
-                        {p.licenseCode}
-                      </StatusBadge>
+                      <StatusBadge tone="teal">{p.licenseCode}</StatusBadge>
                     ) : (
                       <SecondaryButton
                         size="sm"

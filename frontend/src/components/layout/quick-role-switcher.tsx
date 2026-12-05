@@ -88,9 +88,19 @@ function QuickRoleSwitcherInner({ className }: { className?: string }) {
     const chosen = QUICK_ROLES.find((r) => r.id === nextId);
     if (!chosen) return;
 
+    try {
+      window.sessionStorage.setItem(
+        "shebasetu_role_redirect",
+        chosen.targetHref
+      );
+    } catch {
+      // Ignore storage errors
+    }
+
     if (!user || user.id !== chosen.accountId) {
       loginAsAccount(chosen.accountId);
     }
+    window.scrollTo(0, 0);
     router.push(chosen.targetHref);
   };
 
