@@ -27,6 +27,7 @@ import {
   StatusBadge,
 } from "@/components/ui/primitives";
 import { useDemo } from "@/context/demo-context";
+import { isDonorInCooldown } from "@/lib/business-rules";
 import { formatBDT, formatDateTime } from "@/lib/utils";
 
 export default function AdminOverviewPage() {
@@ -73,7 +74,7 @@ export default function AdminOverviewPage() {
     .reduce((sum, s) => sum + s.totalAmount, 0);
 
   const cooldownDonors = state.bloodDonors.filter((d) =>
-    Boolean(d.cooldownUntil)
+    isDonorInCooldown(d)
   );
 
   return (
@@ -118,7 +119,7 @@ export default function AdminOverviewPage() {
         <StatCard
           label="Consenting Demo Donors"
           value={state.bloodDonors.length}
-          detail={`${cooldownDonors.length} in 3-month facility cooldown safeguard`}
+          detail={`${cooldownDonors.length} in 4-month (120-day) cooldown safeguard`}
           icon={<HeartHandshake className="w-4 h-4" aria-hidden="true" />}
         />
       </div>

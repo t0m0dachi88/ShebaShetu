@@ -55,10 +55,7 @@ export default function PatientRxScanPage() {
             </StatusBadge>
           </div>
           <h1 className="font-display text-2xl sm:text-3xl font-semibold text-[var(--color-heading)]">
-            {t(
-              "Prescription & Handwriting Image Detection",
-              "প্রেসক্রিপশন ও হাতের লেখা শনাক্তকরণ"
-            )}
+            {t("Upload Prescription", "প্রেসক্রিপশন আপলোড করুন")}
           </h1>
           <p className="text-sm text-[var(--color-body)] max-w-3xl">
             {t(

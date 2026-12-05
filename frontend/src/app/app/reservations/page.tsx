@@ -32,12 +32,13 @@ const STATUS_META: Record<
 
 /* 5-Step Segmented Progress Bar matching Unified Prototype UX */
 function FiveStepPickupBar({ status }: { status: Reservation["status"] }) {
+  const { t } = useLanguage();
   const steps = [
-    "Submitted",
-    "Pharmacy Review",
-    "Reserved",
-    "Preparing",
-    "Ready",
+    t("Submitted", "অনুরোধ জমা"),
+    t("Pharmacy Review", "ফার্মেসি যাচাই"),
+    t("Reserved", "সংরক্ষিত"),
+    t("Preparing", "প্রস্তুত হচ্ছে"),
+    t("Ready", "সংগ্রহের জন্য প্রস্তুত"),
   ];
 
   let completedUpTo = -1;
@@ -51,7 +52,10 @@ function FiveStepPickupBar({ status }: { status: Reservation["status"] }) {
 
   return (
     <ol
-      aria-label="5-step reservation pickup progress"
+      aria-label={t(
+        "5-step reservation pickup progress",
+        "৫-ধাপের ওষুধ সংগ্রহ অগ্রগতি"
+      )}
       className="grid grid-cols-2 sm:grid-cols-5 gap-1.5 text-center text-[11px]"
     >
       {steps.map((stepLabel, idx) => {

@@ -5,11 +5,17 @@ import { CheckCircle2, Clock, ShieldAlert, ShieldCheck } from "lucide-react";
 import {
   PageHeader,
   PrimaryButton,
-  SecondaryButton,
   StatusBadge,
 } from "@/components/ui/primitives";
 import { useAuth } from "@/context/auth-context";
 import { useDemo } from "@/context/demo-context";
+import { useLanguage } from "@/context/language-context";
+import {
+  DONOR_COOLDOWN_DAYS,
+  getDonorDaysSinceLastDonation,
+  getRemainingCooldownDays,
+  isDonorInCooldown,
+} from "@/lib/business-rules";
 import { formatDateTime } from "@/lib/utils";
 import type { BloodRequestStatus } from "@/types/shebasetu";
 
@@ -27,6 +33,7 @@ const LIFECYCLE_OPTIONS: BloodRequestStatus[] = [
 
 export default function HospitalVerificationPage() {
   const { user } = useAuth();
+  const { t } = useLanguage();
   const {
     state,
     toggleHospitalBloodVerification,
@@ -37,7 +44,7 @@ export default function HospitalVerificationPage() {
   const req = state.bloodRequest;
   const isVerified = req.verificationStatus === "Hospital-verified";
 
-  const eligibleDonors = state.bloodDonors.filter((d) => !d.cooldownUntil);
+  const eligibleDonors = state.bloodDonors.filter((d) => !isDonorInCooldown(d));
   const [selectedDonorId, setSelectedDonorId] = useState(
     eligibleDonors[0]?.id ?? state.bloodDonors[0]?.id ?? ""
   );
@@ -47,6 +54,11 @@ export default function HospitalVerificationPage() {
     eligibleDonors[0] ??
     state.bloodDonors[0];
 
+  const activeDonorInCooldown = activeDonor
+    ? isDonorInCooldown(activeDonor)
+    : false;
+  const cooldownDonors = state.bloodDonors.filter((d) => isDonorInCooldown(d));
+
   return (
     <div className="space-y-6">
       <PageHeader
@@ -55,8 +67,14 @@ export default function HospitalVerificationPage() {
             {user?.hospitalName || "City General Teaching Hospital (Demo)"}
           </StatusBadge>
         }
-        title="Hospital Blood Verification & Donation Reporting"
-        subtitle="Verify caregiver emergency blood requests and report completed donations to update facility-verified donor history and trigger the proposed 3-month platform cooldown."
+        title={t(
+          "Hospital Blood Verification & Donation Reporting",
+          "হাসপাতাল রক্তের অনুরোধ যাচাই ও রক্তদান প্রতিবেদন"
+        )}
+        subtitle={t(
+          "Verify caregiver emergency blood requests and report completed donations to update facility-verified donor history and trigger the 4-month (120-day) platform cooldown safeguard.",
+          "রোগীর জরুরি রক্তের অনুরোধ যাচাই করুন এবং সম্পন্ন রক্তদান নথিভুক্ত করে ৪-মাসের (১২০ দিন) প্ল্যাটফর্ম সুরক্ষা বিরতি চালু করুন।"
+        )}
       />
 
       {/* Panel 1: Emergency Request Verification Queue */}
@@ -68,27 +86,33 @@ export default function HospitalVerificationPage() {
                 {req.referenceCode}
               </span>
               <StatusBadge tone={isVerified ? "success" : "warning"}>
-                {isVerified ? "Hospital-verified" : "Verification pending"}
+                {isVerified
+                  ? t("Hospital-verified", "হাসপাতাল যাচাইকৃত")
+                  : t("Verification pending", "যাচাই অপেক্ষমাণ")}
               </StatusBadge>
-              <StatusBadge tone="teal">Status: {req.status}</StatusBadge>
+              <StatusBadge tone="teal">
+                {t("Status:", "অবস্থা:")} {req.status}
+              </StatusBadge>
             </div>
             <h2 className="text-lg sm:text-xl font-bold text-[var(--color-heading)]">
-              {req.unitsRequired} unit(s) of {req.bloodGroup} ({req.component})
+              {req.unitsRequired} {t("unit(s) of", "ব্যাগ")} {req.bloodGroup} (
+              {req.component})
             </h2>
             <p className="text-xs sm:text-sm text-[var(--color-body)]">
-              Facility: <strong>{req.hospitalName}</strong> · {req.hospitalArea}{" "}
-              · Submitted {formatDateTime(req.createdAt)}
+              {t("Facility:", "হাসপাতাল:")} <strong>{req.hospitalName}</strong>{" "}
+              · {req.hospitalArea} · {t("Submitted", "জমা")}{" "}
+              {formatDateTime(req.createdAt)}
             </p>
             {req.verifiedBy ? (
               <p className="text-xs text-[var(--status-success-fg)]">
-                Verified by {req.verifiedBy}
+                {t("Verified by", "যাচাইকারী:")} {req.verifiedBy}
               </p>
             ) : null}
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5 shrink-0">
             <label htmlFor="hosp-status-sel" className="sr-only">
-              Request lifecycle status
+              {t("Request lifecycle status", "অনুরোধের অবস্থা")}
             </label>
             <select
               id="hosp-status-sel"
@@ -100,29 +124,34 @@ export default function HospitalVerificationPage() {
             >
               {LIFECYCLE_OPTIONS.map((st) => (
                 <option key={st} value={st}>
-                  Status: {st}
+                  {t("Status:", "অবস্থা:")} {st}
                 </option>
               ))}
             </select>
             <PrimaryButton size="sm" onClick={toggleHospitalBloodVerification}>
               <ShieldCheck className="w-4 h-4" aria-hidden="true" />
-              {isVerified ? "Revert to Pending" : "Verify Request"}
+              {isVerified
+                ? t("Revert to Pending", "অপেক্ষমাণে ফিরিয়ে নিন")
+                : t("Verify Request", "অনুরোধ যাচাই করুন")}
             </PrimaryButton>
           </div>
         </div>
       </section>
 
-      {/* Panel 2: Facility-Reported Completed Donation & 3-Month Cooldown */}
+      {/* Panel 2: Facility-Reported Completed Donation & 4-Month (120-Day) Cooldown */}
       <section className="bg-[var(--surface-card)] rounded-[16px] border border-[var(--border-default)] p-6 space-y-5">
         <div className="space-y-1">
           <h2 className="text-lg font-bold text-[var(--color-heading)]">
-            Report Completed Donation (Triggers Proposed 3-Month Cooldown)
+            {t(
+              "Report Completed Donation (Triggers 4-Month / 120-Day Cooldown)",
+              "সম্পন্ন রক্তদান নথিভুক্ত করুন (৪-মাস / ১২০ দিনের সুরক্ষা বিরতি)"
+            )}
           </h2>
           <p className="text-sm text-[var(--color-body)]">
-            A donor&apos;s chat reply never marks a request fulfilled. Select
-            the voluntary donor who completed screening and donation at your
-            transfusion desk to mark the request <strong>Fulfilled</strong> and
-            apply the proposed 3-month notification cooldown.
+            {t(
+              "A donor's chat reply never marks a request fulfilled. Select the voluntary donor who completed screening and donation at your transfusion desk to mark the request Fulfilled and apply the 4-month (120-day) recovery cooldown.",
+              "দাতার চ্যাট রিপ্লাই কখনো অনুরোধ সম্পন্ন বলে গণ্য হয় না। ট্রান্সফিউশন ডেস্কে স্ক্রিনিং ও রক্তদান সম্পন্ন করা দাতাকে নির্বাচন করে অনুরোধটি সম্পন্ন চিহ্নিত করুন এবং ৪-মাসের (১২০ দিন) সুরক্ষা বিরতি চালু করুন।"
+            )}
           </p>
         </div>
 
@@ -132,7 +161,10 @@ export default function HospitalVerificationPage() {
               htmlFor="hosp-donor-select"
               className="block text-xs font-semibold text-[var(--color-heading)] mb-1.5"
             >
-              Select registered voluntary donor
+              {t(
+                "Select registered voluntary donor",
+                "নিবন্ধিত স্বেচ্ছাসেবী দাতা নির্বাচন করুন"
+              )}
             </label>
             <select
               id="hosp-donor-select"
@@ -140,54 +172,86 @@ export default function HospitalVerificationPage() {
               onChange={(e) => setSelectedDonorId(e.target.value)}
               className="w-full h-10 px-3 rounded-[10px] border border-[var(--border-strong)] text-sm font-semibold"
             >
-              {state.bloodDonors.map((d) => (
-                <option key={d.id} value={d.id}>
-                  {d.displayName} ({d.bloodGroup})
-                  {d.cooldownUntil ? ` — In cooldown until ${d.cooldownUntil}` : ""}
-                </option>
-              ))}
+              {state.bloodDonors.map((d) => {
+                const locked = isDonorInCooldown(d);
+                const rem = getRemainingCooldownDays(d);
+                const daysSince = getDonorDaysSinceLastDonation(d);
+                return (
+                  <option key={d.id} value={d.id}>
+                    {d.displayName} ({d.bloodGroup})
+                    {locked
+                      ? ` — ${rem}d cooldown remaining`
+                      : daysSince === null
+                      ? " — No recent donation"
+                      : ` — ${daysSince}d since last`}
+                  </option>
+                );
+              })}
             </select>
           </div>
 
           <PrimaryButton
-            disabled={!activeDonor || Boolean(activeDonor.cooldownUntil)}
+            disabled={!activeDonor || activeDonorInCooldown}
             onClick={() => {
               if (activeDonor) recordHospitalVerifiedDonation(activeDonor.id);
             }}
           >
             <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
-            Record Donation &amp; Apply Cooldown
+            {t(
+              "Record Donation & Apply 120-Day Cooldown",
+              "রক্তদান নথিভুক্ত ও ১২০-দিন বিরতি চালু"
+            )}
           </PrimaryButton>
         </div>
 
         {/* Active Cooldown List */}
         <div className="pt-4 border-t border-[var(--border-default)] space-y-2.5">
           <h3 className="text-xs font-bold text-[var(--color-muted)] uppercase tracking-wider">
-            Donors Currently in Proposed 3-Month Cooldown
+            {t(
+              `Donors Currently in 4-Month (${DONOR_COOLDOWN_DAYS}-Day) Cooldown (${cooldownDonors.length})`,
+              `বর্তমানে ৪-মাসের (${DONOR_COOLDOWN_DAYS} দিন) বিরতিতে থাকা দাতা (${cooldownDonors.length})`
+            )}
           </h3>
-          <div className="space-y-2">
-            {state.bloodDonors
-              .filter((d) => Boolean(d.cooldownUntil))
-              .map((d) => (
-                <div
-                  key={d.id}
-                  className="rounded-[10px] bg-[var(--surface-elevated)] border border-[var(--border-default)] px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs"
-                >
-                  <div>
-                    <span className="font-bold text-[var(--color-heading)]">
-                      {d.displayName} ({d.bloodGroup})
-                    </span>
-                    <span className="ml-2 text-[var(--color-muted)]">
-                      · Verified at {d.lastVerifiedDonation?.facility}
-                    </span>
+          {cooldownDonors.length === 0 ? (
+            <p className="text-xs text-[var(--color-muted)]">
+              {t(
+                "No donors are currently inside the 120-day recovery lock.",
+                "বর্তমানে কোনো দাতা ১২০ দিনের সুরক্ষা বিরতিতে নেই।"
+              )}
+            </p>
+          ) : (
+            <div className="space-y-2">
+              {cooldownDonors.map((d) => {
+                const daysSince = getDonorDaysSinceLastDonation(d);
+                const remaining = getRemainingCooldownDays(d);
+                return (
+                  <div
+                    key={d.id}
+                    className="rounded-[10px] bg-[var(--surface-elevated)] border border-[var(--border-default)] px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs"
+                  >
+                    <div>
+                      <span className="font-bold text-[var(--color-heading)]">
+                        {d.displayName} ({d.bloodGroup})
+                      </span>
+                      <span className="ml-2 text-[var(--color-muted)]">
+                        · {daysSince}/{DONOR_COOLDOWN_DAYS}d ·{" "}
+                        {d.lastVerifiedDonation?.facility ??
+                          t("Facility record", "হাসপাতাল রেকর্ড")}
+                      </span>
+                    </div>
+                    <StatusBadge tone="warning">
+                      <Clock className="w-3.5 h-3.5" aria-hidden="true" />
+                      {t(
+                        `${remaining} days remaining`,
+                        `${remaining} দিন বাকি`
+                      )}
+                      {d.cooldownUntil ? ` (${d.cooldownUntil})` : ""}
+                    </StatusBadge>
                   </div>
-                  <StatusBadge tone="warning">
-                    <Clock className="w-3.5 h-3.5" aria-hidden="true" />
-                    Cooldown until {d.cooldownUntil}
-                  </StatusBadge>
-                </div>
-              ))}
-          </div>
+                );
+              })}
+            </div>
+          )}
         </div>
 
         <p className="text-xs text-[var(--color-muted)] flex items-start gap-2">
@@ -196,10 +260,13 @@ export default function HospitalVerificationPage() {
             aria-hidden="true"
           />
           <span>
-            <strong>Clinical qualification:</strong> The 3-month cooldown is a
-            proposed platform notification safeguard pending Bangladesh
-            regulatory and facility policy validation. Ending cooldown never
-            automatically establishes medical eligibility to donate.
+            <strong>
+              {t("Clinical qualification:", "ক্লিনিকাল সতর্কতা:")}
+            </strong>{" "}
+            {t(
+              "The 4-month (120-day) cooldown is a proposed platform notification safeguard pending Bangladesh regulatory and facility policy validation. Ending cooldown never automatically establishes medical eligibility to donate.",
+              "৪-মাসের (১২০ দিন) বিরতি একটি প্রস্তাবিত প্ল্যাটফর্ম সুরক্ষা নীতি। বিরতি শেষ হওয়া মানেই স্বয়ংক্রিয়ভাবে রক্তদানের চিকিৎসা যোগ্যতা প্রমাণিত হয় না — চূড়ান্ত সিদ্ধান্ত অনুমোদিত চিকিৎসকরাই নেবেন।"
+            )}
           </span>
         </p>
       </section>

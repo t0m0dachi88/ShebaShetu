@@ -1,12 +1,16 @@
 import { describe, expect, it } from "vitest";
 import { createInitialDemoState, SAMPLE_REGISTER_TEMPLATES } from "@/data/mock-data";
 import {
+  DONOR_COOLDOWN_DAYS,
   adjustInventoryStock,
   approveDigitizedRegisterRows,
   cancelReservation,
   completeReservationCollection,
   confirmReservation,
   createReservationRequest,
+  getDonorDaysSinceLastDonation,
+  getRemainingCooldownDays,
+  isDonorInCooldown,
   recordOfflineSale,
   rejectReservation,
 } from "@/lib/business-rules";
@@ -179,5 +183,26 @@ describe("ShebaSetu Pharma deterministic inventory & reservation rules", () => {
     expect(approved.ok).toBe(true);
     const pharma3 = approved.state.pharmacies.find((p) => p.id === "pharma-3")!;
     expect(pharma3.inventoryMode).toBe("digital");
+  });
+
+  it("enforces the 4-month (120-day) blood donor recovery cooldown safeguard", () => {
+    expect(DONOR_COOLDOWN_DAYS).toBe(120);
+    const base = createInitialDemoState();
+    const lockedDonor = base.bloodDonors.find((d) => d.id === "dnr-3")!; // 78 days
+    const clearedDonor = base.bloodDonors.find((d) => d.id === "dnr-1")!; // 174 days
+
+    expect(getDonorDaysSinceLastDonation(lockedDonor)).toBe(78);
+    expect(isDonorInCooldown(lockedDonor)).toBe(true);
+    expect(getRemainingCooldownDays(lockedDonor)).toBe(42);
+
+    expect(getDonorDaysSinceLastDonation(clearedDonor)).toBe(174);
+    expect(isDonorInCooldown(clearedDonor)).toBe(false);
+    expect(getRemainingCooldownDays(clearedDonor)).toBe(0);
+
+    // Boundary check: day 119 is still locked (1 day remaining); day 120 clears cooldown
+    expect(isDonorInCooldown({ ...clearedDonor, daysSinceLastDonation: 119 })).toBe(true);
+    expect(getRemainingCooldownDays({ ...clearedDonor, daysSinceLastDonation: 119 })).toBe(1);
+    expect(isDonorInCooldown({ ...clearedDonor, daysSinceLastDonation: 120 })).toBe(false);
+    expect(getRemainingCooldownDays({ ...clearedDonor, daysSinceLastDonation: 120 })).toBe(0);
   });
 });

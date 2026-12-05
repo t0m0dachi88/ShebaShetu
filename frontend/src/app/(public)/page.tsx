@@ -3,33 +3,39 @@
 import React from "react";
 import Link from "next/link";
 import {
-  Ambulance,
   ArrowRight,
   Building2,
+  CalendarRange,
   Check,
+  Database,
   FileScan,
+  Globe2,
   HeartHandshake,
+  Lock,
   ShieldCheck,
+  Sparkles,
   Store,
 } from "lucide-react";
 import { ConcentricServiceHub } from "@/components/hub/concentric-service-hub";
-import { LinkButton } from "@/components/ui/primitives";
+import { LinkButton, StatusBadge } from "@/components/ui/primitives";
 import { useLanguage } from "@/context/language-context";
+import { SUBSCRIPTION_PLANS } from "@/data/subscription-plans";
+import { cn, formatBDT } from "@/lib/utils";
 
 export default function LandingPage() {
   const { t } = useLanguage();
 
   return (
     <div>
-      {/* 1. EDITORIAL HERO + CONCENTRIC SERVICE HUB */}
+      {/* 1. HERO + INTERACTIVE NAVIGATION WHEEL PREVIEW */}
       <section className="surface-hero-mesh border-b border-[var(--border-default)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 space-y-10">
           <div className="max-w-3xl mx-auto text-center space-y-5">
-            <p className="text-sm font-semibold text-[var(--color-primary)]">
+            <p className="text-xs sm:text-sm font-semibold text-[var(--color-primary)]">
               <span translate="no">সেবাসেতু</span> ·{" "}
               {t(
-                "One Bridge. Connected Healthcare.",
-                "এক সেতুতে, সব স্বাস্থ্যসেবা।"
+                "One Bridge. Connected Healthcare. · Pharma, Blood & Rescue",
+                "এক সেতুতে, সব স্বাস্থ্যসেবা · ফার্মা, ব্লাড ও রেসকিউ"
               )}
             </p>
 
@@ -42,58 +48,68 @@ export default function LandingPage() {
 
             <p className="text-base sm:text-lg text-[var(--color-body)] leading-relaxed max-w-2xl mx-auto">
               {t(
-                "Click any service arc below to explore ShebaSetu Pharma (medicine search, prescription handwriting scan, and pickup reservations) or ShebaSetu Blood (free dual-source donor matching, 4-month donor health protection, and Private Connect chat).",
-                "নিচের যেকোনো সার্ভিস আর্কে ক্লিক করে সেবাসেতু ফার্মা (ওষুধ অনুসন্ধান, প্রেসক্রিপশন স্ক্যান ও রিজার্ভেশন) অথবা সেবাসেতু ব্লাড (বিনামূল্যে রক্তদাতা ম্যাচিং, ৪-মাসের স্বাস্থ্য সুরক্ষা ও প্রাইভেট চ্যাট) ঘুরে দেখুন।"
+                "A bilingual web and mobile platform connecting people in Bangladesh with nearby pharmacies, free hospital-verified blood coordination, and verified ambulances — built around real-time inventory, AI-assisted scanning with human review, and privacy-first design.",
+                "বাংলাদেশের মানুষের জন্য দ্বিভাষিক ওয়েব ও মোবাইল প্ল্যাটফর্ম—যা নিকটস্থ ফার্মেসি, বিনামূল্যে হাসপাতাল-যাচাইকৃত রক্ত সমন্বয় এবং যাচাইকৃত অ্যাম্বুলেন্সকে এক সেতুতে যুক্ত করে।"
               )}
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
-              <LinkButton href="/login" variant="primary" size="lg">
-                {t("Launch Interactive App", "ইন্টারেক্টিভ অ্যাপ খুলুন")}
+              <LinkButton href="/app" variant="primary" size="lg">
+                {t("Open App & Navigation Wheel", "অ্যাপ ও নেভিগেশন হুইল খুলুন")}
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </LinkButton>
-              <LinkButton href="/signup" variant="secondary" size="lg">
-                {t("Create Account", "অ্যাকাউন্ট তৈরি করুন")}
+              <LinkButton href="/login" variant="secondary" size="lg">
+                {t("Demo Accounts", "ডেমো অ্যাকাউন্ট")}
               </LinkButton>
             </div>
           </div>
 
-          {/* Interactive Concentric Dual-Domain Service Hub */}
+          {/* Interactive Concentric Navigation Wheel */}
           <div className="max-w-5xl mx-auto">
-            <ConcentricServiceHub />
+            <ConcentricServiceHub variant="landing" />
           </div>
 
-          <dl className="max-w-4xl mx-auto pt-4 border-t border-[var(--paper-border)] grid grid-cols-1 sm:grid-cols-3 gap-5 text-xs text-center sm:text-left">
+          {/* v2.0 Core Commitments Strip */}
+          <dl className="max-w-5xl mx-auto pt-5 border-t border-[var(--paper-border)] grid grid-cols-1 sm:grid-cols-3 gap-5 text-xs text-center sm:text-left">
             <div>
               <dt className="font-bold text-[var(--color-heading)] text-sm">
-                {t("Zero buyer fees", "গ্রাহকের জন্য শূন্য ফি")}
+                {t(
+                  "Flat monthly Pharma tiers · Zero buyer fee",
+                  "নির্দিষ্ট মাসিক সাবস্ক্রিপশন · গ্রাহক ফি শূন্য"
+                )}
               </dt>
               <dd className="mt-1 text-[var(--color-muted)] leading-snug">
                 {t(
-                  "Reserve online, collect in person, and pay the pharmacy directly.",
-                  "অনলাইনে রিজার্ভ করুন, সরাসরি ফার্মেসিতে এসে মূল্য পরিশোধ করে নিন।"
+                  "Reserve online, collect in person, and pay the pharmacy directly. Flat BDT 500–1,000 pharmacy tiers never depend on sales volume or affect search ranking.",
+                  "অনলাইনে রিজার্ভ করে ফার্মেসি কাউন্টারে সরাসরি পরিশোধ করুন। ৫০০–১,০০০ টাকার নির্দিষ্ট মাসিক প্ল্যান বিক্রির পরিমাণের ওপর নির্ভর করে না।"
                 )}
               </dd>
             </div>
             <div>
               <dt className="font-bold text-[var(--color-heading)] text-sm">
-                {t("Digital & paper-ready", "ডিজিটাল ও খাতা-উপযোগী")}
+                {t(
+                  "CNN Rx & register scan + real-time stock",
+                  "ডিপ-লার্নিং স্ক্যান ও রিয়েল-টাইম স্টক"
+                )}
               </dt>
               <dd className="mt-1 text-[var(--color-muted)] leading-snug">
                 {t(
-                  "Supports live digital shelves plus honest manual checks during onboarding.",
-                  "ডিজিটাল স্টক এবং অনবোর্ডিং চলাকালীন ম্যানুয়াল শেলফ যাচাই উভয়ই সমর্থিত।"
+                  "Deep-learning recognition flags uncertain handwriting instead of guessing, with mandatory human confirmation and atomic stock synchronization.",
+                  "অস্পষ্ট হাতের লেখা অনুমান না করে ফ্ল্যাগ করে এবং মানব যাচাইয়ের মাধ্যমে রিয়েল-টাইম স্টক আপডেট রাখে।"
                 )}
               </dd>
             </div>
             <div>
               <dt className="font-bold text-[var(--color-heading)] text-sm">
-                {t("Free blood network", "বিনামূল্যে ব্লাড নেটওয়ার্ক")}
+                {t(
+                  "Free Blood network · 120-day safety",
+                  "বিনামূল্যে ব্লাড নেটওয়ার্ক · ১২০ দিন সুরক্ষা"
+                )}
               </dt>
               <dd className="mt-1 text-[var(--color-muted)] leading-snug">
                 {t(
-                  "Hospital-verified requests, 120-day donor health guard, and private chat.",
-                  "হাসপাতাল যাচাইকৃত রিকোয়েস্ট, ১২০ দিনের সুরক্ষা ও প্রাইভেট চ্যাট।"
+                  "Hospital-verified requests, parallel donor & blood-bank discovery, 120-day post-donation cooldown, and Private Connect chat with mutual phone consent.",
+                  "হাসপাতাল যাচাইকৃত রিকোয়েস্ট, দাতা ও ব্লাড ব্যাংক অনুসন্ধান, ১২০ দিনের বিরতি এবং সম্মতিভিত্তিক প্রাইভেট চ্যাট।"
                 )}
               </dd>
             </div>
@@ -101,171 +117,21 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* 2. EDITORIAL REALITY VS. APPROACH */}
-      <section className="bg-[var(--surface-warm)] border-b border-[var(--paper-border)] py-16 lg:py-22">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl">
-            <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[var(--color-heading)] leading-tight">
-              {t(
-                "Built around how neighbourhood healthcare actually works",
-                "বাংলাদেশের পাড়ার স্বাস্থ্যসেবার বাস্তবতা অনুযায়ী তৈরি"
-              )}
-            </h2>
-            <p className="mt-3 text-base text-[var(--color-body)] leading-relaxed">
-              {t(
-                "Independent pharmacies still run on paper stock registers and walk-in counters, while emergency blood appeals scatter across unverified posts. ShebaSetu bridges both with practical workflows.",
-                "স্বাধীন ফার্মেসিগুলো এখনো হাতে লেখা খাতায় স্টক রাখে এবং জরুরি রক্তের আবেদনগুলো যাচাইবিহীন পোস্টে ছড়িয়ে থাকে। সেবাসেতু উভয় ক্ষেত্রেই বাস্তবসম্মত সমাধান দেয়।"
-              )}
-            </p>
-          </div>
-
-          <div className="mt-12 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
-            {/* Left: The Everyday Problem */}
-            <div className="space-y-4">
-              <h3 className="text-sm font-bold text-[var(--color-muted)] pb-3 border-b border-[var(--paper-border)]">
-                {t("What breaks today", "বর্তমান বাস্তব সমস্যা")}
-              </h3>
-              <ul className="divide-y divide-[var(--paper-border)]">
-                {[
-                  {
-                    title: t(
-                      "Wasted trips between pharmacies",
-                      "ফার্মেসি ঘুরে ঘুরে সময় নষ্ট"
-                    ),
-                    body: t(
-                      "Families call or walk shop to shop without knowing which nearby counter actually holds the exact strength and pack.",
-                      "কোন ফার্মেসিতে সঠিক মাত্রার ওষুধ আছে তা না জানার কারণে পরিবারগুলোকে বারবার ঘুরতে হয়।"
-                    ),
-                  },
-                  {
-                    title: t(
-                      "Hard-to-read handwritten prescriptions",
-                      "অস্পষ্ট হাতের লেখা প্রেসক্রিপশন"
-                    ),
-                    body: t(
-                      "Patients struggle to type unfamiliar brand or generic names from handwritten doctor slips before checking nearby stock.",
-                      "হাতের লেখা প্রেসক্রিপশন থেকে সঠিক ওষুধের নাম টাইপ করে খোঁজা সাধারণ রোগীদের জন্য কঠিন।"
-                    ),
-                  },
-                  {
-                    title: t(
-                      "Walk-in sales make online lists stale",
-                      "কাউন্টার বিক্রির কারণে স্টক অসামঞ্জস্য"
-                    ),
-                    body: t(
-                      "Without a 3-second way to log offline counter sales, digital listings quickly show medicines that already sold out.",
-                      "দ্রুত অফলাইন বিক্রি রেকর্ড করার ব্যবস্থা না থাকলে অনলাইন স্টক তালিকা দ্রুত ভুল হয়ে যায়।"
-                    ),
-                  },
-                  {
-                    title: t(
-                      "Chaotic public blood appeals",
-                      "অগোছালো ও ঝুঁকিপূর্ণ রক্তের পোস্ট"
-                    ),
-                    body: t(
-                      "Unverified social posts expose donor phone numbers and keep contacting donors who recently donated and need recovery time.",
-                      "অযাচাইকৃত পোস্টে রক্তদাতার নম্বর প্রকাশ হয়ে যায় এবং সম্প্রতি রক্তদান করা দাতাদেরও বারবার বিরক্ত করা হয়।"
-                    ),
-                  },
-                ].map((item) => (
-                  <li key={item.title} className="py-4 first:pt-1">
-                    <p className="text-base font-bold text-[var(--color-heading)]">
-                      {item.title}
-                    </p>
-                    <p className="mt-1 text-sm text-[var(--color-body)] leading-relaxed">
-                      {item.body}
-                    </p>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Right: How ShebaSetu Solves It */}
-            <div className="bg-[var(--surface-card)] rounded-[18px] border border-[var(--border-default)] p-6 sm:p-8 shadow-[var(--shadow-sm)] space-y-4">
-              <h3 className="text-sm font-bold text-[var(--color-primary)] pb-3 border-b border-[var(--border-default)]">
-                {t("How ShebaSetu bridges the gap", "সেবাসেতু কীভাবে সমাধান করে")}
-              </h3>
-              <ul className="divide-y divide-[var(--border-default)]">
-                {[
-                  {
-                    title: t(
-                      "Prescription photo assist + digital & manual stock",
-                      "প্রেসক্রিপশন স্ক্যান + ডিজিটাল ও ম্যানুয়াল স্টক"
-                    ),
-                    body: t(
-                      "Scan a prescription photo to confirm candidate medicines, then compare verified digital shelves alongside manual shelf checks.",
-                      "প্রেসক্রিপশনের ছবি থেকে সম্ভাব্য ওষুধ নিশ্চিত করে নিকটস্থ ডিজিটাল ও ম্যানুয়াল শেলফ স্টক তুলনা করুন।"
-                    ),
-                  },
-                  {
-                    title: t(
-                      "Photo-based register digitisation with human review",
-                      "ছবি থেকে খাতা ডিজিটাইজেশন ও মানব যাচাই"
-                    ),
-                    body: t(
-                      "Owners photograph paper ledgers to generate draft records, resolve flagged unclear lines, and verify shelves before going live.",
-                      "হাতে লেখা খাতার ছবি থেকে ড্রাফট স্টক তৈরি হয় এবং অস্পষ্ট লাইনগুলো ফার্মাসিস্ট যাচাই করে সক্রিয় করেন।"
-                    ),
-                  },
-                  {
-                    title: t(
-                      "Automatic reservation & counter synchronization",
-                      "স্বয়ংক্রিয় রিজার্ভেশন ও কাউন্টার স্টক সিঙ্ক"
-                    ),
-                    body: t(
-                      "Accepted pickups move units to Reserved; barcode or QR-assisted counter sales deduct stock in seconds so records stay truthful.",
-                      "রিজার্ভেশন গৃহীত হলে স্টক সংরক্ষিত হয় এবং বারকোড বা QR কাউন্টার বিক্রিতে সাথে সাথে স্টক আপডেট হয়।"
-                    ),
-                  },
-                  {
-                    title: t(
-                      "Hospital verification, 120-day safety & Private Connect",
-                      "হাসপাতাল যাচাই, ১২০ দিন সুরক্ষা ও প্রাইভেট চ্যাট"
-                    ),
-                    body: t(
-                      "Searches consenting donors and blood banks separately, protects donors with a 4-month recovery window, and hides phones until mutual consent.",
-                      "রক্তদাতা ও ব্লাড ব্যাংক আলাদাভাবে দেখায়, ৪-মাসের স্বাস্থ্য বিরতি নিশ্চিত করে এবং উভয় সম্মতি ছাড়া নম্বর গোপন রাখে।"
-                    ),
-                  },
-                ].map((item) => (
-                  <li
-                    key={item.title}
-                    className="py-4 first:pt-1 flex items-start gap-3"
-                  >
-                    <span className="mt-1 w-5 h-5 rounded-full bg-[var(--surface-tinted)] text-[var(--color-primary)] flex items-center justify-center shrink-0">
-                      <Check className="w-3.5 h-3.5" aria-hidden="true" />
-                    </span>
-                    <div>
-                      <p className="text-base font-bold text-[var(--color-heading)]">
-                        {item.title}
-                      </p>
-                      <p className="mt-1 text-sm text-[var(--color-body)] leading-relaxed">
-                        {item.body}
-                      </p>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. ASYMMETRIC ECOSYSTEM SHOWCASE */}
+      {/* 2. THREE INITIAL SERVICE AREAS (PHARMA, BLOOD, RESCUE) + FUTURE EXPANSION */}
       <section className="py-16 lg:py-22 bg-[var(--paper-canvas)] border-b border-[var(--border-default)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="max-w-2xl">
               <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[var(--color-heading)] leading-tight">
                 {t(
-                  "One platform, disciplined release stages",
-                  "একটি প্ল্যাটফর্ম, সুশৃঙ্খল বাস্তবায়ন ধাপ"
+                  "Three initial service areas, one connected bridge",
+                  "তিনটি প্রাথমিক সেবা, একটি সংযুক্ত প্ল্যাটফর্ম"
                 )}
               </h2>
               <p className="mt-2.5 text-base text-[var(--color-body)]">
                 {t(
-                  "Pharma builds the commercial SaaS foundation, Blood serves the community free of charge, Rescue comes next, and ICU/CCU hospital bed tracking remains postponed.",
-                  "ফার্মা বাণিজ্যিক ভিত্তি তৈরি করে, ব্লাড সম্পূর্ণ বিনামূল্যে কমিউনিটি সেবা দেয়, রেসকিউ পরবর্তী ধাপ এবং ICU/CCU ভবিষ্যতের জন্য সংরক্ষিত।"
+                  "The initial platform unites Pharma, Blood, and Rescue across a customer app, provider portals, and operations admin. ICU/CCU bed tracking (ShebaSetu Care) remains future expansion.",
+                  "প্রাথমিক সংস্করণে ফার্মা, ব্লাড ও রেসকিউ একত্রিত রয়েছে। হাসপাতাল ICU/CCU ট্র্যাকিং (সেবাসেতু কেয়ার) ভবিষ্যৎ সম্প্রসারণের জন্য রাখা হয়েছে।"
                 )}
               </p>
             </div>
@@ -275,14 +141,14 @@ export default function LandingPage() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            {/* ShebaSetu Pharma — Featured Deep Panel */}
+            {/* ShebaSetu Pharma */}
             <div className="lg:col-span-7 surface-ocean-rich text-white rounded-[20px] p-7 sm:p-9 flex flex-col justify-between gap-8 shadow-[var(--shadow-md)]">
               <div className="space-y-4">
                 <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#6EE7B7]">
                   <Store className="w-4 h-4" aria-hidden="true" />
                   {t(
-                    "Flagship Commercial Module · Full Interactive Demo",
-                    "মূল বাণিজ্যিক মডিউল · সম্পূর্ণ ইন্টারেক্টিভ ডেমো"
+                    "Service Area 1 · Commercial SaaS Foundation",
+                    "সেবা ১ · বাণিজ্যিক ভিত্তি"
                   )}
                 </div>
                 <h3 className="font-display text-2xl sm:text-3xl font-semibold text-white">
@@ -290,10 +156,38 @@ export default function LandingPage() {
                 </h3>
                 <p className="text-sm sm:text-base text-white/80 leading-relaxed max-w-xl">
                   {t(
-                    "Medicine discovery, prescription image candidate detection, verified in-person pickup reservations, register digitisation, barcode/QR counter sales, and sales-based pharmacy subscriptions capped at BDT 1,000/month.",
-                    "ওষুধ অনুসন্ধান, প্রেসক্রিপশন ছবি থেকে ওষুধ শনাক্তকরণ, কাউন্টার সংগ্রহের রিজার্ভেশন, খাতা ডিজিটাইজেশন, বারকোড/QR বিক্রি এবং সর্বোচ্চ ১,০০০ টাকা মাসিক সাবস্ক্রিপশন।"
+                    "Search by brand, generic name, or deep-learning prescription photo scan. Compare exact same-product prices across nearby licensed pharmacies, reserve for in-person pickup with zero buyer fee, and help neighbourhood pharmacies digitize paper registers and record counter sales via barcode or QR.",
+                    "ব্র্যান্ড, জেনেরিক বা প্রেসক্রিপশন ছবি থেকে ওষুধ খুঁজুন। একই মাত্রা ও প্যাকের মূল্য তুলনা করে সরাসরি সংগ্রহের জন্য রিজার্ভ করুন। ফার্মেসিগুলো খাতা ডিজিটাইজ ও বারকোড/QR দিয়ে কাউন্টার বিক্রি রেকর্ড করতে পারে।"
                   )}
                 </p>
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-white/85 pt-1">
+                  {[
+                    t(
+                      "Real-time digital stock + temporary manual confirmation & SmartRequest",
+                      "রিয়েল-টাইম ডিজিটাল স্টক + ম্যানুয়াল যাচাই ও SmartRequest"
+                    ),
+                    t(
+                      "CNN prescription & paper-register scanning with confidence flags",
+                      "ডিপ-লার্নিং প্রেসক্রিপশন ও খাতা স্ক্যানিং (মানব যাচাইসহ)"
+                    ),
+                    t(
+                      "Atomic stock sync: Available → Reserved → Physical",
+                      "অ্যাটমিক স্টক সিঙ্ক: Available → Reserved → Physical"
+                    ),
+                    t(
+                      "No online payment or delivery in v1 — pay pharmacy directly",
+                      "প্রাথমিক সংস্করণে অনলাইন পেমেন্ট বা ডেলিভারি নেই"
+                    ),
+                  ].map((pt) => (
+                    <li key={pt} className="flex items-start gap-2">
+                      <Check
+                        className="w-3.5 h-3.5 text-[#6EE7B7] shrink-0 mt-0.5"
+                        aria-hidden="true"
+                      />
+                      <span>{pt}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
 
               <div className="flex flex-wrap gap-3">
@@ -306,7 +200,7 @@ export default function LandingPage() {
                   className="inline-flex items-center justify-center gap-2 h-10 px-4 text-sm font-semibold rounded-[11px] bg-white/12 hover:bg-white/20 text-white border border-white/20 transition-colors"
                 >
                   <FileScan className="w-4 h-4" aria-hidden="true" />
-                  {t("Try Rx Scan", "প্রেসক্রিপশন স্ক্যান")}
+                  {t("Upload Prescription", "প্রেসক্রিপশন আপলোড")}
                 </Link>
                 <Link
                   href="/pharmacy"
@@ -317,14 +211,14 @@ export default function LandingPage() {
               </div>
             </div>
 
-            {/* ShebaSetu Blood — Crimson Editorial Panel */}
+            {/* ShebaSetu Blood */}
             <div className="lg:col-span-5 surface-blood-panel rounded-[20px] p-7 sm:p-9 flex flex-col justify-between gap-8">
               <div className="space-y-4">
-                <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#C81E3A]">
+                <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#C81E3A] dark:text-[#FB7185]">
                   <HeartHandshake className="w-4 h-4" aria-hidden="true" />
                   {t(
-                    "Free Community Service · Interactive Preview",
-                    "বিনামূল্যে কমিউনিটি সেবা · ইন্টারেক্টিভ প্রিভিউ"
+                    "Service Area 2 · 100% Free Community Service",
+                    "সেবা ২ · সম্পূর্ণ বিনামূল্যে কমিউনিটি সেবা"
                   )}
                 </div>
                 <h3 className="font-display text-2xl sm:text-3xl font-semibold text-[var(--color-heading)]">
@@ -332,10 +226,34 @@ export default function LandingPage() {
                 </h3>
                 <p className="text-sm sm:text-base text-[var(--color-body)] leading-relaxed">
                   {t(
-                    "100% free donor and blood-bank coordination with hospital verification, opt-in voluntary donor registration, 4-month (120-day) recovery tracker, and Private Connect mutual-consent phone reveal.",
-                    "সম্পূর্ণ বিনামূল্যে স্বেচ্ছাসেবী রক্তদাতা ও ব্লাড ব্যাংক সমন্বয়, হাসপাতাল যাচাই, ১২০ দিনের স্বাস্থ্য বিরতি ট্র্যাকার এবং প্রাইভেট কানেক্ট চ্যাট।"
+                    "Parallel dual-source discovery across consenting voluntary donors and participating blood banks, backed by hospital verification, Private Connect in-app chat (phone numbers never public; mutual consent only), and a 120-day post-donation cooldown.",
+                    "সম্মতিপ্রাপ্ত স্বেচ্ছাসেবী রক্তদাতা ও ব্লাড ব্যাংকে একসাথে অনুসন্ধান, হাসপাতাল যাচাই, ১২০ দিনের বিরতি এবং প্রাইভেট কানেক্ট চ্যাট (উভয় সম্মতি ছাড়া নম্বর গোপন)।"
                   )}
                 </p>
+                <ul className="space-y-1.5 text-xs text-[var(--color-body)] pt-1">
+                  {[
+                    t(
+                      "Zero fees, zero commissions — donor data is never sold",
+                      "কোনো ফি বা কমিশন নেই — দাতার তথ্য কখনো বিক্রি হয় না"
+                    ),
+                    t(
+                      "120-day automatic cooldown after hospital-confirmed donation",
+                      "হাসপাতাল নিশ্চিত রক্তদানের পর ১২০ দিনের স্বয়ংক্রিয় বিরতি"
+                    ),
+                    t(
+                      "Medical eligibility always decided by authorized facilities",
+                      "চূড়ান্ত চিকিৎসা যোগ্যতা কেবল অনুমোদিত চিকিৎসকরাই নির্ধারণ করেন"
+                    ),
+                  ].map((pt) => (
+                    <li key={pt} className="flex items-start gap-2">
+                      <Check
+                        className="w-3.5 h-3.5 text-[#C81E3A] dark:text-[#FB7185] shrink-0 mt-0.5"
+                        aria-hidden="true"
+                      />
+                      <span>{pt}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
 
               <div className="flex flex-wrap gap-2.5">
@@ -350,54 +268,63 @@ export default function LandingPage() {
                   href="/app/blood?tab=safety"
                   className="inline-flex items-center justify-center gap-1.5 h-10 px-3.5 text-xs font-semibold rounded-[11px] border border-[var(--border-strong)] bg-[var(--surface-card)] text-[var(--color-heading)] hover:bg-[var(--surface-elevated)] transition-colors"
                 >
-                  <ShieldCheck className="w-3.5 h-3.5 text-[#FB7185]" aria-hidden="true" />
-                  {t("4-Mo Safety", "৪-মাস সুরক্ষা")}
+                  <ShieldCheck
+                    className="w-3.5 h-3.5 text-[#FB7185]"
+                    aria-hidden="true"
+                  />
+                  {t("120-Day Safety", "১২০-দিন সুরক্ষা")}
                 </Link>
               </div>
             </div>
           </div>
 
-          {/* Honest Planned & Postponed Strip */}
+          {/* Future Plans (Delivery Services & In-App Payments) + Future Institutional Expansion (Care) */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            <div className="rounded-[14px] bg-[var(--surface-card)] border border-[var(--border-default)] p-5 flex items-start justify-between gap-4">
+            <div className="rounded-[16px] bg-[var(--surface-card)] border border-[var(--border-default)] p-6 flex items-start justify-between gap-4">
               <div className="space-y-1.5">
-                <p className="text-xs font-bold text-[#B45309] inline-flex items-center gap-1.5">
-                  <Ambulance className="w-4 h-4" aria-hidden="true" />
-                  {t("Planned next module", "পরবর্তী পরিকল্পিত মডিউল")}
-                </p>
-                <h3 className="text-base font-bold text-[var(--color-heading)]">
-                  {t("ShebaSetu Rescue", "সেবাসেতু রেসকিউ")}
-                </h3>
-                <p className="text-sm text-[var(--color-body)]">
+                <p className="text-xs font-bold text-[#B45309] dark:text-[#FBBF24] inline-flex items-center gap-1.5">
+                  <Sparkles className="w-4 h-4" aria-hidden="true" />
                   {t(
-                    "Ambulance capability discovery and provider dispatch coordination. Monetization remains intentionally open.",
-                    "অ্যাম্বুলেন্স সক্ষমতা যাচাই ও প্রোভাইডার ডিসপ্যাচ সমন্বয়। বিজনেস মডেল এখনো উন্মুক্ত।"
+                    "Future Plans · Post-Pilot Roadmap",
+                    "ভবিষ্যৎ পরিকল্পনা · পাইলট পরবর্তী ধাপ"
+                  )}
+                </p>
+                <h3 className="text-base sm:text-lg font-bold text-[var(--color-heading)]">
+                  {t(
+                    "Delivery Services & In-App Payments",
+                    "হোম ডেলিভারি ও ইন-অ্যাপ পেমেন্ট"
+                  )}
+                </h3>
+                <p className="text-sm text-[var(--color-body)] leading-relaxed">
+                  {t(
+                    "Doorstep medicine delivery from verified neighbourhood pharmacies and optional MFS/card in-app checkout are planned right after the 8-week in-person pickup pilot validates stock accuracy.",
+                    "৮-সপ্তাহের পাইলটে স্টক নির্ভুলতা নিশ্চিত হওয়ার পর যাচাইকৃত ফার্মেসি থেকে হোম ডেলিভারি এবং ইন-অ্যাপ MFS/কার্ড পেমেন্ট চালু করা হবে।"
                   )}
                 </p>
               </div>
               <Link
-                href="/app/rescue"
+                href="/app/future-plans"
                 className="text-xs font-bold text-[var(--color-primary)] hover:underline whitespace-nowrap shrink-0 mt-1"
               >
-                {t("View flow →", "প্রবাহ দেখুন →")}
+                {t("View Future Plans →", "ভবিষ্যৎ পরিকল্পনা →")}
               </Link>
             </div>
 
-            <div className="rounded-[14px] bg-[var(--surface-elevated)] border border-[var(--border-default)] p-5 space-y-1.5">
+            <div className="rounded-[16px] bg-[var(--surface-elevated)] border border-[var(--border-default)] p-6 space-y-1.5">
               <p className="text-xs font-bold text-[var(--color-muted)] inline-flex items-center gap-1.5">
                 <Building2 className="w-4 h-4" aria-hidden="true" />
                 {t(
-                  "Future expansion only · Postponed",
+                  "Future Expansion Only · Postponed",
                   "ভবিষ্যৎ সম্প্রসারণ · স্থগিত"
                 )}
               </p>
-              <h3 className="text-base font-bold text-[var(--color-heading)]">
+              <h3 className="text-base sm:text-lg font-bold text-[var(--color-heading)]">
                 {t("ShebaSetu Care (ICU / CCU)", "সেবাসেতু কেয়ার (ICU / CCU)")}
               </h3>
-              <p className="text-sm text-[var(--color-body)]">
+              <p className="text-sm text-[var(--color-body)] leading-relaxed">
                 {t(
-                  "Hospital bed tracking is explicitly postponed to future roadmap phases so initial launch stays focused on Pharma and Blood.",
-                  "প্রাথমিক ধাপে ফার্মা ও ব্লাডে পূর্ণ মনোযোগ দিতে হাসপাতাল বেড ট্র্যাকিং ভবিষ্যৎ রোডম্যাপে রাখা হয়েছে।"
+                  "ICU/CCU and hospital bed tracking, online medicine payment, delivery fleets, and automated blood-bank inventory sync are explicitly scoped for future expansion after the initial release.",
+                  "ICU/CCU বেড ট্র্যাকিং, অনলাইন পেমেন্ট, ডেলিভারি এবং স্বয়ংক্রিয় ব্লাড ব্যাংক ইনভেন্টরি সিঙ্ক পরবর্তী সম্প্রসারণের জন্য নির্ধারিত।"
                 )}
               </p>
             </div>
@@ -405,63 +332,158 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* 4. 5-STEP PICKUP JOURNEY */}
+      {/* 3. FLAT MONTHLY PHARMA SUBSCRIPTIONS (v2.0 BUSINESS MODEL) */}
+      <section className="py-16 lg:py-22 bg-[var(--surface-warm)] border-b border-[var(--paper-border)]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div className="max-w-2xl">
+              <StatusBadge tone="teal">
+                {t(
+                  "Pharma Business Model · Flat Monthly SaaS",
+                  "ফার্মা বিজনেস মডেল · নির্দিষ্ট মাসিক সাবস্ক্রিপশন"
+                )}
+              </StatusBadge>
+              <h2 className="font-display mt-3 text-3xl sm:text-4xl font-semibold text-[var(--color-heading)] leading-tight">
+                {t(
+                  "Predictable flat monthly tiers for neighbourhood pharmacies",
+                  "পাড়ার ফার্মেসিগুলোর জন্য সহজ ও নির্দিষ্ট মাসিক প্ল্যান"
+                )}
+              </h2>
+              <p className="mt-2.5 text-base text-[var(--color-body)]">
+                {t(
+                  "Pricing is set strictly by tier — never by completed sales volume. Zero per-order commission, zero customer platform fee, and subscription tier never influences search ranking.",
+                  "মূল্য সম্পূর্ণ প্ল্যানভিত্তিক—বিক্রির পরিমাণের ওপর নির্ভরশীল নয়। কোনো কমিশন বা গ্রাহক ফি নেই এবং সাবস্ক্রিপশন কখনো সার্চ র‍্যাঙ্কিং প্রভাবিত করে না।"
+                )}
+              </p>
+            </div>
+            <LinkButton href="/pharmacy/subscription" variant="secondary" size="sm">
+              {t("Test plan switcher in demo", "ডেমোতে প্ল্যান পরীক্ষা করুন")}
+            </LinkButton>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {SUBSCRIPTION_PLANS.map((plan) => (
+              <div
+                key={plan.id}
+                className={cn(
+                  "rounded-[18px] p-6 flex flex-col justify-between gap-6 border",
+                  plan.highlighted
+                    ? "bg-[var(--surface-card)] border-[var(--color-primary)] shadow-[var(--shadow-sm)]"
+                    : "bg-[var(--surface-card)] border-[var(--border-default)]"
+                )}
+              >
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="text-lg font-bold text-[var(--color-heading)]">
+                      {plan.name}
+                    </h3>
+                    {plan.highlighted ? (
+                      <StatusBadge tone="teal">
+                        {t("Analytics Tier", "অ্যানালিটিক্স")}
+                      </StatusBadge>
+                    ) : plan.id === "premium" ? (
+                      <StatusBadge tone="info">
+                        {t("ML Demand", "ML চাহিদা")}
+                      </StatusBadge>
+                    ) : (
+                      <StatusBadge tone="neutral">
+                        {t("Primary Setup", "প্রাথমিক সেটআপ")}
+                      </StatusBadge>
+                    )}
+                  </div>
+
+                  <div>
+                    <p className="text-3xl font-extrabold text-[var(--color-heading)] tabular-nums">
+                      {formatBDT(plan.monthlyPriceBDT)}
+                      <span className="text-sm font-medium text-[var(--color-muted)]">
+                        {" "}
+                        / {t("month", "মাস")}
+                      </span>
+                    </p>
+                    <p className="mt-1.5 text-xs text-[var(--color-body)] leading-relaxed">
+                      {plan.tagline}
+                    </p>
+                  </div>
+
+                  <ul className="space-y-2 pt-3 border-t border-[var(--border-default)] text-xs sm:text-sm text-[var(--color-body)]">
+                    {plan.features.map((feat) => (
+                      <li key={feat} className="flex items-start gap-2">
+                        <Check
+                          className="w-4 h-4 text-[var(--color-primary)] shrink-0 mt-0.5"
+                          aria-hidden="true"
+                        />
+                        <span>{feat}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <p className="text-[11px] text-[var(--color-muted)] pt-3 border-t border-[var(--border-default)]">
+                  {plan.salesBandNote}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. 5-STEP PICKUP JOURNEY + SAFETY & ARCHITECTURE GUARDRAILS */}
       <section className="py-16 lg:py-22 bg-[var(--surface-card)] border-b border-[var(--border-default)]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="max-w-2xl">
             <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[var(--color-heading)]">
               {t(
-                "From search to pickup in five clear steps",
-                "খোঁজা থেকে সংগ্রহ—পাঁচটি সহজ ধাপে"
+                "From search or prescription scan to counter pickup",
+                "খোঁজা বা প্রেসক্রিপশন স্ক্যান থেকে সরাসরি সংগ্রহ"
               )}
             </h2>
             <p className="mt-2.5 text-base text-[var(--color-body)]">
               {t(
-                "No online payment friction or delivery markups in the initial release — just verified availability before you step out.",
-                "প্রাথমিক সংস্করণে কোনো অনলাইন পেমেন্ট বা ডেলিভারি চার্জ নেই—শুধু বের হওয়ার আগে নিশ্চিত স্টক যাচাই।"
+                "Real-time database synchronization keeps customer search and pharmacy shelves aligned without online payment friction or delivery markups.",
+                "রিয়েল-টাইম ডেটাবেস সিঙ্ক গ্রাহকের অনুসন্ধান ও ফার্মেসির শেলফকে সর্বদা সঠিক রাখে।"
               )}
             </p>
           </div>
 
-          <ol className="mt-12 grid grid-cols-1 md:grid-cols-5 gap-8">
+          <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
             {[
               {
                 n: "1",
-                title: t("Search or scan Rx", "ওষুধ খুঁজুন বা স্ক্যান"),
+                title: t("Search or CNN Rx scan", "খুঁজুন বা CNN স্ক্যান"),
                 desc: t(
-                  "Find by brand, generic name, or prescription handwriting assist.",
-                  "ব্র্যান্ড, জেনেরিক নাম বা প্রেসক্রিপশন ছবির সাহায্যে খুঁজুন।"
+                  "Find by brand/generic or upload a prescription photo; confirm flagged candidate names yourself.",
+                  "ব্র্যান্ড/জেনেরিক খুঁজুন বা প্রেসক্রিপশন ছবি থেকে সম্ভাব্য নাম নিশ্চিত করুন।"
                 ),
               },
               {
                 n: "2",
-                title: t("Verify stock", "স্টক যাচাই"),
+                title: t("Compare live or manual stock", "স্টক ও মূল্য তুলনা"),
                 desc: t(
-                  "See digital counts immediately or ask a pharmacy to check.",
-                  "ডিজিটাল স্টক দেখুন অথবা ফার্মেসিকে শেলফ যাচাই করতে বলুন।"
+                  "Compare same-product prices across digital shelves or send a SmartRequest for manual shelf checks.",
+                  "একই মাত্রা ও প্যাকের দাম তুলনা করুন বা ম্যানুয়াল শেলফ যাচাইয়ের অনুরোধ পাঠান।"
                 ),
               },
               {
                 n: "3",
-                title: t("Choose quantity", "পরিমাণ নির্বাচন"),
+                title: t("Submit pickup reservation", "রিজার্ভেশন অনুরোধ"),
                 desc: t(
-                  "Pick the exact packs you need and submit a pickup request.",
-                  "প্রয়োজনীয় প্যাকের সংখ্যা নির্বাচন করে রিজার্ভ রিকোয়েস্ট পাঠান।"
+                  "Choose quantity and request a hold — no stock changes until the pharmacy accepts.",
+                  "প্রয়োজনীয় পরিমাণ নির্বাচন করে অনুরোধ পাঠান — ফার্মেসি গ্রহণ না করা পর্যন্ত স্টক অপরিবর্তিত থাকে।"
                 ),
               },
               {
                 n: "4",
-                title: t("Pharmacy holds it", "ফার্মেসি সংরক্ষণ"),
+                title: t("Atomic stock hold", "অ্যাটমিক স্টক সংরক্ষণ"),
                 desc: t(
-                  "Acceptance moves your packs from Available to Reserved.",
-                  "ফার্মেসি গ্রহণ করলেই আপনার ওষুধ সংরক্ষিত হয়ে যাবে।"
+                  "Acceptance atomically moves packs from Available to Reserved so two buyers never claim the same strip.",
+                  "ফার্মেসি গ্রহণ করলে স্টক সংরক্ষিত হয় যাতে একই ওষুধ দুজনকে বরাদ্দ না হয়।"
                 ),
               },
               {
                 n: "5",
-                title: t("Collect & pay", "সংগ্রহ ও পরিশোধ"),
+                title: t("Collect & pay directly", "সরাসরি সংগ্রহ ও পরিশোধ"),
                 desc: t(
-                  "Show your pickup code, pay the counter directly, done.",
+                  "Show your pickup code, pay the pharmacy counter directly, and stock finalizes as sold.",
                   "পিকআপ কোড দেখিয়ে কাউন্টারে সরাসরি মূল্য পরিশোধ করুন।"
                 ),
               },
@@ -482,34 +504,234 @@ export default function LandingPage() {
               </li>
             ))}
           </ol>
+
+          {/* Safety, Ethics & Technical Trust Strip */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 pt-4">
+            <div className="ss-recessed rounded-[14px] p-5 space-y-2">
+              <p className="text-xs font-bold text-[var(--color-primary)] inline-flex items-center gap-1.5">
+                <Database className="w-4 h-4" aria-hidden="true" />
+                {t("Real-Time Database & Audit", "রিয়েল-টাইম ডেটাবেস ও অডিট")}
+              </p>
+              <p className="text-xs sm:text-sm text-[var(--color-body)] leading-relaxed">
+                {t(
+                  "Live stock, reservations, blood requests, and private chat stay synchronized across connected screens with full role-based audit logging.",
+                  "স্টক, রিজার্ভেশন, রক্তের অনুরোধ ও প্রাইভেট চ্যাট রিয়েল-টাইমে আপডেট হয় এবং গুরুত্বপূর্ণ কাজ অডিট লগে সংরক্ষিত থাকে।"
+                )}
+              </p>
+            </div>
+            <div className="ss-recessed rounded-[14px] p-5 space-y-2">
+              <p className="text-xs font-bold text-[var(--color-primary)] inline-flex items-center gap-1.5">
+                <FileScan className="w-4 h-4" aria-hidden="true" />
+                {t(
+                  "Human-Confirmed AI Only",
+                  "মানব-যাচাইকৃত AI সহায়তা"
+                )}
+              </p>
+              <p className="text-xs sm:text-sm text-[var(--color-body)] leading-relaxed">
+                {t(
+                  "Uncertain handwriting is flagged rather than guessed. ShebaSetu never prescribes, diagnoses, changes dosage, or independently recommends substitutions.",
+                  "অস্পষ্ট লেখা অনুমান না করে ফ্ল্যাগ করা হয়। সেবাসেতু কখনো প্রেসক্রিপশন, রোগ নির্ণয় বা ওষুধ পরিবর্তনের পরামর্শ দেয় না।"
+                )}
+              </p>
+            </div>
+            <div className="ss-recessed rounded-[14px] p-5 space-y-2">
+              <p className="text-xs font-bold text-[#C81E3A] dark:text-[#FB7185] inline-flex items-center gap-1.5">
+                <Lock className="w-4 h-4" aria-hidden="true" />
+                {t("Privacy & Clinical Boundaries", "গোপনীয়তা ও ক্লিনিকাল সীমা")}
+              </p>
+              <p className="text-xs sm:text-sm text-[var(--color-body)] leading-relaxed">
+                {t(
+                  "Donor phones and exact addresses stay private by default. Urgent clinical care must never be delayed waiting for app responses.",
+                  "দাতার ফোন নম্বর ও সঠিক ঠিকানা গোপন থাকে। জরুরি চিকিৎসা কখনো অ্যাপের উত্তরের অপেক্ষায় বিলম্বিত করা উচিত নয়।"
+                )}
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* 5. FINAL EDITORIAL CTA */}
+      {/* 5. UN SDG ALIGNMENT & 8-WEEK DHAKA PILOT ROADMAP */}
+      <section className="py-16 lg:py-22 bg-[var(--paper-canvas)] border-b border-[var(--border-default)]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+          {/* SDG 3.8 & SDG 17.17 */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div className="bg-[var(--surface-card)] rounded-[18px] border border-[var(--border-default)] p-6 sm:p-7 space-y-3">
+              <p className="text-xs font-bold text-[var(--color-primary)] inline-flex items-center gap-1.5">
+                <Globe2 className="w-4 h-4" aria-hidden="true" />
+                {t(
+                  "SDG 3 · Target 3.8 — Essential Healthcare Access",
+                  "SDG 3 · লক্ষ্য ৩.৮ — অত্যাবশ্যক স্বাস্থ্যসেবা"
+                )}
+              </p>
+              <h3 className="font-display text-xl sm:text-2xl font-semibold text-[var(--color-heading)]">
+                {t(
+                  "Faster medicine discovery & safer voluntary blood access",
+                  "দ্রুত ওষুধ অনুসন্ধান ও নিরাপদ স্বেচ্ছায় রক্তদান"
+                )}
+              </h3>
+              <ul className="space-y-2 text-xs sm:text-sm text-[var(--color-body)]">
+                <li>
+                  •{" "}
+                  {t(
+                    "Live stock and reservations cut wasted travel; same-product price comparison helps keep medicines affordable.",
+                    "লাইভ স্টক ও রিজার্ভেশন অপ্রয়োজনীয় যাতায়াত কমায় এবং একই পণ্যের মূল্য তুলনা সাশ্রয়ী করে।"
+                  )}
+                </li>
+                <li>
+                  •{" "}
+                  {t(
+                    "Prescription scanning assists patients with hard-to-read handwriting, backed by pharmacist verification.",
+                    "প্রেসক্রিপশন স্ক্যানিং অস্পষ্ট হাতের লেখা বুঝতে সাহায্য করে এবং ফার্মাসিস্ট তা যাচাই করেন।"
+                  )}
+                </li>
+                <li>
+                  •{" "}
+                  {t(
+                    "Free, hospital-verified blood discovery reaches donors and blood banks in parallel with 120-day recovery protection.",
+                    "বিনামূল্যে হাসপাতাল-যাচাইকৃত রক্ত সমন্বয় একসাথে দাতা ও ব্লাড ব্যাংকে পৌঁছায় এবং ১২০ দিনের সুরক্ষা নিশ্চিত করে।"
+                  )}
+                </li>
+              </ul>
+            </div>
+
+            <div className="bg-[var(--surface-card)] rounded-[18px] border border-[var(--border-default)] p-6 sm:p-7 space-y-3">
+              <p className="text-xs font-bold text-[var(--color-primary)] inline-flex items-center gap-1.5">
+                <HeartHandshake className="w-4 h-4" aria-hidden="true" />
+                {t(
+                  "SDG 17 · Target 17.17 — Multi-Stakeholder Partnerships",
+                  "SDG 17 · লক্ষ্য ১৭.১৭ — অংশীদারিত্ব"
+                )}
+              </p>
+              <h3 className="font-display text-xl sm:text-2xl font-semibold text-[var(--color-heading)]">
+                {t(
+                  "Built on hospitals, pharmacies, blood banks & universities",
+                  "হাসপাতাল, ফার্মেসি, ব্লাড ব্যাংক ও বিশ্ববিদ্যালয়ের সমন্বয়"
+                )}
+              </h3>
+              <ul className="space-y-2 text-xs sm:text-sm text-[var(--color-body)]">
+                <li>
+                  •{" "}
+                  {t(
+                    "Hospitals verify emergency blood requests and confirm outcomes; blood banks, pharmacies, and ambulance operators deliver care.",
+                    "হাসপাতাল অনুরোধ যাচাই ও ফলাফল নিশ্চিত করে; ব্লাড ব্যাংক, ফার্মেসি ও অ্যাম্বুলেন্স প্রোভাইডার সেবা দেয়।"
+                  )}
+                </li>
+                <li>
+                  •{" "}
+                  {t(
+                    "Flat pharmacy subscriptions sustain Pharma, while university drives, NGOs, and CSR grants support Blood without influencing matching.",
+                    "ফার্মেসি সাবস্ক্রিপশন ফার্মাকে টিকিয়ে রাখে, আর বিশ্ববিদ্যালয়, এনজিও ও CSR অনুদান ব্লাড সেবাকে সহায়তা করে।"
+                  )}
+                </li>
+                <li>
+                  •{" "}
+                  {t(
+                    "Impact is measured strictly by confirmed fulfilled outcomes — never by registrations or chat replies alone.",
+                    "প্রভাব পরিমাপ করা হয় কেবল নিশ্চিত ও সম্পন্ন ফলাফলের মাধ্যমে — শুধু নিবন্ধন বা চ্যাট রিপ্লাই দিয়ে নয়।"
+                  )}
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          {/* 8-Week Dhaka Pilot Roadmap */}
+          <div className="space-y-5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="font-display text-2xl sm:text-3xl font-semibold text-[var(--color-heading)] inline-flex items-center gap-2.5">
+                <CalendarRange
+                  className="w-6 h-6 text-[var(--color-primary)]"
+                  aria-hidden="true"
+                />
+                {t("8-Week Dhaka Pilot Plan", "৮-সপ্তাহের ঢাকা পাইলট পরিকল্পনা")}
+              </h2>
+              <span className="text-xs text-[var(--color-muted)]">
+                {t(
+                  "Adoption target with parallel university & hospital Blood onboarding",
+                  "সমান্তরাল বিশ্ববিদ্যালয় ও হাসপাতাল ব্লাড অনবোর্ডিংসহ বাস্তবায়ন লক্ষ্য"
+                )}
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {[
+                {
+                  wk: t("Weeks 1–2", "সপ্তাহ ১–২"),
+                  title: t("Verify & list", "যাচাই ও তালিকাভুক্তি"),
+                  desc: t(
+                    "Register and verify pharmacies; start digital stock listings alongside manual confirmation for paper-based shops.",
+                    "ফার্মেসি নিবন্ধন ও যাচাই; ডিজিটাল স্টকের পাশাপাশি খাতা-নির্ভর দোকানের জন্য ম্যানুয়াল যাচাই চালু।"
+                  ),
+                },
+                {
+                  wk: t("Weeks 3–4", "সপ্তাহ ৩–৪"),
+                  title: t("Photo register digitization", "ছবি থেকে খাতা ডিজিটাইজ"),
+                  desc: t(
+                    "Introduce photo-based stock-register extraction with confidence flags and pharmacist shelf verification.",
+                    "স্টক খাতার ছবি থেকে ড্রাফট ইনভেন্টরি তৈরি ও ফার্মাসিস্টের শেলফ যাচাই চালু।"
+                  ),
+                },
+                {
+                  wk: t("Weeks 5–6", "সপ্তাহ ৫–৬"),
+                  title: t("Live digital reservations", "লাইভ ডিজিটাল রিজার্ভেশন"),
+                  desc: t(
+                    "Activate approved digital inventories and automated atomic reservation synchronization.",
+                    "অনুমোদিত ডিজিটাল ইনভেন্টরি ও স্বয়ংক্রিয় অ্যাটমিক রিজার্ভেশন সিঙ্ক চালু।"
+                  ),
+                },
+                {
+                  wk: t("Weeks 7–8", "সপ্তাহ ৭–৮"),
+                  title: t("Barcode/QR counter sync", "বারকোড/QR কাউন্টার সিঙ্ক"),
+                  desc: t(
+                    "Expand barcode/QR offline sales recording, audit stock accuracy, and reduce manual confirmation overhead.",
+                    "বারকোড/QR অফলাইন বিক্রি সম্প্রসারণ ও স্টক নির্ভুলতা পর্যবেক্ষণ।"
+                  ),
+                },
+              ].map((phase) => (
+                <div
+                  key={phase.wk}
+                  className="bg-[var(--surface-card)] rounded-[14px] border border-[var(--border-default)] p-5 space-y-2"
+                >
+                  <span className="text-xs font-bold text-[var(--color-primary)]">
+                    {phase.wk}
+                  </span>
+                  <h3 className="text-sm sm:text-base font-bold text-[var(--color-heading)]">
+                    {phase.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-[var(--color-body)] leading-relaxed">
+                    {phase.desc}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 6. FINAL EDITORIAL CTA */}
       <section className="py-16 lg:py-20 surface-ocean-rich text-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-5">
           <h2 className="font-display text-3xl sm:text-4xl font-semibold text-white">
             {t(
-              "Walk through the live connected prototype",
-              "সম্পূর্ণ সংযুক্ত ডেমো প্রোটোটাইপ পরীক্ষা করুন"
+              "Explore the connected prototype across every role",
+              "সব ভূমিকায় সম্পূর্ণ সংযুক্ত প্রোটোটাইপ পরীক্ষা করুন"
             )}
           </h2>
           <p className="text-base text-white/80 max-w-2xl mx-auto">
             {t(
-              "No sign-up needed. Switch freely between Patient, Pharmacy, Hospital, and Admin roles in one shared browser session, and reset at any time.",
-              "কোনো ব্যক্তিগত তথ্য ছাড়াই রোগী, ফার্মেসি, হাসপাতাল ও অ্যাডমিন অ্যাকাউন্টের মধ্যে এক ক্লিকে ঘুরে দেখুন।"
+              "Open the main application's Navigation Wheel or switch freely between Patient, Pharmacy, Hospital, and Admin demo accounts in one shared session.",
+              "মূল অ্যাপের নেভিগেশন হুইল ব্যবহার করুন অথবা রোগী, ফার্মেসি, হাসপাতাল ও অ্যাডমিন ডেমো অ্যাকাউন্টের মধ্যে এক ক্লিকে ঘুরে দেখুন।"
             )}
           </p>
           <div className="flex flex-wrap justify-center gap-3 pt-2">
-            <LinkButton href="/login" variant="primary" size="lg">
-              {t("Sign In with Demo Accounts", "ডেমো অ্যাকাউন্টে লগইন")}
+            <LinkButton href="/app" variant="primary" size="lg">
+              {t("Launch Main App", "মূল অ্যাপ চালু করুন")}
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </LinkButton>
             <Link
-              href="/signup"
+              href="/login"
               className="inline-flex items-center justify-center h-12 px-6 text-base font-semibold rounded-[12px] bg-[#1A1A1A] text-white border border-[#333333] hover:bg-[#262626] transition-colors"
             >
-              {t("Create Account", "অ্যাকাউন্ট তৈরি করুন")}
+              {t("Switch Demo Role", "ডেমো ভূমিকা বদলান")}
             </Link>
           </div>
         </div>

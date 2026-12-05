@@ -469,7 +469,10 @@ function PatientMedicinesInner() {
   return (
     <div className="space-y-6">
       {/* Page Header Row */}
-      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+      <div
+        id="medicine-search-workspace"
+        className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 scroll-mt-24"
+      >
         <div>
           <p className="text-xs font-bold uppercase tracking-wider text-[var(--color-primary)]">
             {t(
@@ -499,10 +502,7 @@ function PatientMedicinesInner() {
             className="border-[var(--color-primary)]/40 text-[var(--color-primary)]"
           >
             <FileScan className="w-4 h-4" aria-hidden="true" />
-            {t(
-              "Can't read prescription? AI Rx Scan",
-              "হাতের লেখা অস্পষ্ট? AI Rx স্ক্যান"
-            )}
+            {t("Upload Prescription", "প্রেসক্রিপশন আপলোড")}
           </LinkButton>
         </div>
       </div>

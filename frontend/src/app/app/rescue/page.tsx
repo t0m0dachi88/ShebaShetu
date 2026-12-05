@@ -1,7 +1,5 @@
-"use client";
+import { redirect } from "next/navigation";
 
-import RescuePlannedConceptPage from "@/app/demo/rescue/page";
-
-export default function PatientRescuePage() {
-  return <RescuePlannedConceptPage />;
+export default function PatientRescueRedirectPage() {
+  redirect("/app/future-plans");
 }

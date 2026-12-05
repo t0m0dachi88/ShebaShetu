@@ -8,7 +8,7 @@ import { ToastRegion } from "@/components/ui/confirm-dialog";
 
 export const metadata: Metadata = {
   title: {
-    default: "ShebaSetu (সেবাসেতু) — One Bridge. Connected Healthcare.",
+    default: "ShebaSetu (সেবাসেতু) ",
     template: "%s | ShebaSetu Prototype",
   },
   description:

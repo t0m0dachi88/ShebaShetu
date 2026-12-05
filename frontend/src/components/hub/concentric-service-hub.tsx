@@ -1,9 +1,12 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   ArrowRight,
+  ChevronDown,
+  ChevronUp,
+  Compass,
   Droplets,
   FileScan,
   HeartHandshake,
@@ -13,7 +16,9 @@ import {
   Pill,
   Search,
   ShieldCheck,
+  Sparkles,
   Store,
+  UserRound,
 } from "lucide-react";
 import { useAuth } from "@/context/auth-context";
 import { useLanguage } from "@/context/language-context";
@@ -95,12 +100,12 @@ const PHARMA_SEGMENTS: HubSegmentSpec[] = [
     id: "pharma-ai-rx",
     domain: "pharma",
     ring: "outer",
-    titleEn: "AI Rx Scan",
-    titleBn: "প্রেসক্রিপশন স্ক্যান",
-    subEn: "Handwriting Check",
-    subBn: "হাতের লেখা পাঠ",
+    titleEn: "Upload Rx",
+    titleBn: "প্রেসক্রিপশন",
+    subEn: "Prescription",
+    subBn: "ছবি আপলোড",
     descEn: "Upload a prescription photo to identify candidate medicines and flag unclear lines.",
-    descBn: "প্রেসক্রিপশনের ছবি থেকে ওষুধের নাম শনাক্ত ও অস্পষ্ট লেখা চিহ্নিত করুন।",
+    descBn: "প্রেসক্রিপশনের ছবি আপলোড করে ওষুধের নাম শনাক্ত ও অস্পষ্ট লেখা চিহ্নিত করুন।",
     href: "/app/rx-scan",
     requiredRole: "patient",
     demoAccountId: "usr-patient-1",
@@ -342,9 +347,9 @@ const MOBILE_QUICK_ACTIONS = [
   },
   {
     id: "m-rx",
-    labelEn: "AI Rx Scan",
-    labelBn: "প্রেসক্রিপশন স্ক্যান",
-    subEn: "Handwriting detection",
+    labelEn: "Upload Prescription",
+    labelBn: "প্রেসক্রিপশন আপলোড",
+    subEn: "Photo & handwriting assist",
     href: "/app/rx-scan",
     role: "patient" as const,
     accountId: "usr-patient-1",
@@ -406,13 +411,48 @@ const MOBILE_QUICK_ACTIONS = [
     icon: MessageSquareLock,
     accent: "blood" as const,
   },
+  {
+    id: "m-future",
+    labelEn: "Future Plans",
+    labelBn: "ভবিষ্যৎ পরিকল্পনা",
+    subEn: "Delivery & In-App Pay",
+    href: "/app/future-plans",
+    role: "patient" as const,
+    accountId: "usr-patient-1",
+    icon: Sparkles,
+    accent: "rescue" as const,
+  },
+  {
+    id: "m-profile",
+    labelEn: "My Profile",
+    labelBn: "আমার প্রোফাইল",
+    subEn: "Account & saved areas",
+    href: "/app/profile",
+    role: "patient" as const,
+    accountId: "usr-patient-1",
+    icon: UserRound,
+    accent: "teal" as const,
+  },
 ];
 
-export function ConcentricServiceHub({ className }: { className?: string }) {
+export function ConcentricServiceHub({
+  className,
+  variant = "landing",
+  defaultCollapsed = false,
+}: {
+  className?: string;
+  variant?: "landing" | "app-nav";
+  defaultCollapsed?: boolean;
+}) {
   const router = useRouter();
   const { user, loginAsAccount } = useAuth();
   const { t } = useLanguage();
   const [activeSeg, setActiveSeg] = useState<HubSegmentSpec | null>(null);
+  const [collapsed, setCollapsed] = useState(defaultCollapsed);
+
+  useEffect(() => {
+    setCollapsed(defaultCollapsed);
+  }, [defaultCollapsed]);
 
   const cxL = 446;
   const cxR = 594;
@@ -427,6 +467,15 @@ export function ConcentricServiceHub({ className }: { className?: string }) {
   const navigateSegment = (seg: HubSegmentSpec) => {
     if (!user || user.role !== seg.requiredRole) {
       loginAsAccount(seg.demoAccountId);
+    }
+    if (
+      variant === "app-nav" &&
+      (seg.href === "/app" || seg.href === "/app?source=all")
+    ) {
+      const target = document.getElementById("medicine-search-workspace");
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
     }
     router.push(seg.href);
   };
@@ -574,27 +623,100 @@ export function ConcentricServiceHub({ className }: { className?: string }) {
   };
 
   return (
-    <div className={cn("ss-glass-card rounded-[24px] p-4 sm:p-6 lg:p-7", className)}>
-      <div className="flex flex-wrap items-center justify-between gap-2 mb-2 text-center sm:text-left">
-        <p className="w-full text-center text-xs font-semibold text-[var(--color-primary)]">
-          {t(
-            "Hover, focus, or click any segment on the left (Pharmacy) or right (Blood Network) to launch that module",
-            "বাম পাশের (ফার্মেসি) বা ডান পাশের (ব্লাড নেটওয়ার্ক) যেকোনো অংশে ক্লিক করে সরাসরি সেই মডিউলে যান"
-          )}
-        </p>
-      </div>
+    <nav
+      aria-label={t(
+        "ShebaSetu service navigation wheel",
+        "সেবাসেতু সার্ভিস নেভিগেশন হুইল"
+      )}
+      className={cn(
+        "ss-glass-card rounded-[24px] p-4 sm:p-6 lg:p-7",
+        variant === "app-nav" && "rounded-[20px] p-3.5 sm:p-5",
+        className
+      )}
+    >
+      {variant === "app-nav" ? (
+        <div className="flex flex-wrap items-center justify-between gap-2.5">
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="w-8 h-8 rounded-[10px] bg-[var(--surface-tinted)] border border-[var(--color-primary)]/30 text-[var(--color-primary)] flex items-center justify-center shrink-0">
+              <Compass className="w-4 h-4" aria-hidden="true" />
+            </span>
+            <div className="min-w-0">
+              <p className="text-xs sm:text-sm font-bold text-[var(--color-heading)] truncate">
+                {t("ShebaSetu Navigation Wheel", "সেবাসেতু নেভিগেশন হুইল")}
+              </p>
+              <p className="text-[11px] text-[var(--color-muted)] truncate">
+                {t(
+                  "Navigate Pharma, Upload Prescription, Blood, Future Plans & Portals",
+                  "ফার্মা, প্রেসক্রিপশন আপলোড, ব্লাড, ভবিষ্যৎ পরিকল্পনা ও পোর্টালে যান"
+                )}
+              </p>
+            </div>
+          </div>
 
-      {/* Desktop & Tablet Interactive Concentric SVG Hub */}
-      <div className="w-full overflow-hidden">
-        <svg
-          viewBox="0 0 1040 500"
-          role="group"
-          aria-label={t(
-            "Interactive ShebaSetu Pharmacy and Blood Network Hub",
-            "সেবাসেতু ফার্মেসি ও ব্লাড নেটওয়ার্ক ইন্টারেক্টিভ হাব"
-          )}
-          className="w-full h-auto max-h-[470px] select-none"
-        >
+          <div className="flex flex-wrap items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => router.push("/app/future-plans")}
+              className="min-h-9 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[10px] text-xs font-semibold bg-[var(--surface-elevated)] border border-[#B45309]/35 text-[#B45309] dark:text-[#FBBF24] hover:border-[#B45309] transition-colors"
+            >
+              <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+              {t("Future Plans", "ভবিষ্যৎ পরিকল্পনা")}
+            </button>
+            <button
+              type="button"
+              onClick={() => router.push("/app/profile")}
+              className="min-h-9 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[10px] text-xs font-semibold bg-[var(--surface-elevated)] border border-[var(--border-strong)] text-[var(--color-heading)] hover:border-[var(--color-primary)] transition-colors"
+            >
+              <UserRound className="w-3.5 h-3.5" aria-hidden="true" />
+              {t("Profile", "প্রোফাইল")}
+            </button>
+            <button
+              type="button"
+              aria-expanded={!collapsed}
+              onClick={() => setCollapsed((c) => !c)}
+              className="min-h-9 inline-flex items-center gap-1 px-3 py-1.5 rounded-[10px] text-xs font-semibold bg-[var(--surface-card)] border border-[var(--border-strong)] text-[var(--color-heading)] hover:bg-[var(--surface-elevated)] transition-colors"
+            >
+              {collapsed ? (
+                <>
+                  {t("Open wheel", "হুইল খুলুন")}
+                  <ChevronDown className="w-3.5 h-3.5" aria-hidden="true" />
+                </>
+              ) : (
+                <>
+                  {t("Hide wheel", "হুইল লুকান")}
+                  <ChevronUp className="w-3.5 h-3.5" aria-hidden="true" />
+                </>
+              )}
+            </button>
+          </div>
+        </div>
+      ) : (
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-2 text-center sm:text-left">
+          <p className="w-full text-center text-xs font-semibold text-[var(--color-primary)]">
+            {t(
+              "Hover, focus, or click any segment on the left (Pharmacy) or right (Blood Network) to launch that module",
+              "বাম পাশের (ফার্মেসি) বা ডান পাশের (ব্লাড নেটওয়ার্ক) যেকোনো অংশে ক্লিক করে সরাসরি সেই মডিউলে যান"
+            )}
+          </p>
+        </div>
+      )}
+
+      {!collapsed ? (
+        <div className={cn(variant === "app-nav" && "mt-3 pt-3 border-t border-[var(--border-default)]")}>
+          {/* Desktop, Tablet & Mobile Interactive Concentric SVG Hub */}
+          <div className="w-full overflow-hidden">
+            <svg
+              viewBox="0 0 1040 500"
+              role="group"
+              aria-label={t(
+                "Interactive ShebaSetu Pharmacy and Blood Network Hub",
+                "সেবাসেতু ফার্মেসি ও ব্লাড নেটওয়ার্ক ইন্টারেক্টিভ হাব"
+              )}
+              className={cn(
+                "w-full h-auto select-none",
+                variant === "app-nav" ? "max-h-[420px]" : "max-h-[470px]"
+              )}
+            >
           {/* Left & Right Subtle Lifeline ECG Waveforms */}
           <polyline
             points="24,250 112,250 126,226 140,278 154,240 166,250 188,250"
@@ -808,11 +930,12 @@ export function ConcentricServiceHub({ className }: { className?: string }) {
         )}
       </div>
 
-      {/* Mobile Touch-First Quick Grid (< 640px) — Guarantees >= 44px Touch Targets */}
+      {/* Mobile Touch-First Quick Grid (< 640px) — Guarantees >= 48px Touch Targets */}
       <div className="sm:hidden mt-4 pt-4 border-t border-[var(--border-default)] grid grid-cols-2 gap-2">
         {MOBILE_QUICK_ACTIONS.map((item) => {
           const Icon = item.icon;
           const isBlood = item.accent === "blood";
+          const isRescue = item.accent === "rescue";
           return (
             <button
               key={item.id}
@@ -821,19 +944,33 @@ export function ConcentricServiceHub({ className }: { className?: string }) {
                 if (!user || user.role !== item.role) {
                   loginAsAccount(item.accountId);
                 }
+                if (variant === "app-nav" && item.href === "/app") {
+                  const target = document.getElementById(
+                    "medicine-search-workspace"
+                  );
+                  if (target) {
+                    target.scrollIntoView({ behavior: "smooth", block: "start" });
+                  }
+                }
                 router.push(item.href);
               }}
               className={cn(
                 "min-h-12 text-left rounded-[12px] border p-2.5 flex items-center gap-2.5 transition-colors",
                 isBlood
                   ? "border-[#C81E3A]/35 bg-[var(--surface-elevated)] hover:border-[#C81E3A]"
+                  : isRescue
+                  ? "border-[#B45309]/35 bg-[var(--surface-elevated)] hover:border-[#B45309]"
                   : "border-[var(--border-strong)] bg-[var(--surface-elevated)] hover:border-[var(--color-primary)]"
               )}
             >
               <span
                 className={cn(
                   "w-8 h-8 rounded-lg flex items-center justify-center shrink-0 text-white",
-                  isBlood ? "bg-[#C81E3A]" : "bg-[var(--color-primary)]"
+                  isBlood
+                    ? "bg-[#C81E3A]"
+                    : isRescue
+                    ? "bg-[#B45309]"
+                    : "bg-[var(--color-primary)]"
                 )}
               >
                 <Icon className="w-4 h-4" aria-hidden="true" />
@@ -850,6 +987,8 @@ export function ConcentricServiceHub({ className }: { className?: string }) {
           );
         })}
       </div>
-    </div>
+        </div>
+      ) : null}
+    </nav>
   );
 }

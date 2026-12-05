@@ -5,33 +5,35 @@ export const SUBSCRIPTION_PLANS: SubscriptionPlan[] = [
     id: "basic",
     name: "Basic",
     monthlyPriceBDT: 500,
-    tagline: "Core digital shelf & reservation sync for neighbourhood pharmacies",
+    tagline:
+      "Complete primary setup with digital shelf, reservations & barcode/QR counter sales",
     salesBandNote:
-      "Entry monthly tier (BDT 500/mo). Exact completed ShebaSetu sales bands to be finalized after pilot validation.",
+      "Flat BDT 500/month — never based on sales volume, zero per-order commission, never affects search ranking.",
     entitlements: {
       digitalInventory: true,
       reservationSync: true,
       basicReports: true,
-      offlineBarcodeAndQrSales: false,
+      offlineBarcodeAndQrSales: true,
       lowStockAndExpiryAlerts: false,
       advancedAnalytics: false,
       aiRestockingIntelligence: false,
     },
     features: [
-      "Verified digital medicine catalogue & public search listing",
-      "Photograph-based physical register digitisation with staff review",
-      "Customer reservation queue & automatic stock synchronization",
-      "Available, reserved & physical stock tracking",
-      "Basic monthly completed ShebaSetu pickup summary",
+      "Pharmacy dashboard, digital inventory & verified medicine listing",
+      "Barcode scan & ShebaSetu QR-assisted offline counter sales",
+      "Photo-based stock-register digitization with human review",
+      "Order & reservation management with atomic stock synchronization",
+      "Available, reserved & physical stock tracking with audit log",
     ],
   },
   {
     id: "growth",
     name: "Growth",
     monthlyPriceBDT: 750,
-    tagline: "Counter sales synchronization, stock alerts & staff accountability",
+    tagline:
+      "Online + offline sales analytics, staff accountability & stock alerts",
     salesBandNote:
-      "Mid monthly tier (BDT 750/mo) based on completed ShebaSetu pickup orders; offline counter sales never increase billing.",
+      "Flat BDT 750/month — predictable fixed pricing regardless of monthly order volume.",
     highlighted: true,
     entitlements: {
       digitalInventory: true,
@@ -44,19 +46,20 @@ export const SUBSCRIPTION_PLANS: SubscriptionPlan[] = [
     },
     features: [
       "Everything in Basic",
-      "Barcode counter scan & ShebaSetu QR-assisted offline sales",
-      "Multi-staff counter attribution & audit log",
-      "Automated low-stock & 90-day batch expiry alerts",
-      "Online vs. offline channel sales breakdown charts",
+      "Sales analytics covering both ShebaSetu (online) & offline counter sales",
+      "Multi-staff counter attribution & movement history",
+      "Automated low-stock, stale-record & batch expiry alerts",
+      "Channel comparison charts for counter vs. reservation turnover",
     ],
   },
   {
     id: "premium",
     name: "Premium",
     monthlyPriceBDT: 1000,
-    tagline: "Full operational suite with simulated AI restocking intelligence",
+    tagline:
+      "Machine-learning demand tracking & advisory restocking suggestions",
     salesBandNote:
-      "Capped maximum tier (BDT 1,000/mo cap). Zero per-order commission and zero customer platform fees.",
+      "Flat BDT 1,000/month — zero per-order commission, zero customer platform fees, advisory AI only.",
     entitlements: {
       digitalInventory: true,
       reservationSync: true,
@@ -68,10 +71,10 @@ export const SUBSCRIPTION_PLANS: SubscriptionPlan[] = [
     },
     features: [
       "Everything in Growth",
-      "Simulated AI restocking quantity recommendations",
-      "Combined ShebaSetu pickup + offline counter demand trend analysis",
-      "Batch-expiry-aware replenishment sizing",
-      "Priority stock-out risk flagging for high-velocity medicines",
+      "Machine-learning demand tracking across online & offline sales (demo)",
+      "Advisory restocking quantity suggestions — owner always decides",
+      "High-demand medicine velocity & stock-out risk flagging",
+      "Batch-expiry-aware replenishment guidance",
     ],
   },
 ];
