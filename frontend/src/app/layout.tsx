@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { DemoProvider } from "@/context/demo-context";
+import { AuthProvider } from "@/context/auth-context";
 import { ThemeProvider } from "@/context/theme-context";
+import { LanguageProvider } from "@/context/language-context";
 import { ToastRegion } from "@/components/ui/confirm-dialog";
 
 export const metadata: Metadata = {
@@ -46,10 +48,14 @@ export default function RootLayout({
       </head>
       <body className="min-h-screen flex flex-col antialiased">
         <ThemeProvider>
-          <DemoProvider>
-            {children}
-            <ToastRegion />
-          </DemoProvider>
+          <LanguageProvider>
+            <DemoProvider>
+              <AuthProvider>
+                {children}
+                <ToastRegion />
+              </AuthProvider>
+            </DemoProvider>
+          </LanguageProvider>
         </ThemeProvider>
       </body>
     </html>

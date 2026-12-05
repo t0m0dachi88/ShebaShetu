@@ -53,7 +53,7 @@ export default function PharmacySubscriptionPage() {
         subtitle="Switch demo plans in one click to test feature access across Basic, Growth, and Premium tiers."
         actions={
           <Link
-            href="/demo/pharmacy/analytics"
+            href="/pharmacy/analytics"
             className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-[10px] text-xs sm:text-sm font-semibold bg-[var(--surface-tinted)] text-[var(--color-primary)] border border-[#BDDCD6] hover:bg-[#dceee9]"
           >
             <Sparkles className="w-4 h-4" aria-hidden="true" />

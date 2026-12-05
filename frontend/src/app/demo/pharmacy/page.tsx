@@ -83,7 +83,7 @@ export default function PharmacyOverviewPage() {
         actions={
           <>
             <LinkButton
-              href="/demo/pharmacy/inventory?tab=digitize"
+              href="/pharmacy/inventory?tab=digitize"
               variant="secondary"
               size="sm"
             >
@@ -91,7 +91,7 @@ export default function PharmacyOverviewPage() {
               Digitize Register
             </LinkButton>
             <LinkButton
-              href="/demo/pharmacy/sales"
+              href="/pharmacy/sales"
               variant="primary"
               size="sm"
             >
@@ -116,7 +116,7 @@ export default function PharmacyOverviewPage() {
             </p>
           </div>
           <LinkButton
-            href="/demo/pharmacy/inventory?tab=digitize"
+            href="/pharmacy/inventory?tab=digitize"
             variant="primary"
             size="sm"
           >
@@ -163,7 +163,7 @@ export default function PharmacyOverviewPage() {
               Action Queue ({pendingReservations.length + manualChecks.length})
             </h2>
             <Link
-              href="/demo/pharmacy/reservations"
+              href="/pharmacy/reservations"
               className="inline-flex items-center gap-1 text-xs font-bold text-[var(--color-primary)] hover:underline"
             >
               Manage All Requests
@@ -211,7 +211,7 @@ export default function PharmacyOverviewPage() {
                       Quick Confirm
                     </PrimaryButton>
                     <LinkButton
-                      href="/demo/pharmacy/reservations"
+                      href="/pharmacy/reservations"
                       variant="secondary"
                       size="sm"
                     >
@@ -236,7 +236,7 @@ export default function PharmacyOverviewPage() {
                     </p>
                   </div>
                   <LinkButton
-                    href="/demo/pharmacy/reservations"
+                    href="/pharmacy/reservations"
                     variant="secondary"
                     size="sm"
                   >
@@ -255,7 +255,7 @@ export default function PharmacyOverviewPage() {
               Low-Stock & Expiry Watch
             </h2>
             <Link
-              href="/demo/pharmacy/inventory"
+              href="/pharmacy/inventory"
               className="text-xs font-bold text-[var(--color-primary)] hover:underline"
             >
               Open Inventory
@@ -306,7 +306,7 @@ export default function PharmacyOverviewPage() {
 
           <div className="pt-2 border-t border-[var(--border-default)]">
             <Link
-              href="/demo/pharmacy/analytics"
+              href="/pharmacy/analytics"
               className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--color-primary)] hover:underline"
             >
               <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
@@ -329,7 +329,7 @@ export default function PharmacyOverviewPage() {
             </p>
           </div>
           <Link
-            href="/demo/pharmacy/sales"
+            href="/pharmacy/sales"
             className="text-xs font-bold text-[var(--color-primary)] hover:underline"
           >
             Sales History

@@ -93,7 +93,7 @@ export default function PharmacyAnalyticsPage() {
         subtitle="Combines ShebaSetu reservation pickups with recorded barcode/QR counter sales to surface demand velocity and expiry-aware replenishment suggestions."
         actions={
           <Link
-            href="/demo/pharmacy/subscription"
+            href="/pharmacy/subscription"
             className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-[10px] text-xs sm:text-sm font-semibold bg-white border border-[var(--border-strong)] text-[var(--color-heading)] hover:bg-[var(--surface-tinted)]"
           >
             Manage Plan Tier

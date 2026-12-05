@@ -266,8 +266,32 @@ export type BloodRequestStatus =
   | "Cancelled"
   | "Expired";
 
+export type UserRole = "patient" | "pharmacy" | "hospital" | "admin";
+
+export type DemoAccount = {
+  id: string;
+  name: string;
+  email: string;
+  password: string;
+  role: UserRole;
+  roleLabel: string;
+  subtitle: string;
+  area?: string;
+  pharmacyId?: string;
+  hospitalName?: string;
+  phoneMasked: string;
+};
+
+export type DonorDonationRecord = {
+  id: string;
+  date: string;
+  facility: string;
+  verified: boolean;
+};
+
 export type BloodDonor = {
   id: string;
+  userId?: string;
   displayName: string;
   bloodGroup: BloodGroup;
   verificationSource: "Facility-verified" | "Self-reported";
@@ -279,10 +303,13 @@ export type BloodDonor = {
     | "Taking a break"
     | "Inactive";
   cooldownUntil?: string;
+  daysSinceLastDonation?: number;
+  donationHistory?: DonorDonationRecord[];
   lastVerifiedDonation?: {
     date: string;
     facility: string;
   };
+  lastSelfReportedDonation?: string;
   willingToCommunicate: boolean;
   maskedPhone: string;
   revealedPhone: string;

@@ -70,44 +70,37 @@ export function SiteFooter() {
 
           <div className="lg:col-span-3 space-y-3">
             <h2 className="text-sm font-bold text-white tracking-wide">
-              Interactive Environments
+              Role Workspaces
             </h2>
             <ul className="space-y-2 text-sm text-[#A3A3A3]">
               <li>
-                <Link href="/demo" className="hover:text-white transition-colors">
-                  Role Selection Hub
+                <Link href="/login" className="hover:text-white transition-colors">
+                  Sign In &amp; Demo Accounts
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/demo/customer"
-                  className="hover:text-white transition-colors"
-                >
-                  Pharma Customer Experience
+                <Link href="/signup" className="hover:text-white transition-colors">
+                  Create Patient / Pharmacy Account
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/demo/pharmacy"
-                  className="hover:text-white transition-colors"
-                >
-                  Pharmacy Operations Portal
+                <Link href="/app" className="hover:text-white transition-colors">
+                  Patient App (Medicines &amp; Blood)
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/demo/blood"
-                  className="hover:text-white transition-colors"
-                >
-                  ShebaSetu Blood (Community Preview)
+                <Link href="/pharmacy" className="hover:text-white transition-colors">
+                  Pharmacy Management Portal
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/demo/admin"
-                  className="hover:text-white transition-colors"
-                >
-                  Platform Ecosystem Overview
+                <Link href="/hospital" className="hover:text-white transition-colors">
+                  Hospital Verification Desk
+                </Link>
+              </li>
+              <li>
+                <Link href="/admin" className="hover:text-white transition-colors">
+                  Platform Administration
                 </Link>
               </li>
             </ul>

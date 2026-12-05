@@ -264,7 +264,7 @@ export default function HowItWorksPage() {
               </p>
             </div>
             <div className="flex flex-wrap gap-3">
-              <LinkButton href="/demo" variant="primary">
+              <LinkButton href="/login" variant="primary">
                 Launch Interactive Demo
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </LinkButton>

@@ -142,7 +142,7 @@ export default function AboutPage() {
               inventory automatically.
             </p>
           </div>
-          <LinkButton href="/demo" variant="primary" size="lg">
+          <LinkButton href="/login" variant="primary" size="lg">
             Open Interactive Demo
           </LinkButton>
         </div>

@@ -1,4 +1,5 @@
 import type {
+  BloodDonor,
   DemoNotification,
   DemoState,
   ManualStockRequest,
@@ -1448,4 +1449,78 @@ export function computeSimulatedAiRecommendations(
       }
       return b.totalUnits7d - a.totalUnits7d;
     });
+}
+
+/* -------------------------------------------------------------------------- */
+/*  ShebaSetu Blood — 4-Month (120-Day) Donor Health & Cooldown Rules         */
+/* -------------------------------------------------------------------------- */
+
+export const DONOR_COOLDOWN_DAYS = 120;
+
+export function getDonorDaysSinceLastDonation(
+  donor: Pick<
+    BloodDonor,
+    "daysSinceLastDonation" | "lastVerifiedDonation" | "lastSelfReportedDonation"
+  >,
+  referenceIsoDate = "2026-12-05"
+): number | null {
+  if (typeof donor.daysSinceLastDonation === "number") {
+    return Math.max(0, Math.round(donor.daysSinceLastDonation));
+  }
+  const rawDate =
+    donor.lastVerifiedDonation?.date || donor.lastSelfReportedDonation;
+  if (!rawDate) return null;
+  const lastMs = new Date(rawDate).getTime();
+  const refMs = new Date(referenceIsoDate).getTime();
+  if (Number.isNaN(lastMs) || Number.isNaN(refMs)) return null;
+  const diffDays = Math.floor((refMs - lastMs) / (1000 * 60 * 60 * 24));
+  return Math.max(0, diffDays);
+}
+
+export function isDonorInCooldown(
+  donor: Pick<
+    BloodDonor,
+    | "daysSinceLastDonation"
+    | "lastVerifiedDonation"
+    | "lastSelfReportedDonation"
+    | "cooldownUntil"
+  >,
+  referenceIsoDate = "2026-12-05"
+): boolean {
+  const days = getDonorDaysSinceLastDonation(donor, referenceIsoDate);
+  if (days !== null) {
+    return days < DONOR_COOLDOWN_DAYS;
+  }
+  if (donor.cooldownUntil) {
+    const untilMs = new Date(donor.cooldownUntil).getTime();
+    const refMs = new Date(referenceIsoDate).getTime();
+    if (!Number.isNaN(untilMs) && !Number.isNaN(refMs)) {
+      return untilMs > refMs;
+    }
+  }
+  return false;
+}
+
+export function getRemainingCooldownDays(
+  donor: Pick<
+    BloodDonor,
+    | "daysSinceLastDonation"
+    | "lastVerifiedDonation"
+    | "lastSelfReportedDonation"
+    | "cooldownUntil"
+  >,
+  referenceIsoDate = "2026-12-05"
+): number {
+  const days = getDonorDaysSinceLastDonation(donor, referenceIsoDate);
+  if (days !== null) {
+    return Math.max(0, DONOR_COOLDOWN_DAYS - days);
+  }
+  if (donor.cooldownUntil) {
+    const untilMs = new Date(donor.cooldownUntil).getTime();
+    const refMs = new Date(referenceIsoDate).getTime();
+    if (!Number.isNaN(untilMs) && !Number.isNaN(refMs)) {
+      return Math.max(0, Math.ceil((untilMs - refMs) / (1000 * 60 * 60 * 24)));
+    }
+  }
+  return 0;
 }

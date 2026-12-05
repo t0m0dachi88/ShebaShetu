@@ -108,7 +108,7 @@ export default function ContactPage() {
                 </li>
               </ol>
               <div className="pt-2">
-                <LinkButton href="/demo" variant="primary" className="w-full">
+                <LinkButton href="/login" variant="primary" className="w-full">
                   Start Interactive Evaluation
                 </LinkButton>
               </div>
@@ -184,7 +184,7 @@ export default function ContactPage() {
                     >
                       Submit Another Sample Entry
                     </SecondaryButton>
-                    <LinkButton href="/demo" variant="primary" size="sm">
+                    <LinkButton href="/login" variant="primary" size="sm">
                       Go to Interactive Demo
                     </LinkButton>
                   </div>

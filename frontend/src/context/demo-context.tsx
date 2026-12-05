@@ -11,6 +11,7 @@ import React, {
 } from "react";
 import { createInitialDemoState } from "@/data/mock-data";
 import {
+  DONOR_COOLDOWN_DAYS,
   addMedicineToInventory,
   adjustInventoryStock,
   approveDigitizedRegisterRows,
@@ -49,7 +50,13 @@ type DemoContextValue = {
   toasts: ToastMessage[];
   pushToast: (title: string, tone?: ToastMessage["tone"]) => void;
   dismissToast: (id: string) => void;
-  setActivePharmacy: (pharmacyId: string) => void;
+  setActivePharmacy: (pharmacyId: string, silent?: boolean) => void;
+  registerNewPharmacy: (params: {
+    name: string;
+    area: string;
+    responsiblePharmacist: string;
+    licenseCode: string;
+  }) => string;
   resetDemo: () => void;
   markNotificationsRead: (audience: "customer" | "pharmacy") => void;
   /* Pharma Actions */
@@ -137,6 +144,21 @@ type DemoContextValue = {
     tier: SubscriptionTierId
   ) => OperationResult;
   /* Blood Community Preview Actions */
+  registerUserAsBloodDonor: (params: {
+    userId: string;
+    displayName: string;
+    bloodGroup: BloodGroup;
+    verificationSource: "Facility-verified" | "Self-reported";
+    generalArea: string;
+    lastSelfReportedDonation?: string;
+    phoneNumber: string;
+  }) => void;
+  updateDonorAvailability: (
+    donorId: string,
+    status: "Available for requests" | "Temporarily unavailable" | "Taking a break" | "Inactive"
+  ) => void;
+  donorRespondToRequest: (donorId: string, accept: boolean) => void;
+  simulateDonorCooldownDays: (donorId: string, days: number) => void;
   createBloodRequest: (params: {
     bloodGroup: BloodGroup;
     component: string;
@@ -224,14 +246,57 @@ export function DemoProvider({ children }: { children: React.ReactNode }) {
   );
 
   const setActivePharmacy = useCallback(
-    (pharmacyId: string) => {
-      setState((prev) => ({ ...prev, activePharmacyId: pharmacyId }));
-      const found = state.pharmacies.find((p) => p.id === pharmacyId);
-      if (found) {
-        pushToast(`Switched pharmacy workspace to ${found.name}.`, "info");
+    (pharmacyId: string, silent = false) => {
+      setState((prev) => {
+        if (prev.activePharmacyId === pharmacyId) return prev;
+        return { ...prev, activePharmacyId: pharmacyId };
+      });
+      if (!silent) {
+        const found = stateRef.current.pharmacies.find((p) => p.id === pharmacyId);
+        if (found) {
+          pushToast(`Switched pharmacy workspace to ${found.name}.`, "info");
+        }
       }
     },
-    [pushToast, state.pharmacies]
+    [pushToast]
+  );
+
+  const registerNewPharmacy: DemoContextValue["registerNewPharmacy"] = useCallback(
+    (params) => {
+      const newId = `pharma-custom-${Date.now()}`;
+      setState((prev) => {
+        const nextPharmacy = {
+          id: newId,
+          name: params.name,
+          banglaName: params.name,
+          area: `${params.area} (Demo Area)`,
+          distanceKm: 1.4,
+          inventoryMode: "manual_transition" as const,
+          verificationStatus: "under_review" as const,
+          onboardingWeek: 1,
+          licenseCode: params.licenseCode,
+          responsiblePharmacist: params.responsiblePharmacist,
+          subscriptionTier: "basic" as const,
+          hours: "9:00 AM – 10:30 PM",
+          staffAccounts: [
+            {
+              id: `stf-${Date.now()}`,
+              name: params.responsiblePharmacist,
+              role: "Owner & Responsible Pharmacist",
+            },
+          ],
+        };
+        const nextState = {
+          ...prev,
+          activePharmacyId: newId,
+          pharmacies: [nextPharmacy, ...prev.pharmacies],
+        };
+        stateRef.current = nextState;
+        return nextState;
+      });
+      return newId;
+    },
+    []
   );
 
   const resetDemo = useCallback(() => {
@@ -369,6 +434,135 @@ export function DemoProvider({ children }: { children: React.ReactNode }) {
           updatePharmacySubscriptionTier(prev, { pharmacyId, tier })
         ),
       [applyResult]
+    );
+
+  const registerUserAsBloodDonor: DemoContextValue["registerUserAsBloodDonor"] =
+    useCallback(
+      (params) => {
+        const cleanedPhone = params.phoneNumber.trim() || "+880 1711-004812";
+        const masked =
+          cleanedPhone.length >= 4
+            ? `+880 17••-••${cleanedPhone.slice(-4)}`
+            : "+880 17••-••4812";
+        const donorId = `dnr-usr-${params.userId}`;
+        setState((prev) => {
+          const exists = prev.bloodDonors.some((d) => d.userId === params.userId);
+          const daysDiff = params.lastSelfReportedDonation
+            ? Math.max(
+                0,
+                Math.floor(
+                  (new Date("2026-12-05").getTime() -
+                    new Date(params.lastSelfReportedDonation).getTime()) /
+                    (1000 * 60 * 60 * 24)
+                )
+              )
+            : undefined;
+          const inCooldown =
+            typeof daysDiff === "number" && daysDiff < DONOR_COOLDOWN_DAYS;
+          const newDonor = {
+            id: donorId,
+            userId: params.userId,
+            displayName: params.displayName,
+            bloodGroup: params.bloodGroup,
+            verificationSource: params.verificationSource,
+            generalArea: `${params.generalArea} (Approximate)`,
+            distanceKm: 0.9,
+            availabilityStatus: inCooldown
+              ? ("Temporarily unavailable" as const)
+              : ("Available for requests" as const),
+            daysSinceLastDonation: daysDiff,
+            lastSelfReportedDonation: params.lastSelfReportedDonation || undefined,
+            donationHistory: params.lastSelfReportedDonation
+              ? [
+                  {
+                    id: `dh-usr-${Date.now()}`,
+                    date: params.lastSelfReportedDonation,
+                    facility:
+                      params.verificationSource === "Facility-verified"
+                        ? "Authorized Transfusion Facility (Demo)"
+                        : "Self-Reported Community Donation",
+                    verified: params.verificationSource === "Facility-verified",
+                  },
+                ]
+              : [],
+            willingToCommunicate: !inCooldown,
+            maskedPhone: masked,
+            revealedPhone: `${cleanedPhone} (Demo)`,
+          };
+          return {
+            ...prev,
+            bloodDonors: exists
+              ? prev.bloodDonors.map((d) =>
+                  d.userId === params.userId ? { ...d, ...newDonor } : d
+                )
+              : [newDonor, ...prev.bloodDonors],
+          };
+        });
+        pushToast(
+          `You are now registered as a voluntary ${params.bloodGroup} blood donor! Your phone stays private by default.`,
+          "success"
+        );
+      },
+      [pushToast]
+    );
+
+  const updateDonorAvailability: DemoContextValue["updateDonorAvailability"] =
+    useCallback(
+      (donorId, status) => {
+        setState((prev) => ({
+          ...prev,
+          bloodDonors: prev.bloodDonors.map((d) =>
+            d.id === donorId
+              ? {
+                  ...d,
+                  availabilityStatus: status,
+                  willingToCommunicate: status === "Available for requests",
+                }
+              : d
+          ),
+        }));
+        pushToast(`Donor availability updated to "${status}".`, "info");
+      },
+      [pushToast]
+    );
+
+  const donorRespondToRequest: DemoContextValue["donorRespondToRequest"] =
+    useCallback(
+      (donorId, accept) => {
+        const nowIso = new Date().toISOString();
+        setState((prev) => {
+          const donor = prev.bloodDonors.find((d) => d.id === donorId);
+          if (!donor) return prev;
+          if (!accept) {
+            return prev;
+          }
+          return {
+            ...prev,
+            bloodRequest: {
+              ...prev.bloodRequest,
+              activeDonorId: donor.id,
+              status: "Coordination underway",
+              messages: [
+                ...prev.bloodRequest.messages,
+                {
+                  id: `msg-${Date.now()}`,
+                  sender: "donor",
+                  senderLabel: `${donor.displayName} (Voluntary Donor)`,
+                  text: "I am willing to help coordinate for this request. Let's confirm timing at the hospital transfusion desk via Private Connect.",
+                  timestamp: nowIso,
+                },
+              ],
+            },
+          };
+        });
+        pushToast(
+          accept
+            ? "You offered to help! Request-linked Private Connect chat is now open."
+            : "Request declined — donors can always decline without penalty.",
+          accept ? "success" : "info"
+        );
+      },
+      [pushToast]
     );
 
   const createBloodRequest: DemoContextValue["createBloodRequest"] =
@@ -519,6 +713,48 @@ export function DemoProvider({ children }: { children: React.ReactNode }) {
     [pushToast]
   );
 
+  const simulateDonorCooldownDays: DemoContextValue["simulateDonorCooldownDays"] =
+    useCallback((donorId, days) => {
+      const clamped = Math.max(0, Math.min(365, Math.round(days)));
+      const inCooldown = clamped < DONOR_COOLDOWN_DAYS;
+      const refMs = new Date("2026-12-05T00:00:00Z").getTime();
+      const simulatedLastDate = new Date(
+        refMs - clamped * 24 * 60 * 60 * 1000
+      )
+        .toISOString()
+        .slice(0, 10);
+      const simulatedUntilDate = inCooldown
+        ? new Date(
+            refMs + (DONOR_COOLDOWN_DAYS - clamped) * 24 * 60 * 60 * 1000
+          )
+            .toISOString()
+            .slice(0, 10)
+        : undefined;
+
+      setState((prev) => ({
+        ...prev,
+        bloodDonors: prev.bloodDonors.map((d) =>
+          d.id === donorId
+            ? {
+                ...d,
+                daysSinceLastDonation: clamped,
+                cooldownUntil: simulatedUntilDate,
+                availabilityStatus: inCooldown
+                  ? "Temporarily unavailable"
+                  : "Available for requests",
+                willingToCommunicate: !inCooldown,
+                lastVerifiedDonation: d.lastVerifiedDonation
+                  ? { ...d.lastVerifiedDonation, date: simulatedLastDate }
+                  : undefined,
+                lastSelfReportedDonation: d.lastVerifiedDonation
+                  ? d.lastSelfReportedDonation
+                  : simulatedLastDate,
+              }
+            : d
+        ),
+      }));
+    }, []);
+
   const recordHospitalVerifiedDonation = useCallback(
     (donorId: string) => {
       setState((prev) => ({
@@ -529,13 +765,24 @@ export function DemoProvider({ children }: { children: React.ReactNode }) {
                 ...d,
                 verificationSource: "Facility-verified" as const,
                 availabilityStatus: "Temporarily unavailable" as const,
-                cooldownUntil: "2027-03-05",
+                daysSinceLastDonation: 0,
+                cooldownUntil: "2027-04-04",
                 willingToCommunicate: false,
                 lastVerifiedDonation: {
                   date: "2026-12-05",
                   facility:
                     "City General Teaching Hospital — Authorized Transfusion Desk (Demo)",
                 },
+                donationHistory: [
+                  {
+                    id: `dh-hosp-${Date.now()}`,
+                    date: "2026-12-05",
+                    facility:
+                      "City General Teaching Hospital — Authorized Transfusion Desk (Demo)",
+                    verified: true,
+                  },
+                  ...(d.donationHistory ?? []),
+                ],
               }
             : d
         ),
@@ -549,7 +796,7 @@ export function DemoProvider({ children }: { children: React.ReactNode }) {
         },
       }));
       pushToast(
-        "Facility confirmed donation: marked request Fulfilled and applied proposed 3-month donor cooldown.",
+        "Facility confirmed donation: marked request Fulfilled and applied 4-month (120-day) donor health cooldown.",
         "success"
       );
     },
@@ -582,6 +829,7 @@ export function DemoProvider({ children }: { children: React.ReactNode }) {
       pushToast,
       dismissToast,
       setActivePharmacy,
+      registerNewPharmacy,
       resetDemo,
       markNotificationsRead,
       requestReservation,
@@ -596,6 +844,10 @@ export function DemoProvider({ children }: { children: React.ReactNode }) {
       addMedicine,
       approveRegisterDigitisation,
       switchSubscriptionTier,
+      registerUserAsBloodDonor,
+      updateDonorAvailability,
+      donorRespondToRequest,
+      simulateDonorCooldownDays,
       createBloodRequest,
       selectActiveBloodDonor,
       toggleHospitalBloodVerification,
@@ -612,6 +864,7 @@ export function DemoProvider({ children }: { children: React.ReactNode }) {
       pushToast,
       dismissToast,
       setActivePharmacy,
+      registerNewPharmacy,
       resetDemo,
       markNotificationsRead,
       requestReservation,
@@ -626,6 +879,10 @@ export function DemoProvider({ children }: { children: React.ReactNode }) {
       addMedicine,
       approveRegisterDigitisation,
       switchSubscriptionTier,
+      registerUserAsBloodDonor,
+      updateDonorAvailability,
+      donorRespondToRequest,
+      simulateDonorCooldownDays,
       createBloodRequest,
       selectActiveBloodDonor,
       toggleHospitalBloodVerification,

@@ -319,6 +319,100 @@ html.dark .border-\[\#FDE68A\] {
   font-variant-numeric: tabular-nums;
 }
 
+/* Unified Elevated / Glass Surface System — Preserving ShebaSetu Pure-Black Dark & Warm-Paper Light Themes */
+.ss-glass-card {
+  background: linear-gradient(145deg, #FFFFFF 0%, #F7FAF9 100%);
+  border: 1px solid var(--border-default);
+  box-shadow: var(--shadow-sm);
+}
+
+html.dark .ss-glass-card {
+  background: linear-gradient(145deg, rgba(20, 20, 20, 0.96) 0%, rgba(12, 12, 12, 0.98) 100%);
+  border: 1px solid #262626;
+  box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.ss-recessed {
+  background-color: var(--neutral-50);
+  border: 1px solid var(--border-default);
+}
+
+html.dark .ss-recessed {
+  background-color: #090909;
+  border: 1px solid #222222;
+}
+
+/* Interactive Concentric Hub & Prescription Scan Micro-Interactions */
+.hub-segment {
+  cursor: pointer;
+  transition: filter 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
+  transform-origin: center;
+}
+
+.hub-segment:hover,
+.hub-segment:focus-visible {
+  filter: brightness(1.14) drop-shadow(0 0 10px rgba(15, 138, 130, 0.38));
+  outline: none;
+}
+
+.hub-segment-blood:hover,
+.hub-segment-blood:focus-visible {
+  filter: brightness(1.14) drop-shadow(0 0 10px rgba(200, 30, 58, 0.42));
+  outline: none;
+}
+
+@keyframes ssPulseRing {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(1.24);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.24);
+    opacity: 0;
+  }
+}
+
+.pulse-pin {
+  animation: ssPulseRing 2.2s infinite ease-out;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes ssScanBeam {
+  0% {
+    top: 8%;
+  }
+  50% {
+    top: 86%;
+  }
+  100% {
+    top: 8%;
+  }
+}
+
+.scan-line {
+  animation: ssScanBeam 2.5s infinite ease-in-out;
+}
+
+@keyframes ssFadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: ssFadeSlideIn 0.22s ease-out;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

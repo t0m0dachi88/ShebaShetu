@@ -5,20 +5,28 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { BrandMark } from "@/components/layout/brand-mark";
+import { AccountMenu } from "@/components/layout/account-menu";
+import { QuickRoleSwitcher } from "@/components/layout/quick-role-switcher";
 import { LinkButton } from "@/components/ui/primitives";
+import { LanguageToggle } from "@/components/ui/language-toggle";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
+import { useAuth } from "@/context/auth-context";
+import { useLanguage } from "@/context/language-context";
+import { getHomeRouteForRole } from "@/data/demo-accounts";
 import { cn } from "@/lib/utils";
 
 const PUBLIC_NAV = [
-  { href: "/", label: "Home" },
-  { href: "/about", label: "About" },
-  { href: "/solutions", label: "Solutions" },
-  { href: "/how-it-works", label: "How It Works" },
-  { href: "/contact", label: "Contact" },
+  { href: "/", labelEn: "Home Hub", labelBn: "হোম হাব" },
+  { href: "/about", labelEn: "About", labelBn: "পরিচিতি" },
+  { href: "/solutions", labelEn: "Solutions", labelBn: "সমাধান" },
+  { href: "/how-it-works", labelEn: "How It Works", labelBn: "কীভাবে কাজ করে" },
+  { href: "/contact", labelEn: "Contact", labelBn: "যোগাযোগ" },
 ];
 
 export function SiteHeader() {
   const pathname = usePathname();
+  const { user } = useAuth();
+  const { t } = useLanguage();
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
@@ -35,7 +43,7 @@ export function SiteHeader() {
   }, [mobileOpen]);
 
   return (
-    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-[var(--border-default)]">
+    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[var(--border-default)]">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[var(--color-primary)] focus:text-white focus:font-semibold"
@@ -43,12 +51,12 @@ export function SiteHeader() {
         Skip to main content
       </a>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
         <BrandMark />
 
         <nav
           aria-label="Primary navigation"
-          className="hidden md:flex items-center gap-1"
+          className="hidden xl:flex items-center gap-1"
         >
           {PUBLIC_NAV.map((item) => {
             const active =
@@ -61,26 +69,47 @@ export function SiteHeader() {
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "px-3.5 py-2 rounded-[10px] text-sm font-semibold transition-colors",
+                  "px-3 py-1.5 rounded-[10px] text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap",
                   active
-                    ? "bg-[var(--surface-tinted)] text-[var(--color-primary)]"
+                    ? "bg-[var(--surface-tinted)] text-[var(--color-primary)] border border-[var(--color-primary)]/30"
                     : "text-[var(--color-heading)] hover:bg-[var(--neutral-100)]"
                 )}
               >
-                {item.label}
+                {t(item.labelEn, item.labelBn)}
               </Link>
             );
           })}
         </nav>
 
-        <div className="hidden md:flex items-center gap-2.5">
+        <div className="hidden md:flex items-center gap-2">
+          <QuickRoleSwitcher />
+          <LanguageToggle />
           <ThemeToggle />
-          <LinkButton href="/demo" variant="primary" size="md">
-            Explore Live Demo
-          </LinkButton>
+          {user ? (
+            <>
+              <LinkButton
+                href={getHomeRouteForRole(user.role)}
+                variant="primary"
+                size="sm"
+              >
+                {t("Open Workspace", "ওয়ার্কস্পেস")}
+              </LinkButton>
+              <AccountMenu />
+            </>
+          ) : (
+            <>
+              <LinkButton href="/login" variant="secondary" size="sm">
+                {t("Sign In", "লগইন")}
+              </LinkButton>
+              <LinkButton href="/signup" variant="primary" size="sm">
+                {t("Explore Demo", "ডেমো দেখুন")}
+              </LinkButton>
+            </>
+          )}
         </div>
 
-        <div className="md:hidden flex items-center gap-2">
+        <div className="md:hidden flex items-center gap-1.5">
+          <LanguageToggle />
           <ThemeToggle />
           <button
             type="button"
@@ -102,8 +131,14 @@ export function SiteHeader() {
       {mobileOpen ? (
         <div
           id="mobile-site-menu"
-          className="md:hidden border-t border-[var(--border-default)] bg-white px-4 pt-3 pb-5 space-y-2 shadow-[var(--shadow-sm)]"
+          className="md:hidden border-t border-[var(--border-default)] bg-white px-4 pt-3 pb-5 space-y-3 shadow-[var(--shadow-sm)]"
         >
+          <div className="pb-2 border-b border-[var(--border-default)] flex items-center justify-between gap-2">
+            <span className="text-xs font-semibold text-[var(--color-muted)]">
+              {t("Quick Demo Role:", "দ্রুত ডেমো ভূমিকা:")}
+            </span>
+            <QuickRoleSwitcher />
+          </div>
           <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
             {PUBLIC_NAV.map((item) => {
               const active =
@@ -122,15 +157,31 @@ export function SiteHeader() {
                       : "text-[var(--color-heading)] hover:bg-[var(--neutral-100)]"
                   )}
                 >
-                  {item.label}
+                  {t(item.labelEn, item.labelBn)}
                 </Link>
               );
             })}
           </nav>
-          <div className="pt-2">
-            <LinkButton href="/demo" variant="primary" size="md" className="w-full">
-              Explore Live Demo
-            </LinkButton>
+          <div className="pt-2 flex flex-col gap-2">
+            {user ? (
+              <LinkButton
+                href={getHomeRouteForRole(user.role)}
+                variant="primary"
+                size="md"
+                className="w-full"
+              >
+                {t("Open Workspace", "ওয়ার্কস্পেস খুলুন")} ({user.name})
+              </LinkButton>
+            ) : (
+              <>
+                <LinkButton href="/login" variant="secondary" size="md" className="w-full">
+                  {t("Sign In (Demo Accounts)", "সাইন ইন (ডেমো অ্যাকাউন্ট)")}
+                </LinkButton>
+                <LinkButton href="/signup" variant="primary" size="md" className="w-full">
+                  {t("Create Account", "অ্যাকাউন্ট তৈরি করুন")}
+                </LinkButton>
+              </>
+            )}
           </div>
         </div>
       ) : null}

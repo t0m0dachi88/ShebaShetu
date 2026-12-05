@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { BrandMark } from "@/components/layout/brand-mark";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
+import { LanguageToggle } from "@/components/ui/language-toggle";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { useDemo } from "@/context/demo-context";
 import { cn } from "@/lib/utils";
@@ -161,6 +162,7 @@ export function DemoBanner() {
                   </Link>
                 ))}
               </nav>
+              <LanguageToggle className="shrink-0" />
               <ThemeToggle className="shrink-0" />
             </div>
           </div>

@@ -119,11 +119,11 @@ export default function SolutionsPage() {
               </p>
             </div>
             <div className="flex flex-wrap gap-3">
-              <LinkButton href="/demo/customer" variant="primary">
-                Try Customer Flow
+              <LinkButton href="/app" variant="primary">
+                Try Patient App
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </LinkButton>
-              <LinkButton href="/demo/pharmacy" variant="secondary">
+              <LinkButton href="/pharmacy" variant="secondary">
                 Try Pharmacy Portal
               </LinkButton>
             </div>
@@ -234,8 +234,8 @@ export default function SolutionsPage() {
                 blood banks — never a commercial blood marketplace.
               </p>
             </div>
-            <LinkButton href="/demo/blood" variant="primary">
-              Explore Blood Coordination Preview
+            <LinkButton href="/app/blood" variant="primary">
+              Explore Blood Network
             </LinkButton>
           </div>
 
@@ -306,7 +306,7 @@ export default function SolutionsPage() {
               </p>
             </div>
             <div className="mt-6">
-              <LinkButton href="/demo/rescue" variant="secondary" size="sm">
+              <LinkButton href="/app/rescue" variant="secondary" size="sm">
                 Inspect Planned Rescue Flow Diagram
               </LinkButton>
             </div>
