@@ -1,5 +1,16 @@
 import type { SubscriptionPlan, SubscriptionTierId } from "@/types/shebasetu";
 
+/** Canonical pharmacy billing policy used across public and demo experiences. */
+export const PHARMACY_PRICING_MODEL = {
+  billingType: "fixed-monthly" as const,
+  summary:
+    "Pharmacies choose a fixed monthly plan of BDT 500, BDT 750, or BDT 1,000. The monthly price does not change with sales volume.",
+  commission:
+    "There is no per-order commission or customer platform fee. Customers pay the pharmacy directly.",
+  salesReporting:
+    "Sales are recorded for operational reporting and analytics only; they do not change the monthly subscription price.",
+} as const;
+
 export const SUBSCRIPTION_PLANS: SubscriptionPlan[] = [
   {
     id: "basic",
@@ -7,8 +18,8 @@ export const SUBSCRIPTION_PLANS: SubscriptionPlan[] = [
     monthlyPriceBDT: 500,
     tagline:
       "Complete primary setup with digital shelf, reservations & barcode/QR counter sales",
-    salesBandNote:
-      "Flat BDT 500/month — never based on sales volume, zero per-order commission, never affects search ranking.",
+    pricingNote:
+      "Fixed BDT 500/month. No per-order commission, no customer platform fee, and no sales-volume pricing.",
     entitlements: {
       digitalInventory: true,
       reservationSync: true,
@@ -32,8 +43,8 @@ export const SUBSCRIPTION_PLANS: SubscriptionPlan[] = [
     monthlyPriceBDT: 750,
     tagline:
       "Online + offline sales analytics, staff accountability & stock alerts",
-    salesBandNote:
-      "Flat BDT 750/month — predictable fixed pricing regardless of monthly order volume.",
+    pricingNote:
+      "Fixed BDT 750/month. The monthly price stays the same regardless of order volume.",
     highlighted: true,
     entitlements: {
       digitalInventory: true,
@@ -58,8 +69,8 @@ export const SUBSCRIPTION_PLANS: SubscriptionPlan[] = [
     monthlyPriceBDT: 1000,
     tagline:
       "Machine-learning demand tracking & advisory restocking suggestions",
-    salesBandNote:
-      "Flat BDT 1,000/month — zero per-order commission, zero customer platform fees, advisory AI only.",
+    pricingNote:
+      "Fixed BDT 1,000/month. Includes advisory AI insights with no per-order commission or customer platform fee.",
     entitlements: {
       digitalInventory: true,
       reservationSync: true,

@@ -57,7 +57,7 @@ const PHARMA_SEGMENTS: HubSegmentSpec[] = [
       "Search nearby pharmacies, check digital or manual shelf stock, and reserve for pickup.",
     descBn:
       "নিকটস্থ ফার্মেসিতে ওষুধের স্টক দেখুন এবং সরাসরি সংগ্রহের জন্য রিজার্ভ করুন।",
-    href: "/app",
+    href: "/app/medicines",
     requiredRole: "patient",
     demoAccountId: "usr-patient-1",
     startDeg: 90,
@@ -75,7 +75,7 @@ const PHARMA_SEGMENTS: HubSegmentSpec[] = [
     descEn:
       "Filter exact strength and pack size by brand or generic name across Dhaka.",
     descBn: "ব্র্যান্ড বা জেনেরিক নাম দিয়ে সঠিক মাত্রা ও প্যাক খুঁজুন।",
-    href: "/app",
+    href: "/app/medicines",
     requiredRole: "patient",
     demoAccountId: "usr-patient-1",
     startDeg: 92,
@@ -93,7 +93,7 @@ const PHARMA_SEGMENTS: HubSegmentSpec[] = [
     descEn:
       "Compare verified digital stock alongside honest manual shelf confirmations.",
     descBn: "ডিজিটাল স্টক এবং ম্যানুয়াল শেলফ যাচাই একসাথে দেখুন।",
-    href: "/app?source=all",
+    href: "/app/medicines?source=all",
     requiredRole: "patient",
     demoAccountId: "usr-patient-1",
     startDeg: 181.5,
@@ -149,7 +149,7 @@ const PHARMA_SEGMENTS: HubSegmentSpec[] = [
     descEn:
       "Sort pharmacies by nearest distance or lowest illustrative pack price.",
     descBn: "সবচেয়ে কাছের দূরত্ব বা কম মূল্যে ফার্মেসি তুলনা করুন।",
-    href: "/app?sort=distance",
+    href: "/app/medicines?sort=distance",
     requiredRole: "patient",
     demoAccountId: "usr-patient-1",
     startDeg: 181.5,
@@ -358,7 +358,7 @@ const MOBILE_QUICK_ACTIONS = [
     labelEn: "Pharma Search",
     labelBn: "ওষুধ খুঁজুন",
     subEn: "Digital & manual stock",
-    href: "/app",
+    href: "/app/medicines",
     role: "patient" as const,
     accountId: "usr-patient-1",
     icon: Search,
@@ -460,7 +460,7 @@ function ConcentricServiceHubInner({
   defaultCollapsed = false,
 }: {
   className?: string;
-  variant?: "landing" | "app-nav";
+  variant?: "landing" | "hub-home" | "app-nav";
   defaultCollapsed?: boolean;
 }) {
   const router = useRouter();
@@ -470,21 +470,24 @@ function ConcentricServiceHubInner({
   const { t } = useLanguage();
 
   const [activeSeg, setActiveSeg] = useState<HubSegmentSpec | null>(null);
-  const [collapsed, setCollapsed] = useState(defaultCollapsed);
+  const [collapsed, setCollapsed] = useState(
+    variant === "app-nav" || variant === "hub-home" ? defaultCollapsed : false
+  );
   const manualOpenScrollYRef = useRef<number | null>(null);
 
   const searchKey = searchParams?.toString() ?? "";
 
-  /* Auto-collapse on route or tab change when used as app-nav */
+  /* Auto-collapse on route or tab change when used as app-nav on subpages */
   useEffect(() => {
-    if (variant !== "app-nav") return;
-    manualOpenScrollYRef.current = null;
-    if (pathname !== "/app" || searchKey.length > 0) {
-      setCollapsed(true);
-    } else {
-      setCollapsed(defaultCollapsed);
+    if (variant === "landing") {
+      setCollapsed(false);
+      return;
     }
-  }, [pathname, searchKey, defaultCollapsed, variant]);
+    if (variant === "app-nav") {
+      manualOpenScrollYRef.current = null;
+      setCollapsed(true);
+    }
+  }, [pathname, searchKey, variant]);
 
   /* Auto-collapse once user scrolls down past the wheel in app-nav */
   useEffect(() => {
@@ -527,14 +530,14 @@ function ConcentricServiceHubInner({
       setCollapsed(true);
     }
 
-    const isSameAppPage =
+    const isSameMedicinesPage =
       variant === "app-nav" &&
-      pathname === "/app" &&
-      (seg.href === "/app" || seg.href.startsWith("/app?"));
+      pathname === "/app/medicines" &&
+      (seg.href === "/app/medicines" || seg.href.startsWith("/app/medicines?"));
 
     router.push(seg.href);
 
-    if (isSameAppPage) {
+    if (isSameMedicinesPage) {
       window.requestAnimationFrame(() => {
         const target = document.getElementById("medicine-search-workspace");
         if (target) {
@@ -711,7 +714,7 @@ function ConcentricServiceHubInner({
         className
       )}
     >
-      {variant === "app-nav" ? (
+      {variant === "app-nav" || variant === "hub-home" ? (
         <div className="flex flex-wrap items-center justify-between gap-2.5">
           <div className="flex items-center gap-2 min-w-0">
             <span className="w-8 h-8 rounded-[10px] bg-[var(--surface-tinted)] border border-[var(--color-primary)]/30 text-[var(--color-primary)] flex items-center justify-center shrink-0">
@@ -719,7 +722,9 @@ function ConcentricServiceHubInner({
             </span>
             <div className="min-w-0">
               <p className="text-xs sm:text-sm font-bold text-[var(--color-heading)] truncate">
-                {t("ShebaSetu Navigation Wheel", "সেবাসেতু নেভিগেশন হুইল")}
+                {variant === "hub-home"
+                  ? t("All services", "সব সেবা")
+                  : t("ShebaSetu Navigation Wheel", "সেবাসেতু নেভিগেশন হুইল")}
               </p>
               <p className="text-[11px] text-[var(--color-muted)] truncate">
                 {t(
@@ -731,46 +736,66 @@ function ConcentricServiceHubInner({
           </div>
 
           <div className="flex flex-wrap items-center gap-1.5">
-            <button
-              type="button"
-              onClick={() => router.push("/app/future-plans")}
-              className="min-h-9 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[10px] text-xs font-semibold whitespace-nowrap bg-[var(--surface-elevated)] border border-[#B45309]/35 text-[#B45309] dark:text-[#FBBF24] hover:border-[#B45309] transition-colors"
-            >
-              <Sparkles className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-              {t("Future Plans", "ভবিষ্যৎ পরিকল্পনা")}
-            </button>
-            <button
-              type="button"
-              onClick={() => router.push("/app/profile")}
-              className="min-h-9 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[10px] text-xs font-semibold whitespace-nowrap bg-[var(--surface-elevated)] border border-[var(--border-strong)] text-[var(--color-heading)] hover:border-[var(--color-primary)] transition-colors"
-            >
-              <UserRound className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-              {t("Profile", "প্রোফাইল")}
-            </button>
-            <button
-              type="button"
-              aria-expanded={!collapsed}
-              onClick={() =>
-                setCollapsed((prev) => {
-                  const next = !prev;
-                  manualOpenScrollYRef.current = next ? null : window.scrollY;
-                  return next;
-                })
-              }
-              className="min-h-9 inline-flex items-center gap-1 px-3 py-1.5 rounded-[10px] text-xs font-semibold whitespace-nowrap bg-[var(--surface-card)] border border-[var(--border-strong)] text-[var(--color-heading)] hover:bg-[var(--surface-elevated)] transition-colors"
-            >
-              {collapsed ? (
-                <>
-                  {t("Open wheel", "হুইল খুলুন")}
-                  <ChevronDown className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                </>
-              ) : (
-                <>
-                  {t("Hide wheel", "হুইল লুকান")}
-                  <ChevronUp className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                </>
-              )}
-            </button>
+            {variant === "app-nav" ? (
+              <button
+                type="button"
+                onClick={() => router.push("/app")}
+                className="min-h-9 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[10px] text-xs font-semibold whitespace-nowrap bg-[var(--surface-tinted)] border border-[var(--color-primary)]/35 text-[var(--color-primary)] hover:border-[var(--color-primary)] transition-colors"
+              >
+                <Compass className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                {t("Home Hub", "হোম হাব")}
+              </button>
+            ) : null}
+            {variant === "app-nav" ? (
+              <>
+                <button
+                  type="button"
+                  onClick={() => router.push("/app/future-plans")}
+                  className="min-h-9 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[10px] text-xs font-semibold whitespace-nowrap bg-[var(--surface-elevated)] border border-[#B45309]/35 text-[#B45309] dark:text-[#FBBF24] hover:border-[#B45309] transition-colors"
+                >
+                  <Sparkles className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  {t("Future Plans", "ভবিষ্যৎ পরিকল্পনা")}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => router.push("/app/profile")}
+                  className="min-h-9 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[10px] text-xs font-semibold whitespace-nowrap bg-[var(--surface-elevated)] border border-[var(--border-strong)] text-[var(--color-heading)] hover:border-[var(--color-primary)] transition-colors"
+                >
+                  <UserRound className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  {t("Profile", "প্রোফাইল")}
+                </button>
+              </>
+            ) : null}
+            {variant === "app-nav" || variant === "hub-home" ? (
+              <button
+                type="button"
+                aria-expanded={!collapsed}
+                onClick={() =>
+                  setCollapsed((prev) => {
+                    const next = !prev;
+                    manualOpenScrollYRef.current = next ? null : window.scrollY;
+                    return next;
+                  })
+                }
+                className="min-h-9 inline-flex items-center gap-1 px-3 py-1.5 rounded-[10px] text-xs font-semibold whitespace-nowrap bg-[var(--surface-card)] border border-[var(--border-strong)] text-[var(--color-heading)] hover:bg-[var(--surface-elevated)] transition-colors"
+              >
+                {collapsed ? (
+                  <>
+                    {variant === "hub-home"
+                      ? t("View all services", "সব সেবা খুলুন")
+                      : t("Open wheel", "হুইল খুলুন")}
+                    <ChevronDown className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  </>
+                ) : (
+                  <>
+                    {variant === "hub-home"
+                      ? t("Hide services", "সেবা লুকান")
+                      : t("Hide wheel", "হুইল লুকান")}
+                    <ChevronUp className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  </>
+                )}
+              </button>
+            ) : null}
           </div>
         </div>
       ) : (
@@ -787,7 +812,7 @@ function ConcentricServiceHubInner({
       {!collapsed ? (
         <div
           className={cn(
-            variant === "app-nav" &&
+            (variant === "app-nav" || variant === "hub-home") &&
               "mt-3 pt-3 border-t border-[var(--border-default)]"
           )}
         >
@@ -1093,7 +1118,7 @@ function ConcentricServiceHubInner({
 
 export function ConcentricServiceHub(props: {
   className?: string;
-  variant?: "landing" | "app-nav";
+  variant?: "landing" | "hub-home" | "app-nav";
   defaultCollapsed?: boolean;
 }) {
   return (

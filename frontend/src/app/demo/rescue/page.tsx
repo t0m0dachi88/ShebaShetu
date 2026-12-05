@@ -72,7 +72,7 @@ export default function RescuePlannedConceptPage() {
         title="ShebaSetu Rescue — Planned Ambulance Coordination Concept"
         subtitle="Previewing the intended provider discovery and confirmation sequence while keeping unconfirmed commercial and operational rules transparently marked as planned."
         actions={
-          <LinkButton href="/app" variant="primary" size="sm">
+          <LinkButton href="/app/medicines" variant="primary" size="sm">
             Return to Active Pharma Demo
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </LinkButton>

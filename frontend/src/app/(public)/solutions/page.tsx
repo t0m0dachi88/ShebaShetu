@@ -15,7 +15,7 @@ import {
   SectionHeading,
   StatusBadge,
 } from "@/components/ui/primitives";
-import { SUBSCRIPTION_PLANS } from "@/data/subscription-plans";
+import { PHARMACY_PRICING_MODEL, SUBSCRIPTION_PLANS } from "@/data/subscription-plans";
 import { formatBDT } from "@/lib/utils";
 
 export const metadata = {
@@ -119,8 +119,8 @@ export default function SolutionsPage() {
               </p>
             </div>
             <div className="flex flex-wrap gap-3">
-              <LinkButton href="/app" variant="primary">
-                Try Patient App
+              <LinkButton href="/app/medicines" variant="primary">
+                Try Pharma Search
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </LinkButton>
               <LinkButton href="/pharmacy" variant="secondary">
@@ -172,12 +172,10 @@ export default function SolutionsPage() {
           <div className="bg-white rounded-[16px] border border-[var(--border-strong)] p-6 sm:p-8">
             <div className="max-w-3xl">
               <h3 className="text-xl font-bold text-[var(--color-heading)]">
-                Fair Sales-Based Pharmacy Subscription (BDT 500 – 1,000/month cap)
+                Fixed Monthly Pharmacy Subscription (BDT 500 / 750 / 1,000)
               </h3>
               <p className="mt-1.5 text-sm text-[var(--color-body)]">
-                Monthly billing scales with completed, non-refunded ShebaSetu
-                pickup orders (never offline counter revenue), capped at BDT
-                1,000/month. Customers pay zero platform fees.
+                {PHARMACY_PRICING_MODEL.summary} {PHARMACY_PRICING_MODEL.commission}
               </p>
             </div>
             <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -263,7 +261,7 @@ export default function SolutionsPage() {
               },
               {
                 title: "Facility-Verified History & Cooldown",
-                desc: "Distinguishes hospital-reported donations from self-reports and applies a proposed 3-month platform notification cooldown (subject to clinical validation).",
+                desc: "Distinguishes hospital-reported donations from self-reports and applies the proposed 4-month (120-day) platform notification cooldown (subject to clinical validation).",
               },
             ].map((f) => (
               <div

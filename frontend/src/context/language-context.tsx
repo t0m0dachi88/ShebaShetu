@@ -33,19 +33,20 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     try {
       const saved = window.localStorage.getItem(LANG_STORAGE_KEY);
-      if (saved === "bn" || saved === "en") {
-        setLang(saved);
-      }
+      const initialLanguage: AppLanguage = saved === "bn" ? "bn" : "en";
+      setLang(initialLanguage);
+      document.documentElement.lang = initialLanguage;
     } catch {
       // Ignore storage errors in restricted browsing modes
+      document.documentElement.lang = "en";
     }
   }, []);
 
   const setLanguage = useCallback((next: AppLanguage) => {
     setLang(next);
+    document.documentElement.lang = next;
     try {
       window.localStorage.setItem(LANG_STORAGE_KEY, next);
-      document.documentElement.lang = next === "bn" ? "bn" : "en";
     } catch {
       // Ignore storage errors
     }

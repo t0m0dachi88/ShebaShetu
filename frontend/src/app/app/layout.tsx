@@ -9,7 +9,7 @@ import {
   FlaskConical,
   HeartHandshake,
   PackageCheck,
-  Sparkles,
+  Pill,
 } from "lucide-react";
 import { RoleGuard } from "@/components/auth/role-guard";
 import { ConcentricServiceHub } from "@/components/hub/concentric-service-hub";
@@ -24,7 +24,14 @@ import { useLanguage } from "@/context/language-context";
 import { cn } from "@/lib/utils";
 
 const MOBILE_BOTTOM_TABS = [
-  { href: "/app", labelEn: "Wheel", labelBn: "হুইল", icon: Compass, exact: true },
+  { href: "/app", labelEn: "Hub", labelBn: "হুইল", icon: Compass, exact: true },
+  {
+    href: "/app/medicines",
+    labelEn: "Pharma",
+    labelBn: "ওষুধ",
+    icon: Pill,
+    exact: false,
+  },
   {
     href: "/app/rx-scan",
     labelEn: "Upload Rx",
@@ -44,13 +51,6 @@ const MOBILE_BOTTOM_TABS = [
     labelEn: "Blood",
     labelBn: "রক্ত",
     icon: HeartHandshake,
-    exact: false,
-  },
-  {
-    href: "/app/future-plans",
-    labelEn: "Future",
-    labelBn: "ভবিষ্যৎ",
-    icon: Sparkles,
     exact: false,
   },
 ];
@@ -86,12 +86,15 @@ export default function PatientAppLayout({
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 min-w-0">
               <BrandMark href="/app" compact />
-              <span className="hidden md:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[var(--surface-elevated)] border border-[var(--border-default)] text-[var(--color-muted)]">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-semibold whitespace-nowrap shrink-0 bg-[var(--surface-elevated)] border border-[var(--border-default)] text-[var(--color-muted)]">
                 <FlaskConical
-                  className="w-3 h-3 text-[var(--color-primary)]"
+                  className="w-3 h-3 text-[var(--color-primary)] shrink-0"
                   aria-hidden="true"
                 />
-                {t("Demo mode", "ডেমো মোড")}
+                <span className="hidden sm:inline">
+                  {t("Demo mode", "ডেমো মোড")}
+                </span>
+                <span className="sm:hidden">{t("Demo", "ডেমো")}</span>
               </span>
             </div>
 
@@ -106,24 +109,33 @@ export default function PatientAppLayout({
           </div>
         </header>
 
-        {/* Main Workspace — Navigation Wheel Serves as the Sole App Navbar */}
+        {/* Main Workspace — /app starts with task-based quick actions and an optional service wheel; subpages render the collapsible wheel + workspace */}
         <main
           id="main-content"
-          className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 lg:py-7 space-y-6 fade-in"
+          className={cn(
+            "flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 lg:py-7 fade-in",
+            isAppHome
+              ? "flex flex-col justify-center"
+              : "space-y-6"
+          )}
         >
-          <ConcentricServiceHub
-            variant="app-nav"
-            defaultCollapsed={!isAppHome}
-          />
+          {!isAppHome ? (
+            <ConcentricServiceHub
+              variant="app-nav"
+              defaultCollapsed={true}
+            />
+          ) : null}
 
           {children}
 
-          <p className="mt-10 pt-4 border-t border-[var(--border-default)] text-[11px] text-[var(--color-muted)] text-center">
-            {t(
-              "ShebaSetu interactive prototype — all pharmacies, stock counts, prices, reservations, donor statuses, and simulated AI outputs are illustrative demo data.",
-              "সেবাসেতু ইন্টারেক্টিভ প্রোটোটাইপ — সকল ফার্মেসি, স্টক, মূল্য, রিজার্ভেশন এবং রক্তদাতার তথ্য শুধুমাত্র ডেমো প্রদর্শনের জন্য।"
-            )}
-          </p>
+          {!isAppHome ? (
+            <p className="mt-10 pt-4 border-t border-[var(--border-default)] text-[11px] text-[var(--color-muted)] text-center">
+              {t(
+                "ShebaSetu interactive prototype — all pharmacies, stock counts, prices, reservations, donor statuses, and simulated AI outputs are illustrative demo data.",
+                "সেবাসেতু ইন্টারেক্টিভ প্রোটোটাইপ — সকল ফার্মেসি, স্টক, মূল্য, রিজার্ভেশন এবং রক্তদাতার তথ্য শুধুমাত্র ডেমো প্রদর্শনের জন্য।"
+              )}
+            </p>
+          ) : null}
         </main>
 
         {/* Mobile Bottom Quick Bar (<= 5 items per UX guidelines) */}

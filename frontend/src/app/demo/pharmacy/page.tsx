@@ -143,13 +143,13 @@ export default function PharmacyOverviewPage() {
         <StatCard
           label="ShebaSetu Pickup Sales"
           value={formatBDT(shebaSetuSalesBDT)}
-          detail="Counts toward monthly subscription band (BDT 1,000 cap)"
+          detail="Reported for analytics; does not change the fixed monthly plan"
           icon={<TrendingUp className="w-4 h-4" aria-hidden="true" />}
         />
         <StatCard
           label="Recorded Counter Sales"
           value={formatBDT(offlineSalesBDT)}
-          detail="Synchronizes stock & AI insights; never billed"
+          detail="Synchronizes stock and analytics; no per-order fee"
           icon={<QrCode className="w-4 h-4" aria-hidden="true" />}
         />
       </div>

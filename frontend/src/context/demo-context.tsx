@@ -219,10 +219,11 @@ export function DemoProvider({ children }: { children: React.ReactNode }) {
   const pushToast = useCallback(
     (title: string, tone: ToastMessage["tone"] = "info") => {
       const id = `tst-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
-      setToasts((prev) => [...prev.slice(-3), { id, title, tone }]);
-      window.setTimeout(() => {
-        setToasts((prev) => prev.filter((t) => t.id !== id));
-      }, 4800);
+      setToasts((prev) => {
+        const next = [...prev, { id, title, tone }];
+        // Keep the active toast and the most recent queued messages.
+        return next.length <= 8 ? next : [next[0], ...next.slice(-7)];
+      });
     },
     []
   );
@@ -445,50 +446,50 @@ export function DemoProvider({ children }: { children: React.ReactNode }) {
             ? `+880 17••-••${cleanedPhone.slice(-4)}`
             : "+880 17••-••4812";
         const donorId = `dnr-usr-${params.userId}`;
+        const registeredAt = Date.now();
+        const donationTimestamp = params.lastSelfReportedDonation
+          ? Date.parse(params.lastSelfReportedDonation)
+          : Number.NaN;
+        const daysDiff = Number.isFinite(donationTimestamp)
+          ? Math.max(
+              0,
+              Math.floor((registeredAt - donationTimestamp) / (1000 * 60 * 60 * 24))
+            )
+          : undefined;
+        const inCooldown =
+          typeof daysDiff === "number" && daysDiff < DONOR_COOLDOWN_DAYS;
+        const newDonor = {
+          id: donorId,
+          userId: params.userId,
+          displayName: params.displayName,
+          bloodGroup: params.bloodGroup,
+          verificationSource: params.verificationSource,
+          generalArea: `${params.generalArea} (Approximate)`,
+          distanceKm: 0.9,
+          availabilityStatus: inCooldown
+            ? ("Temporarily unavailable" as const)
+            : ("Available for requests" as const),
+          daysSinceLastDonation: daysDiff,
+          lastSelfReportedDonation: params.lastSelfReportedDonation || undefined,
+          donationHistory: params.lastSelfReportedDonation
+            ? [
+                {
+                  id: `dh-usr-${registeredAt}`,
+                  date: params.lastSelfReportedDonation,
+                  facility:
+                    params.verificationSource === "Facility-verified"
+                      ? "Authorized Transfusion Facility (Demo)"
+                      : "Self-Reported Community Donation",
+                  verified: params.verificationSource === "Facility-verified",
+                },
+              ]
+            : [],
+          willingToCommunicate: !inCooldown,
+          maskedPhone: masked,
+          revealedPhone: `${cleanedPhone} (Demo)`,
+        };
         setState((prev) => {
           const exists = prev.bloodDonors.some((d) => d.userId === params.userId);
-          const daysDiff = params.lastSelfReportedDonation
-            ? Math.max(
-                0,
-                Math.floor(
-                  (new Date("2026-12-05").getTime() -
-                    new Date(params.lastSelfReportedDonation).getTime()) /
-                    (1000 * 60 * 60 * 24)
-                )
-              )
-            : undefined;
-          const inCooldown =
-            typeof daysDiff === "number" && daysDiff < DONOR_COOLDOWN_DAYS;
-          const newDonor = {
-            id: donorId,
-            userId: params.userId,
-            displayName: params.displayName,
-            bloodGroup: params.bloodGroup,
-            verificationSource: params.verificationSource,
-            generalArea: `${params.generalArea} (Approximate)`,
-            distanceKm: 0.9,
-            availabilityStatus: inCooldown
-              ? ("Temporarily unavailable" as const)
-              : ("Available for requests" as const),
-            daysSinceLastDonation: daysDiff,
-            lastSelfReportedDonation: params.lastSelfReportedDonation || undefined,
-            donationHistory: params.lastSelfReportedDonation
-              ? [
-                  {
-                    id: `dh-usr-${Date.now()}`,
-                    date: params.lastSelfReportedDonation,
-                    facility:
-                      params.verificationSource === "Facility-verified"
-                        ? "Authorized Transfusion Facility (Demo)"
-                        : "Self-Reported Community Donation",
-                    verified: params.verificationSource === "Facility-verified",
-                  },
-                ]
-              : [],
-            willingToCommunicate: !inCooldown,
-            maskedPhone: masked,
-            revealedPhone: `${cleanedPhone} (Demo)`,
-          };
           return {
             ...prev,
             bloodDonors: exists

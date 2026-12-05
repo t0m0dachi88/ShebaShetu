@@ -120,7 +120,7 @@ export default function PatientReservationsPage() {
             )}
           </p>
         </div>
-        <LinkButton href="/app" variant="secondary" size="sm">
+        <LinkButton href="/app/medicines" variant="secondary" size="sm">
           {t("Find another medicine", "অন্য ওষুধ খুঁজুন")}
         </LinkButton>
       </div>
@@ -133,7 +133,7 @@ export default function PatientReservationsPage() {
               title="No reservations yet"
               description="Search for a medicine or scan a prescription to reserve packs at a nearby pharmacy."
               action={
-                <LinkButton href="/app" variant="primary" size="sm">
+                <LinkButton href="/app/medicines" variant="primary" size="sm">
                   Browse medicines
                 </LinkButton>
               }

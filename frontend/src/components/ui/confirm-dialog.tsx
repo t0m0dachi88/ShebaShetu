@@ -102,57 +102,73 @@ export function ConfirmDialog({
 
 export function ToastRegion() {
   const { toasts, dismissToast } = useDemo();
+  const activeToast = toasts[0];
+
+  useEffect(() => {
+    if (!activeToast) return;
+
+    const duration =
+      activeToast.tone === "danger"
+        ? 7000
+        : activeToast.tone === "warning"
+          ? 6000
+          : 4500;
+    const timeoutId = window.setTimeout(
+      () => dismissToast(activeToast.id),
+      duration
+    );
+
+    return () => window.clearTimeout(timeoutId);
+  }, [activeToast?.id, activeToast?.tone, dismissToast]);
+
+  if (!activeToast) return null;
+
+  const toneClasses =
+    activeToast.tone === "success"
+      ? "border-[var(--status-success-border)] bg-[var(--surface-card)] text-[var(--color-heading)]"
+      : activeToast.tone === "danger"
+        ? "border-[var(--status-danger-border)] bg-[var(--status-danger-bg)] text-[var(--status-danger-fg)]"
+        : activeToast.tone === "warning"
+          ? "border-[var(--status-warning-border)] bg-[var(--status-warning-bg)] text-[var(--status-warning-fg)]"
+          : "border-[var(--status-info-border)] bg-[var(--surface-card)] text-[var(--color-heading)]";
+
+  const icon =
+    activeToast.tone === "success" ? (
+      <CheckCircle2
+        className="w-4 h-4 text-[var(--status-success-fg)] shrink-0 mt-0.5"
+        aria-hidden="true"
+      />
+    ) : activeToast.tone === "danger" || activeToast.tone === "warning" ? (
+      <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
+    ) : (
+      <Info
+        className="w-4 h-4 text-[var(--color-primary)] shrink-0 mt-0.5"
+        aria-hidden="true"
+      />
+    );
 
   return (
     <div
-      aria-live="polite"
-      aria-atomic="false"
-      className="fixed bottom-4 right-4 z-50 flex flex-col gap-2.5 max-w-sm w-[calc(100vw-2rem)] pointer-events-none"
+      aria-live={activeToast.tone === "danger" ? "assertive" : "polite"}
+      aria-atomic="true"
+      className="fixed bottom-4 right-4 z-50 w-[calc(100vw-2rem)] max-w-sm pointer-events-none"
     >
-      {toasts.map((toast) => {
-        const toneClasses =
-          toast.tone === "success"
-            ? "border-[var(--status-success-border)] bg-white text-[var(--color-heading)]"
-            : toast.tone === "danger"
-            ? "border-[var(--status-danger-border)] bg-[#FFF8F7] text-[var(--status-danger-fg)]"
-            : toast.tone === "warning"
-            ? "border-[var(--status-warning-border)] bg-[#FFFDF8] text-[var(--status-warning-fg)]"
-            : "border-[#BDDCD6] bg-white text-[var(--color-heading)]";
-
-        const icon =
-          toast.tone === "success" ? (
-            <CheckCircle2
-              className="w-4 h-4 text-[var(--status-success-fg)] shrink-0 mt-0.5"
-              aria-hidden="true"
-            />
-          ) : toast.tone === "danger" || toast.tone === "warning" ? (
-            <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
-          ) : (
-            <Info
-              className="w-4 h-4 text-[var(--color-primary)] shrink-0 mt-0.5"
-              aria-hidden="true"
-            />
-          );
-
-        return (
-          <div
-            key={toast.id}
-            role="status"
-            className={`pointer-events-auto flex items-start gap-2.5 rounded-[12px] border px-4 py-3 shadow-[var(--shadow-md)] text-sm font-medium ${toneClasses}`}
-          >
-            {icon}
-            <span className="flex-1 leading-snug">{toast.title}</span>
-            <button
-              type="button"
-              onClick={() => dismissToast(toast.id)}
-              aria-label="Dismiss notification"
-              className="p-1 rounded hover:bg-black/5 text-[var(--color-muted)]"
-            >
-              <X className="w-3.5 h-3.5" aria-hidden="true" />
-            </button>
-          </div>
-        );
-      })}
+      <div
+        key={activeToast.id}
+        role={activeToast.tone === "danger" ? "alert" : "status"}
+        className={`pointer-events-auto flex items-start gap-2.5 rounded-[12px] border px-4 py-3 shadow-[var(--shadow-md)] text-sm font-medium ${toneClasses}`}
+      >
+        {icon}
+        <span className="flex-1 leading-snug">{activeToast.title}</span>
+        <button
+          type="button"
+          onClick={() => dismissToast(activeToast.id)}
+          aria-label="Dismiss notification"
+          className="p-1 rounded hover:bg-black/5 text-[var(--color-muted)]"
+        >
+          <X className="w-3.5 h-3.5" aria-hidden="true" />
+        </button>
+      </div>
     </div>
   );
 }

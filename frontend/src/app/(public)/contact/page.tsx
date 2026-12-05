@@ -9,6 +9,7 @@ import {
   HeartHandshake,
   Store,
 } from "lucide-react";
+import { PHARMACY_PRICING_MODEL } from "@/data/subscription-plans";
 import {
   FormField,
   LinkButton,
@@ -124,8 +125,7 @@ export default function ContactPage() {
                   Pharmacy Pilot Focus
                 </h3>
                 <p className="mt-1 text-xs text-[var(--color-body)]">
-                  Validating 2-month register digitisation & BDT 500–1,000
-                  sales-based subscription bands.
+                  Validating 2-month register digitisation. {PHARMACY_PRICING_MODEL.summary}
                 </p>
               </div>
               <div className="rounded-[12px] border border-[var(--border-default)] p-4">

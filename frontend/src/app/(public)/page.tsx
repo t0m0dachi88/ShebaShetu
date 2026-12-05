@@ -419,7 +419,7 @@ export default function LandingPage() {
                 </div>
 
                 <p className="text-[11px] text-[var(--color-muted)] pt-3 border-t border-[var(--border-default)]">
-                  {plan.salesBandNote}
+                  {plan.pricingNote}
                 </p>
               </div>
             ))}

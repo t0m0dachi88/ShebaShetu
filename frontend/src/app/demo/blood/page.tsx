@@ -700,7 +700,7 @@ export default function BloodCommunityDemoPage() {
             <section className="bg-white rounded-[16px] border border-[var(--border-default)] shadow-[var(--shadow-sm)] p-5 sm:p-6 space-y-4">
               <div>
                 <span className="text-xs font-bold text-[#BE123C] uppercase tracking-wider">
-                  Step 2 · Facility-Reported Donation & 3-Month Cooldown
+                  Step 2 · Facility-Reported Donation & 4-Month (120-Day) Cooldown
                 </span>
                 <h2 className="mt-1 text-lg font-bold text-[var(--color-heading)]">
                   Record a completed donation at the hospital desk
@@ -710,7 +710,7 @@ export default function BloodCommunityDemoPage() {
                   Only an authorized hospital or blood bank confirms fulfillment
                   — which updates the donor&apos;s history as{" "}
                   <strong>Facility-verified</strong> and applies the proposed{" "}
-                  <strong>3-month platform cooldown</strong>.
+                  <strong>4-month (120-day) platform cooldown</strong>.
                 </p>
               </div>
 
@@ -738,7 +738,7 @@ export default function BloodCommunityDemoPage() {
               </div>
 
               <p className="text-xs text-[var(--color-muted)] leading-relaxed">
-                <strong>Safety qualification:</strong> The 3-month cooldown is a
+                <strong>Safety qualification:</strong> The 4-month (120-day) cooldown is a
                 proposed platform safeguard subject to Bangladesh regulatory and
                 facility validation. A cooldown ending never automatically
                 establishes medical eligibility to donate.

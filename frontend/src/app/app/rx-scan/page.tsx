@@ -33,7 +33,7 @@ export default function PatientRxScanPage() {
       `Loaded ${items.length} confirmed medicine(s) into nearby pharmacy search.`,
       "success"
     );
-    router.push("/app?rx=1");
+    router.push("/app/medicines?rx=1");
   };
 
   return (
@@ -65,7 +65,7 @@ export default function PatientRxScanPage() {
           </p>
         </div>
 
-        <LinkButton href="/app" variant="secondary" size="sm" className="shrink-0">
+        <LinkButton href="/app/medicines" variant="secondary" size="sm" className="shrink-0">
           <ArrowLeft className="w-4 h-4" aria-hidden="true" />
           {t("Back to Pharma Search", "ওষুধ অনুসন্ধানে ফিরুন")}
         </LinkButton>

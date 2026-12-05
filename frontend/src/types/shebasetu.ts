@@ -5,7 +5,7 @@ export type SubscriptionPlan = {
   name: string;
   monthlyPriceBDT: number;
   tagline: string;
-  salesBandNote: string;
+  pricingNote: string;
   highlighted?: boolean;
   entitlements: {
     digitalInventory: boolean;
