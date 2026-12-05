@@ -50,7 +50,7 @@ export function DemoBanner() {
       label: "All Roles",
       icon: <LayoutGrid className="w-4 h-4" aria-hidden="true" />,
       active: pathname === "/demo",
-      activeClass: "bg-[#242424] text-white",
+      activeClass: "bg-[var(--surface-tinted)] text-[var(--color-primary)] border border-[var(--border-strong)]",
     },
     {
       href: "/demo/customer",
@@ -87,22 +87,22 @@ export function DemoBanner() {
       label: "Admin",
       icon: <ShieldCheck className="w-4 h-4" aria-hidden="true" />,
       active: pathname.startsWith("/demo/admin"),
-      activeClass: "bg-[#242424] text-white",
+      activeClass: "bg-[var(--surface-tinted)] text-[var(--color-primary)] border border-[var(--border-strong)]",
     },
   ];
 
   return (
     <>
       <header className="sticky top-0 z-40 shadow-[var(--shadow-xs)]">
-        {/* Crisp Pure-Black Demo Status Bar */}
-        <div className="bg-[#0A0A0A] text-white border-b border-[#222222] px-4 sm:px-6 lg:px-8 py-1.5">
+        {/* Soft charcoal demo status bar */}
+        <div className="bg-[var(--surface-elevated)] text-[var(--color-body)] border-b border-[var(--border-default)] px-4 sm:px-6 lg:px-8 py-1.5">
           <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs">
             <div className="flex items-center gap-2">
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/20 text-white font-bold tracking-wide">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[var(--surface-tinted)] text-[var(--color-primary)] font-bold tracking-wide">
                 <FlaskConical className="w-3 h-3" aria-hidden="true" />
                 Demo Mode
               </span>
-              <span className="text-white/90">
+              <span className="text-[var(--color-body)]">
                 Interactive prototype — all records and actions are simulated in
                 your browser.
               </span>
@@ -110,7 +110,7 @@ export function DemoBanner() {
             <div className="flex items-center gap-3">
               <Link
                 href="/"
-                className="inline-flex items-center gap-1 text-white/90 hover:text-white font-semibold"
+                className="inline-flex items-center gap-1 text-[var(--color-body)] hover:text-[var(--color-heading)] font-semibold"
               >
                 <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
                 Website
@@ -118,7 +118,7 @@ export function DemoBanner() {
               <button
                 type="button"
                 onClick={() => setResetOpen(true)}
-                className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 hover:bg-white/25 text-white font-semibold transition-colors"
+                className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[var(--surface-card)] hover:bg-[var(--surface-tinted)] text-[var(--color-heading)] border border-[var(--border-default)] font-semibold transition-colors"
               >
                 <RotateCcw className="w-3 h-3" aria-hidden="true" />
                 Reset
@@ -127,8 +127,8 @@ export function DemoBanner() {
           </div>
         </div>
 
-        {/* Clean, Bright Role Switcher Bar */}
-        <div className="bg-white/95 backdrop-blur-md border-b border-[var(--border-default)]">
+        {/* Theme-aware role switcher bar */}
+        <div className="bg-[var(--surface-card)]/95 backdrop-blur-md border-b border-[var(--border-default)]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4">
             <BrandMark href="/demo" compact />
 

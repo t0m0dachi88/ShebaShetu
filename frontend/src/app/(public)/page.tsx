@@ -27,7 +27,7 @@ export default function LandingPage() {
 
   return (
     <div>
-      {/* 1. HERO + INTERACTIVE NAVIGATION WHEEL PREVIEW */}
+      {/* 1. HERO + PRIMARY INTERACTIVE SERVICE NAVIGATION WHEEL */}
       <section className="surface-hero-mesh border-b border-[var(--border-default)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 space-y-10">
           <div className="max-w-3xl mx-auto text-center space-y-5">
@@ -54,8 +54,8 @@ export default function LandingPage() {
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
-              <LinkButton href="/app" variant="primary" size="lg">
-                {t("Open App & Navigation Wheel", "অ্যাপ ও নেভিগেশন হুইল খুলুন")}
+              <LinkButton href="#service-navigation-wheel" variant="primary" size="lg">
+                {t("Choose a Service", "একটি সেবা বেছে নিন")}
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </LinkButton>
               <LinkButton href="/login" variant="secondary" size="lg">
@@ -64,8 +64,22 @@ export default function LandingPage() {
             </div>
           </div>
 
-          {/* Interactive Concentric Navigation Wheel */}
-          <div className="max-w-5xl mx-auto">
+          {/* Primary service entry point: keep the interactive wheel visible on the homepage. */}
+          <div
+            id="service-navigation-wheel"
+            className="max-w-5xl mx-auto scroll-mt-24 space-y-3"
+          >
+            <div className="text-center space-y-1.5">
+              <h2 className="font-display text-xl sm:text-2xl font-semibold text-[var(--color-heading)]">
+                {t("Choose a service to get started", "শুরু করতে একটি সেবা বেছে নিন")}
+              </h2>
+              <p className="text-xs sm:text-sm text-[var(--color-muted)]">
+                {t(
+                  "Select any segment in the wheel to open that service directly.",
+                  "হুইলের যেকোনো অংশ নির্বাচন করে সরাসরি সেই সেবায় প্রবেশ করুন।"
+                )}
+              </p>
+            </div>
             <ConcentricServiceHub variant="landing" />
           </div>
 

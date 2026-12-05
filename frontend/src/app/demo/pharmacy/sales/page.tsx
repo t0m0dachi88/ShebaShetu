@@ -354,19 +354,19 @@ export default function PharmacySalesPage() {
                 </div>
               </div>
 
-              <div className="lg:col-span-5 rounded-[14px] bg-[#141414] border border-[#2A2A2A] text-white p-5 space-y-4">
+              <div className="lg:col-span-5 rounded-[14px] bg-[var(--surface-elevated)] border border-[var(--border-default)] text-[var(--color-heading)] p-5 space-y-4">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-[#6EE7B7] uppercase tracking-wider">
+                  <span className="text-xs font-bold text-[var(--status-success-fg)] uppercase tracking-wider">
                     Simulated Counter QR Session
                   </span>
-                  <span className="text-[11px] text-[#A3A3A3]">
+                  <span className="text-[11px] text-[var(--color-body)]">
                     No real payment processed
                   </span>
                 </div>
 
                 {matchedQrItem ? (
                   <>
-                    <div className="flex items-center gap-4 bg-[#1E1E1E] border border-[#2E2E2E] rounded-[12px] p-3.5">
+                    <div className="flex items-center gap-4 bg-[var(--surface-card)] border border-[var(--border-default)] rounded-[12px] p-3.5">
                       <div
                         aria-hidden="true"
                         className="w-16 h-16 rounded-lg bg-[#FFFFFF] text-[#111111] flex items-center justify-center shrink-0"
@@ -377,11 +377,11 @@ export default function PharmacySalesPage() {
                         <p className="font-bold text-sm text-white truncate">
                           {qrQty} × {matchedQrItem.name}
                         </p>
-                        <p className="text-[#D4D4D4] tabular-nums">
+                        <p className="text-[var(--color-heading)] tabular-nums">
                           Illustrative Counter Amount:{" "}
                           <strong>{formatBDT(matchedQrItem.price * qrQty)}</strong>
                         </p>
-                        <p className="text-[#8A8A8A] tabular-nums">
+                        <p className="text-[var(--color-muted)] tabular-nums">
                           Available before sale: {matchedQrItem.availableStock}{" "}
                           packs
                         </p>

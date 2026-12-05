@@ -97,7 +97,7 @@ export default function HowItWorksPage() {
           <div className="mt-8 bg-white rounded-[16px] border border-[var(--border-strong)] overflow-x-auto shadow-[var(--shadow-xs)]">
             <table className="w-full text-left border-collapse min-w-[580px]">
               <thead>
-                <tr className="bg-[#141414] text-white text-xs uppercase tracking-wider">
+                <tr className="bg-[var(--surface-elevated)] text-[var(--color-heading)] text-xs uppercase tracking-wider">
                   <th className="py-3.5 px-5 font-bold">Lifecycle Event</th>
                   <th className="py-3.5 px-5 font-bold text-right">
                     Available Stock

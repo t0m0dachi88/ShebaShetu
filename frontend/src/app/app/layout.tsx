@@ -109,7 +109,7 @@ export default function PatientAppLayout({
           </div>
         </header>
 
-        {/* Main Workspace — /app starts with task-based quick actions and an optional service wheel; subpages render the collapsible wheel + workspace */}
+        {/* Main Workspace — /app opens on the expanded service wheel; quick actions remain secondary shortcuts. Subpages use the compact collapsible wheel. */}
         <main
           id="main-content"
           className={cn(

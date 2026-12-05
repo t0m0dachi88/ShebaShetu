@@ -874,8 +874,8 @@ function ConcentricServiceHubInner({
                   width="132"
                   height="324"
                   rx="24"
-                  fill="#0A0A0A"
-                  stroke="#2E2E2E"
+                  fill="var(--surface-card)"
+                  stroke="var(--border-strong)"
                   strokeWidth="2.5"
                 />
                 <rect
@@ -884,8 +884,8 @@ function ConcentricServiceHubInner({
                   width="122"
                   height="314"
                   rx="20"
-                  fill="#0E0E0E"
-                  stroke="#0F8A82"
+                  fill="var(--surface-elevated)"
+                  stroke="var(--color-primary)"
                   strokeOpacity="0.55"
                   strokeWidth="1.2"
                 />
@@ -896,7 +896,7 @@ function ConcentricServiceHubInner({
                   width="44"
                   height="4.5"
                   rx="2.25"
-                  fill="#2A2A2A"
+                  fill="var(--border-strong)"
                 />
 
                 {/* Medical Cross Emblem */}
@@ -916,7 +916,7 @@ function ConcentricServiceHubInner({
                 />
 
                 {/* Subtle Dhaka Street Grid Lines inside Phone */}
-                <g stroke="#222222" strokeWidth="1">
+                <g stroke="var(--border-default)" strokeOpacity="0.72" strokeWidth="1">
                   <line x1="484" y1="205" x2="596" y2="255" />
                   <line x1="484" y1="275" x2="596" y2="215" />
                   <line x1="484" y1="315" x2="596" y2="345" />
@@ -981,15 +981,15 @@ function ConcentricServiceHubInner({
                   width="100"
                   height="26"
                   rx="13"
-                  fill="#161616"
-                  stroke="#303030"
+                  fill="var(--surface-card)"
+                  stroke="var(--border-default)"
                   strokeWidth="1"
                 />
                 <text
                   x="540"
                   y="374.5"
                   textAnchor="middle"
-                  fill="#F5F5F5"
+                  fill="var(--color-heading)"
                   fontSize="9.5"
                   fontWeight="700"
                 >

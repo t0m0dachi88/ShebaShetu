@@ -70,16 +70,31 @@ function PatientAppHomeHubInner() {
               id="app-hub-heading"
               className="font-display text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-[var(--color-heading)]"
             >
-              {t("What do you need today?", "আজ আপনার কী প্রয়োজন?")}
+              {t("Choose a service to get started", "শুরু করতে একটি সেবা বেছে নিন")}
             </h1>
             <p className="text-xs sm:text-sm text-[var(--color-body)] max-w-2xl">
               {t(
-                "Start with a task below, or open all services to explore the complete ShebaSetu network.",
-                "নিচের একটি সেবা বেছে নিন, অথবা সব সেবা খুলে সম্পূর্ণ সেবাসেতু নেটওয়ার্ক দেখুন।"
+                "Use the service wheel as your main entry point, or choose a quick action below.",
+                "মূল সেবা প্রবেশপথ হিসেবে সার্ভিস হুইল ব্যবহার করুন, অথবা নিচে দ্রুত সেবা বেছে নিন।"
               )}
             </p>
           </div>
         </div>
+      </section>
+
+      <section aria-labelledby="all-services-heading" className="space-y-3">
+        <div className="space-y-1">
+          <h2 id="all-services-heading" className="text-sm font-bold text-[var(--color-heading)]">
+            {t("Explore all services", "সব সেবা দেখুন")}
+          </h2>
+          <p className="text-xs text-[var(--color-muted)]">
+            {t(
+              "Choose any segment in the wheel to open the corresponding service.",
+              "হুইলের যেকোনো অংশ বেছে নিয়ে সংশ্লিষ্ট সেবায় প্রবেশ করুন।"
+            )}
+          </p>
+        </div>
+        <ConcentricServiceHub variant="hub-home" defaultCollapsed={false} />
       </section>
 
       <section aria-labelledby="quick-actions-heading" className="space-y-3">
@@ -124,18 +139,6 @@ function PatientAppHomeHubInner() {
             );
           })}
         </div>
-      </section>
-
-      <section aria-labelledby="all-services-heading" className="space-y-3">
-        <div className="space-y-1">
-          <h2 id="all-services-heading" className="text-sm font-bold text-[var(--color-heading)]">
-            {t("Explore all services", "সব সেবা দেখুন")}
-          </h2>
-          <p className="text-xs text-[var(--color-muted)]">
-            {t("The interactive service wheel is available whenever you need it.", "প্রয়োজন হলে ইন্টারেক্টিভ সার্ভিস হুইল খুলে নিতে পারেন।")}
-          </p>
-        </div>
-        <ConcentricServiceHub variant="hub-home" defaultCollapsed />
       </section>
     </div>
   );

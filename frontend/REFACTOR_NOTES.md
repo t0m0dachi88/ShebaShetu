@@ -25,3 +25,51 @@ This archive remains a frontend demo/prototype. Client-side role guards and loca
 - Type-checked the pure TypeScript domain/data modules touched by pricing and the existing business-rule modules using the project path alias: passed.
 - Ran a standalone pricing assertion: verified the BDT 500 / 750 / 1,000 tier values and `fixed-monthly` billing model.
 - The full Vitest suite and Next.js production build could not be run because `npm ci` timed out in the execution environment before dependencies were installed. Run `npm ci`, `npm test` and `npm run build` locally before deployment.
+
+
+## Refactor pass 2 — eye-soothing dark theme and service-wheel entry point
+
+### Theme updates
+- Refined the default dark palette to a lifted charcoal-green canvas (`#17211C`) instead of near-black.
+- Added gently stepped card/elevated surfaces (`#202B26` / `#26332D`), softer borders, readable muted text, and restrained teal/blood accents.
+- Kept the light theme available through the existing theme toggle and retained the saved theme preference.
+- Added the Tailwind v4 `.dark` custom variant so `dark:` utilities follow the app's manual theme toggle rather than only the operating-system preference.
+- Updated the interactive wheel's central device illustration to use theme-aware surface tokens instead of pure-black fills.
+
+### Service wheel entry point
+- Kept the interactive wheel prominent and expanded on the public homepage.
+- Changed the primary homepage CTA to scroll directly to the wheel, which remains the service entry point.
+- Made the patient workspace home open with the full wheel expanded and above the quick-action shortcuts.
+- Retained quick-action cards as secondary shortcuts and preserved the mobile touch-friendly service shortcuts.
+
+### Validation
+- Parsed all 70 TypeScript/TSX files with the TypeScript transpiler: no syntax diagnostics.
+- Parsed `globals.css` with PostCSS successfully.
+- Full Next.js build and Vitest suite were not run because dependencies are not installed in this execution environment. Run `npm ci`, `npm test`, and `npm run build` locally before deployment.
+
+## Refactor pass 3 — Deep Navy & Electric Cyan theme
+
+The selected visual direction is **Theme 2: Deep Navy & Electric Cyan**.
+
+### Palette
+- Page canvas: `#0B1424` (deep navy)
+- Main cards: `#17263B`
+- Elevated surfaces: `#1B2B42`
+- Recessed surfaces: `#132238`
+- Primary UI accent: `#58D6E8` (electric cyan)
+- Primary action fill: deep blue-teal `#145B70` so existing white button labels remain legible
+- Blood-domain supporting accent: soft rose/pink, with muted plum surfaces
+- Status colours: softened success, warning, danger and information pairs designed for the navy background
+
+### Preserved
+- Existing Pharma and Blood wheel segment fills and wheel SVG artwork are unchanged.
+- The interactive service wheel remains prominent on the public homepage and expanded on the patient landing page.
+- Existing wheel entry-point behaviour and secondary quick actions remain intact.
+- Dark remains the default for users without a saved preference; the light/dark toggle and saved preference remain available.
+- Typography, pricing, business rules, routes and existing demo workflows are unchanged in this theme-only pass.
+
+### Validation
+- Parsed `src/app/globals.css` with PostCSS successfully.
+- Parsed all TypeScript/TSX source files with the TypeScript transpiler; no syntax diagnostics.
+- Checked the archive integrity after packaging.
+- Full Next.js production build and automated tests were not run because project dependencies are not installed in this execution environment. Run `npm ci`, `npm test` and `npm run build` locally before deployment.
