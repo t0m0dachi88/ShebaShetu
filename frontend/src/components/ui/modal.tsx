@@ -2,6 +2,7 @@
 
 import React, { useEffect, useId, useRef } from "react";
 import { X } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 export function Modal({
   open,
@@ -10,6 +11,7 @@ export function Modal({
   description,
   children,
   footer,
+  maxWidth = "md",
 }: {
   open: boolean;
   onClose: () => void;
@@ -17,6 +19,7 @@ export function Modal({
   description?: string;
   children: React.ReactNode;
   footer?: React.ReactNode;
+  maxWidth?: "md" | "lg" | "4xl";
 }) {
   const titleId = useId();
   const panelRef = useRef<HTMLDivElement>(null);
@@ -49,7 +52,7 @@ export function Modal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#0C2A32]/50 sm:p-4 overscroll-contain"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 sm:p-4 overscroll-contain"
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -60,7 +63,14 @@ export function Modal({
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="w-full sm:max-w-md max-h-[92vh] overflow-y-auto bg-white rounded-t-[20px] sm:rounded-[16px] shadow-[var(--shadow-md)] focus:outline-none"
+        className={cn(
+          "w-full max-h-[92vh] overflow-y-auto bg-[var(--surface-card)] border border-[var(--border-strong)] rounded-t-[16px] sm:rounded-[14px] shadow-[var(--shadow-md)] focus:outline-none",
+          maxWidth === "4xl"
+            ? "sm:max-w-4xl"
+            : maxWidth === "lg"
+            ? "sm:max-w-xl"
+            : "sm:max-w-md"
+        )}
       >
         <div className="flex items-start justify-between gap-3 px-5 pt-5">
           <div className="min-w-0">
@@ -87,7 +97,7 @@ export function Modal({
         </div>
         <div className="px-5 py-5">{children}</div>
         {footer ? (
-          <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-2.5 px-5 py-4 border-t border-[var(--border-default)] bg-[var(--neutral-50)] sm:rounded-b-[16px]">
+          <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-2 px-5 py-3.5 border-t border-[var(--border-default)] bg-[var(--surface-subtle)] sm:rounded-b-[14px]">
             {footer}
           </div>
         ) : null}

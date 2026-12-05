@@ -44,7 +44,7 @@ export function SiteHeader() {
   }, [mobileOpen]);
 
   return (
-    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[var(--border-default)]">
+    <header className="sticky top-0 z-40 bg-[var(--surface-card)] border-b border-[var(--border-default)]">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[var(--color-primary)] focus:text-white focus:font-semibold"
@@ -132,7 +132,7 @@ export function SiteHeader() {
       {mobileOpen ? (
         <div
           id="mobile-site-menu"
-          className="md:hidden border-t border-[var(--border-default)] bg-white px-4 pt-3 pb-5 space-y-3 shadow-[var(--shadow-sm)]"
+          className="md:hidden border-t border-[var(--border-default)] bg-[var(--surface-card)] px-4 pt-3 pb-5 space-y-3 shadow-[var(--shadow-sm)]"
         >
           <div className="pb-2 border-b border-[var(--border-default)] flex items-center justify-between gap-2">
             <span className="text-xs font-semibold text-[var(--color-muted)]">

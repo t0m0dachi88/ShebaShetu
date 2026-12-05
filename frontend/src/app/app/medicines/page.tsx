@@ -486,44 +486,36 @@ function PatientMedicinesInner() {
       {/* Page Header Row */}
       <div
         id="medicine-search-workspace"
-        className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 scroll-mt-24"
+        className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[var(--border-default)] scroll-mt-24"
       >
         <div>
-          <p className="text-xs font-bold uppercase tracking-wider text-[var(--color-primary)]">
-            {t(
-              "ShebaSetu Pharma · Customer Experience",
-              "সেবাসেতু ফার্মা · গ্রাহক অভিজ্ঞতা"
-            )}
-          </p>
-          <h1 className="font-display mt-1 text-2xl sm:text-3xl font-semibold text-[var(--color-heading)]">
+          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[var(--color-heading)]">
             {t(
               "Medicine Search & Nearby Pharmacies",
               "ওষুধ অনুসন্ধান ও নিকটস্থ ফার্মেসি"
             )}
           </h1>
-          <p className="mt-1 text-sm text-[var(--color-body)]">
+          <p className="mt-0.5 text-xs sm:text-sm text-[var(--color-muted)]">
             {t(
-              "Search a medicine to view nearby pharmacies, then select any pharmacy to inspect stock, price, and pickup reservation.",
-              "ওষুধের নাম লিখে নিকটস্থ ফার্মেসিগুলো দেখুন, এরপর যেকোনো ফার্মেসিতে ক্লিক করে স্টক, মূল্য ও রিজার্ভেশন দেখুন।"
+              "Search a medicine to view nearby pharmacies, then select a pharmacy for stock and pickup reservation.",
+              "ওষুধের নাম লিখে নিকটস্থ ফার্মেসি দেখুন এবং স্টক ও রিজার্ভেশনের জন্য নির্বাচন করুন।"
             )}
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 shrink-0">
-          <LinkButton
-            href="/app/rx-scan"
-            variant="secondary"
-            size="sm"
-            className="border-[var(--color-primary)]/40 text-[var(--color-primary)]"
-          >
-            <FileScan className="w-4 h-4" aria-hidden="true" />
-            {t("Upload Prescription", "প্রেসক্রিপশন আপলোড")}
-          </LinkButton>
-        </div>
+        <LinkButton
+          href="/app/rx-scan"
+          variant="secondary"
+          size="sm"
+          className="shrink-0"
+        >
+          <FileScan className="w-4 h-4" aria-hidden="true" />
+          {t("Upload Prescription", "প্রেসক্রিপশন আপলোড")}
+        </LinkButton>
       </div>
 
-      {/* Unified Elevated Search & Filter Bar */}
-      <section className="ss-glass-card rounded-[18px] p-3.5 sm:p-4 space-y-3">
+      {/* Unified Search & Filter Bar */}
+      <section className="ss-glass-card rounded-[12px] p-3.5 sm:p-4 space-y-3">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-2.5">
           {/* Search Input */}
           <div className="md:col-span-5 relative">
@@ -800,7 +792,7 @@ function PatientMedicinesInner() {
         </section>
       ) : trimmedQuery.length === 0 ? (
         /* IDLE STATE BEFORE SEARCHING — Quick-Pick Medicine Chips */
-        <section className="ss-glass-card rounded-[18px] p-6 sm:p-8 text-center space-y-4">
+        <section className="ss-glass-card rounded-[12px] p-6 sm:p-8 text-center space-y-4">
           <div className="w-11 h-11 rounded-full bg-[var(--surface-tinted)] border border-[var(--color-primary)]/30 text-[var(--color-primary)] flex items-center justify-center mx-auto">
             <Search className="w-5 h-5" aria-hidden="true" />
           </div>
@@ -909,12 +901,12 @@ function PatientMedicinesInner() {
           </section>
         </div>
       ) : selectedPharmacyRow && medicine ? (
-        /* PHARMACY DETAIL VIEW WITH BACK BUTTON */
+        /* PHARMACY DETAIL VIEW WITH BACK BUTTON — Single Flat Plane, Divided by Hairlines */
         <section
           aria-labelledby="selected-pharmacy-heading"
-          className="ss-glass-card rounded-[18px] p-5 sm:p-6 space-y-5 max-w-3xl mx-auto"
+          className="ss-glass-card rounded-[12px] divide-y divide-[var(--border-default)] max-w-3xl mx-auto overflow-hidden"
         >
-          <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[var(--border-default)]">
+          <div className="px-5 py-3.5 bg-[var(--surface-subtle)] flex flex-wrap items-center justify-between gap-3">
             <SecondaryButton
               size="sm"
               onClick={() => setSelectedPharmacyId(null)}
@@ -934,16 +926,16 @@ function PatientMedicinesInner() {
             )}
           </div>
 
-          <div className="space-y-1">
+          <div className="p-5 sm:p-6 space-y-1">
             <h2
               id="selected-pharmacy-heading"
-              className="font-display text-xl sm:text-2xl font-semibold text-[var(--color-heading)] flex items-center gap-2"
+              className="text-xl font-bold text-[var(--color-heading)] flex items-center gap-2"
             >
               <span>{selectedPharmacyRow.pharmacy.name}</span>
               {selectedPharmacyRow.pharmacy.verificationStatus ===
               "verified" ? (
                 <ShieldCheck
-                  className="w-5 h-5 text-[var(--color-primary)] shrink-0"
+                  className="w-4 h-4 text-[var(--color-primary)] shrink-0"
                   aria-hidden="true"
                 />
               ) : null}
@@ -965,7 +957,7 @@ function PatientMedicinesInner() {
 
             return (
               <>
-                <div className="ss-recessed rounded-[14px] p-4 sm:p-5 space-y-4">
+                <div className="p-5 sm:p-6 space-y-4">
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div className="min-w-0 space-y-0.5">
                       <p className="text-base sm:text-lg font-bold text-[var(--color-heading)]">
@@ -978,7 +970,7 @@ function PatientMedicinesInner() {
                     </div>
 
                     <div className="sm:text-right shrink-0">
-                      <p className="text-lg sm:text-xl font-extrabold text-[var(--color-primary)] tabular-nums whitespace-nowrap">
+                      <p className="text-lg sm:text-xl font-bold text-[var(--color-primary)] tabular-nums whitespace-nowrap">
                         {formatBDT(displayPrice)}
                       </p>
                       <p className="text-[11px] text-[var(--color-muted)] whitespace-nowrap">
@@ -1020,7 +1012,7 @@ function PatientMedicinesInner() {
                   ) : null}
                 </div>
 
-                <div className="flex flex-wrap items-center justify-end gap-3 pt-1">
+                <div className="px-5 py-4 bg-[var(--surface-subtle)] flex flex-wrap items-center justify-end gap-3">
                   {canReserve ? (
                     <PrimaryButton
                       size="md"
@@ -1124,7 +1116,7 @@ function PatientMedicinesInner() {
               }
             />
           ) : (
-            <ul className="ss-glass-card rounded-[18px] divide-y divide-[var(--border-default)] overflow-hidden">
+            <ul className="ss-glass-card rounded-[12px] divide-y divide-[var(--border-default)] overflow-hidden">
               {rows.map(({ pharmacy }) => (
                 <li key={pharmacy.id}>
                   <button

@@ -25,7 +25,7 @@ const QUICK_ROLES: QuickRoleOption[] = [
   {
     id: "donor",
     accountId: "usr-patient-1",
-    targetHref: "/app/blood?tab=safety",
+    targetHref: "/app/blood/safety",
     labelEn: "Voluntary Donor (4-Mo Safe)",
     labelBn: "স্বেচ্ছাসেবী রক্তদাতা (৪-মাস সুরক্ষা)",
   },
@@ -76,7 +76,10 @@ function QuickRoleSwitcherInner({ className }: { className?: string }) {
     selectedValue = "hospital";
   } else if (user?.role === "admin") {
     selectedValue = "admin";
-  } else if (pathname?.startsWith("/app/blood") && currentTab === "safety") {
+  } else if (
+    pathname?.startsWith("/app/blood/safety") ||
+    (pathname?.startsWith("/app/blood") && currentTab === "safety")
+  ) {
     selectedValue = "donor";
   } else if (!user) {
     selectedValue = "guest";

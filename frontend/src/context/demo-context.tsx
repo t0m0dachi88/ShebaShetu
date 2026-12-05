@@ -29,12 +29,18 @@ import {
 import type {
   BloodGroup,
   BloodRequestStatus,
+  PrivateConnectConversation,
   DemoState,
   Medicine,
   RegisterDraftRow,
   SaleChannel,
   SubscriptionTierId,
 } from "@/types/shebasetu";
+import {
+  createPrivateConnectSystemMessage,
+  getPrivateConnectConversations,
+  syncLegacyActiveConversation,
+} from "@/lib/private-connect";
 
 const STORAGE_KEY = "shebasetu_demo_state_v1";
 
@@ -168,8 +174,8 @@ type DemoContextValue = {
   }) => void;
   selectActiveBloodDonor: (donorId: string) => void;
   toggleHospitalBloodVerification: () => void;
-  toggleRequesterPhoneConsent: () => void;
-  sendPrivateConnectMessage: (text: string) => void;
+  toggleRequesterPhoneConsent: (donorId?: string) => void;
+  sendPrivateConnectMessage: (text: string, donorId?: string) => void;
   updateBloodRequestStatus: (status: BloodRequestStatus) => void;
   recordHospitalVerifiedDonation: (donorId: string) => void;
   verifyPharmacyCredentials: (pharmacyId: string) => void;
@@ -533,26 +539,48 @@ export function DemoProvider({ children }: { children: React.ReactNode }) {
         const nowIso = new Date().toISOString();
         setState((prev) => {
           const donor = prev.bloodDonors.find((d) => d.id === donorId);
-          if (!donor) return prev;
-          if (!accept) {
-            return prev;
-          }
+          if (!donor || !accept) return prev;
+
+          const request = prev.bloodRequest;
+          const conversations = getPrivateConnectConversations(request);
+          const existing = conversations.find((conversation) => conversation.donorId === donor.id);
+          const baseConversation: PrivateConnectConversation = existing ?? {
+            id: `${request.id}:${donor.id}`,
+            requestId: request.id,
+            donorId: donor.id,
+            requesterConsentToSharePhone: false,
+            donorConsentToSharePhone: true,
+            messages: [
+              createPrivateConnectSystemMessage(
+                `Private coordination opened for request ${request.referenceCode}. Phone numbers remain hidden unless both sides explicitly consent.`,
+                nowIso
+              ),
+            ],
+            createdAt: nowIso,
+            updatedAt: nowIso,
+          };
+          const donorMessage = {
+            id: `msg-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+            sender: "donor" as const,
+            senderLabel: `${donor.displayName} (Voluntary Donor)`,
+            text: "I am willing to help coordinate for this request. Let's confirm timing at the hospital transfusion desk via Private Connect.",
+            timestamp: nowIso,
+          };
+          const updatedConversation: PrivateConnectConversation = {
+            ...baseConversation,
+            messages: [...baseConversation.messages, donorMessage],
+            updatedAt: nowIso,
+          };
+          const nextConversations = [
+            ...conversations.filter((conversation) => conversation.donorId !== donor.id),
+            updatedConversation,
+          ];
+
           return {
             ...prev,
             bloodRequest: {
-              ...prev.bloodRequest,
-              activeDonorId: donor.id,
+              ...syncLegacyActiveConversation(request, nextConversations, donor.id),
               status: "Coordination underway",
-              messages: [
-                ...prev.bloodRequest.messages,
-                {
-                  id: `msg-${Date.now()}`,
-                  sender: "donor",
-                  senderLabel: `${donor.displayName} (Voluntary Donor)`,
-                  text: "I am willing to help coordinate for this request. Let's confirm timing at the hospital transfusion desk via Private Connect.",
-                  timestamp: nowIso,
-                },
-              ],
             },
           };
         });
@@ -578,10 +606,26 @@ export function DemoProvider({ children }: { children: React.ReactNode }) {
                 d.bloodGroup === params.bloodGroup &&
                 d.availabilityStatus === "Available for requests"
             ) ?? prev.bloodDonors[0];
+          const requestId = `req-${Date.now()}`;
+          const initialMessage = createPrivateConnectSystemMessage(
+            `Request ${refCode} created (${params.unitsRequired} unit(s) of ${params.bloodGroup} ${params.component}). Matching nearby consenting donors and blood banks while hospital verification is pending.`,
+            nowIso
+          );
+          const initialConversation: PrivateConnectConversation = {
+            id: `${requestId}:${matchingDonor.id}`,
+            requestId,
+            donorId: matchingDonor.id,
+            requesterConsentToSharePhone: false,
+            donorConsentToSharePhone: true,
+            messages: [initialMessage],
+            createdAt: nowIso,
+            updatedAt: nowIso,
+          };
+
           return {
             ...prev,
             bloodRequest: {
-              id: `req-${Date.now()}`,
+              id: requestId,
               referenceCode: refCode,
               bloodGroup: params.bloodGroup,
               component: params.component,
@@ -594,15 +638,8 @@ export function DemoProvider({ children }: { children: React.ReactNode }) {
               requesterConsentToSharePhone: false,
               donorConsentToSharePhone: true,
               createdAt: nowIso,
-              messages: [
-                {
-                  id: `msg-${Date.now()}`,
-                  sender: "system",
-                  senderLabel: "ShebaSetu Private Connect",
-                  text: `Request ${refCode} created (${params.unitsRequired} unit(s) of ${params.bloodGroup} ${params.component}). Matching nearby consenting donors and blood banks while hospital verification is pending.`,
-                  timestamp: nowIso,
-                },
-              ],
+              messages: [initialMessage],
+              conversations: [initialConversation],
             },
           };
         });
@@ -615,13 +652,40 @@ export function DemoProvider({ children }: { children: React.ReactNode }) {
     );
 
   const selectActiveBloodDonor = useCallback((donorId: string) => {
-    setState((prev) => ({
-      ...prev,
-      bloodRequest: {
-        ...prev.bloodRequest,
-        activeDonorId: donorId,
-      },
-    }));
+    const nowIso = new Date().toISOString();
+    setState((prev) => {
+      const donor = prev.bloodDonors.find((item) => item.id === donorId);
+      if (!donor) return prev;
+
+      const request = prev.bloodRequest;
+      const conversations = getPrivateConnectConversations(request);
+      let conversation = conversations.find((item) => item.donorId === donorId);
+      let nextConversations = conversations;
+
+      if (!conversation) {
+        conversation = {
+          id: `${request.id}:${donorId}`,
+          requestId: request.id,
+          donorId,
+          requesterConsentToSharePhone: false,
+          donorConsentToSharePhone: true,
+          messages: [
+            createPrivateConnectSystemMessage(
+              `Private coordination opened with ${donor.displayName.replace(" (Consenting Voluntary Donor)", "")} for request ${request.referenceCode}. Phone numbers remain hidden unless both sides explicitly consent.`,
+              nowIso
+            ),
+          ],
+          createdAt: nowIso,
+          updatedAt: nowIso,
+        };
+        nextConversations = [...conversations, conversation];
+      }
+
+      return {
+        ...prev,
+        bloodRequest: syncLegacyActiveConversation(request, nextConversations, donorId),
+      };
+    });
   }, []);
 
   const toggleHospitalBloodVerification = useCallback(() => {
@@ -649,52 +713,102 @@ export function DemoProvider({ children }: { children: React.ReactNode }) {
     );
   }, [pushToast]);
 
-  const toggleRequesterPhoneConsent = useCallback(() => {
+  const toggleRequesterPhoneConsent = useCallback((donorId?: string) => {
     const nowIso = new Date().toISOString();
     setState((prev) => {
-      const nextConsent = !prev.bloodRequest.requesterConsentToSharePhone;
-      const sysMessage = {
-        id: `msg-${Date.now()}`,
-        sender: "system" as const,
-        senderLabel: "ShebaSetu Private Connect",
-        text: nextConsent
-          ? "Mutual explicit consent reached (Requester + Donor). Verified phone numbers are now visible inside this request."
+      const request = prev.bloodRequest;
+      const targetDonorId = donorId ?? request.activeDonorId;
+      const donor = prev.bloodDonors.find((item) => item.id === targetDonorId);
+      if (!donor) return prev;
+
+      const conversations = getPrivateConnectConversations(request);
+      let conversation = conversations.find((item) => item.donorId === targetDonorId);
+      if (!conversation) {
+        conversation = {
+          id: `${request.id}:${targetDonorId}`,
+          requestId: request.id,
+          donorId: targetDonorId,
+          requesterConsentToSharePhone: false,
+          donorConsentToSharePhone: true,
+          messages: [],
+          createdAt: nowIso,
+          updatedAt: nowIso,
+        };
+      }
+
+      const nextConsent = !conversation.requesterConsentToSharePhone;
+      const systemMessage = createPrivateConnectSystemMessage(
+        nextConsent
+          ? "Requester enabled phone-sharing consent. Phone numbers are visible only when both participants have explicitly consented."
           : "Requester withdrew phone-sharing consent. Phone numbers are hidden again.",
-        timestamp: nowIso,
+        nowIso
+      );
+      const updatedConversation: PrivateConnectConversation = {
+        ...conversation,
+        requesterConsentToSharePhone: nextConsent,
+        messages: [...conversation.messages, systemMessage],
+        updatedAt: nowIso,
       };
+      const nextConversations = [
+        ...conversations.filter((item) => item.donorId !== targetDonorId),
+        updatedConversation,
+      ];
+
       return {
         ...prev,
-        bloodRequest: {
-          ...prev.bloodRequest,
-          requesterConsentToSharePhone: nextConsent,
-          messages: [...prev.bloodRequest.messages, sysMessage],
-        },
+        bloodRequest: syncLegacyActiveConversation(request, nextConversations, targetDonorId),
       };
     });
     pushToast("Updated mutual-consent phone visibility setting.", "success");
   }, [pushToast]);
 
   const sendPrivateConnectMessage = useCallback(
-    (text: string) => {
+    (text: string, donorId?: string) => {
       const trimmed = text.trim();
       if (!trimmed) return;
       const nowIso = new Date().toISOString();
-      setState((prev) => ({
-        ...prev,
-        bloodRequest: {
-          ...prev.bloodRequest,
-          messages: [
-            ...prev.bloodRequest.messages,
-            {
-              id: `msg-${Date.now()}`,
-              sender: "requester",
-              senderLabel: "Patient Caregiver (Demo Requester)",
-              text: trimmed,
-              timestamp: nowIso,
-            },
-          ],
-        },
-      }));
+      setState((prev) => {
+        const request = prev.bloodRequest;
+        const targetDonorId = donorId ?? request.activeDonorId;
+        const donor = prev.bloodDonors.find((item) => item.id === targetDonorId);
+        if (!donor) return prev;
+
+        const conversations = getPrivateConnectConversations(request);
+        let conversation = conversations.find((item) => item.donorId === targetDonorId);
+        if (!conversation) {
+          conversation = {
+            id: `${request.id}:${targetDonorId}`,
+            requestId: request.id,
+            donorId: targetDonorId,
+            requesterConsentToSharePhone: false,
+            donorConsentToSharePhone: true,
+            messages: [],
+            createdAt: nowIso,
+            updatedAt: nowIso,
+          };
+        }
+        const message = {
+          id: `msg-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+          sender: "requester" as const,
+          senderLabel: "Patient Caregiver (Demo Requester)",
+          text: trimmed,
+          timestamp: nowIso,
+        };
+        const updatedConversation: PrivateConnectConversation = {
+          ...conversation,
+          messages: [...conversation.messages, message],
+          updatedAt: nowIso,
+        };
+        const nextConversations = [
+          ...conversations.filter((item) => item.donorId !== targetDonorId),
+          updatedConversation,
+        ];
+
+        return {
+          ...prev,
+          bloodRequest: syncLegacyActiveConversation(request, nextConversations, targetDonorId),
+        };
+      });
       pushToast("Sent coordination message in Private Connect.", "info");
     },
     [pushToast]

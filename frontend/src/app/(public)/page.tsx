@@ -29,33 +29,25 @@ export default function LandingPage() {
     <div>
       {/* 1. HERO + PRIMARY INTERACTIVE SERVICE NAVIGATION WHEEL */}
       <section className="surface-hero-mesh border-b border-[var(--border-default)]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 space-y-10">
-          <div className="max-w-3xl mx-auto text-center space-y-5">
-            <p className="text-xs sm:text-sm font-semibold text-[var(--color-primary)]">
-              <span translate="no">সেবাসেতু</span> ·{" "}
-              {t(
-                "One Bridge. Connected Healthcare. · Pharma, Blood & Rescue",
-                "এক সেতুতে, সব স্বাস্থ্যসেবা · ফার্মা, ব্লাড ও রেসকিউ"
-              )}
-            </p>
-
-            <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-semibold text-[var(--color-heading)] leading-[1.08]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16 space-y-8">
+          <div className="max-w-3xl mx-auto text-center space-y-4">
+            <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-[var(--color-heading)] leading-[1.1]">
               {t(
                 "Healthcare access, made simpler.",
                 "স্বাস্থ্যসেবা এখন আরও সহজ ও সংযুক্ত।"
               )}
             </h1>
 
-            <p className="text-base sm:text-lg text-[var(--color-body)] leading-relaxed max-w-2xl mx-auto">
+            <p className="text-sm sm:text-base lg:text-lg text-[var(--color-body)] leading-relaxed max-w-2xl mx-auto">
               {t(
-                "A bilingual web and mobile platform connecting people in Bangladesh with nearby pharmacies, free hospital-verified blood coordination, and verified ambulances — built around real-time inventory, AI-assisted scanning with human review, and privacy-first design.",
-                "বাংলাদেশের মানুষের জন্য দ্বিভাষিক ওয়েব ও মোবাইল প্ল্যাটফর্ম—যা নিকটস্থ ফার্মেসি, বিনামূল্যে হাসপাতাল-যাচাইকৃত রক্ত সমন্বয় এবং যাচাইকৃত অ্যাম্বুলেন্সকে এক সেতুতে যুক্ত করে।"
+                "Connecting people in Bangladesh with nearby pharmacies, free hospital-verified blood coordination, and verified ambulances — built around honest stock visibility, human-confirmed scanning, and privacy by default.",
+                "বাংলাদেশের মানুষের জন্য নিকটস্থ ফার্মেসি, বিনামূল্যে হাসপাতাল-যাচাইকৃত রক্ত সমন্বয় এবং যাচাইকৃত অ্যাম্বুলেন্সকে এক সেতুতে যুক্ত করে।"
               )}
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
-              <LinkButton href="#service-navigation-wheel" variant="primary" size="lg">
-                {t("Choose a Service", "একটি সেবা বেছে নিন")}
+              <LinkButton href="/app" variant="primary" size="lg">
+                {t("Open Workspace", "ওয়ার্কস্পেস খুলুন")}
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </LinkButton>
               <LinkButton href="/login" variant="secondary" size="lg">
@@ -64,22 +56,11 @@ export default function LandingPage() {
             </div>
           </div>
 
-          {/* Primary service entry point: keep the interactive wheel visible on the homepage. */}
+          {/* Primary service entry point: architectural dual-hemisphere dial */}
           <div
             id="service-navigation-wheel"
-            className="max-w-5xl mx-auto scroll-mt-24 space-y-3"
+            className="max-w-5xl mx-auto scroll-mt-20"
           >
-            <div className="text-center space-y-1.5">
-              <h2 className="font-display text-xl sm:text-2xl font-semibold text-[var(--color-heading)]">
-                {t("Choose a service to get started", "শুরু করতে একটি সেবা বেছে নিন")}
-              </h2>
-              <p className="text-xs sm:text-sm text-[var(--color-muted)]">
-                {t(
-                  "Select any segment in the wheel to open that service directly.",
-                  "হুইলের যেকোনো অংশ নির্বাচন করে সরাসরি সেই সেবায় প্রবেশ করুন।"
-                )}
-              </p>
-            </div>
             <ConcentricServiceHub variant="landing" />
           </div>
 
@@ -154,20 +135,19 @@ export default function LandingPage() {
             </LinkButton>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
             {/* ShebaSetu Pharma */}
-            <div className="lg:col-span-7 surface-ocean-rich text-white rounded-[20px] p-7 sm:p-9 flex flex-col justify-between gap-8 shadow-[var(--shadow-md)]">
-              <div className="space-y-4">
-                <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#6EE7B7]">
-                  <Store className="w-4 h-4" aria-hidden="true" />
-                  {t(
-                    "Service Area 1 · Commercial SaaS Foundation",
-                    "সেবা ১ · বাণিজ্যিক ভিত্তি"
-                  )}
+            <div className="lg:col-span-7 surface-ocean-rich text-white rounded-[12px] p-6 sm:p-8 flex flex-col justify-between gap-7">
+              <div className="space-y-3.5">
+                <div className="flex items-center justify-between gap-3 flex-wrap">
+                  <h3 className="text-xl sm:text-2xl font-bold text-white flex items-center gap-2.5">
+                    <Store className="w-5 h-5 text-[#6EE7B7]" aria-hidden="true" />
+                    {t("ShebaSetu Pharma", "সেবাসেতু ফার্মা")}
+                  </h3>
+                  <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-white/10 text-[#6EE7B7]">
+                    {t("Commercial SaaS", "বাণিজ্যিক মডিউল")}
+                  </span>
                 </div>
-                <h3 className="font-display text-2xl sm:text-3xl font-semibold text-white">
-                  {t("ShebaSetu Pharma", "সেবাসেতু ফার্মা")}
-                </h3>
                 <p className="text-sm sm:text-base text-white/80 leading-relaxed max-w-xl">
                   {t(
                     "Search by brand, generic name, or deep-learning prescription photo scan. Compare exact same-product prices across nearby licensed pharmacies, reserve for in-person pickup with zero buyer fee, and help neighbourhood pharmacies digitize paper registers and record counter sales via barcode or QR.",
@@ -226,18 +206,20 @@ export default function LandingPage() {
             </div>
 
             {/* ShebaSetu Blood */}
-            <div className="lg:col-span-5 surface-blood-panel rounded-[20px] p-7 sm:p-9 flex flex-col justify-between gap-8">
-              <div className="space-y-4">
-                <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#C81E3A] dark:text-[#FB7185]">
-                  <HeartHandshake className="w-4 h-4" aria-hidden="true" />
-                  {t(
-                    "Service Area 2 · 100% Free Community Service",
-                    "সেবা ২ · সম্পূর্ণ বিনামূল্যে কমিউনিটি সেবা"
-                  )}
+            <div className="lg:col-span-5 surface-blood-panel rounded-[12px] p-6 sm:p-8 flex flex-col justify-between gap-7">
+              <div className="space-y-3.5">
+                <div className="flex items-center justify-between gap-3 flex-wrap">
+                  <h3 className="text-xl sm:text-2xl font-bold text-[var(--color-heading)] flex items-center gap-2.5">
+                    <HeartHandshake
+                      className="w-5 h-5 text-[#BE1931] dark:text-[#FDA4AF]"
+                      aria-hidden="true"
+                    />
+                    {t("ShebaSetu Blood", "সেবাসেতু ব্লাড")}
+                  </h3>
+                  <StatusBadge tone="danger">
+                    {t("Free Community Service", "বিনামূল্যে সেবা")}
+                  </StatusBadge>
                 </div>
-                <h3 className="font-display text-2xl sm:text-3xl font-semibold text-[var(--color-heading)]">
-                  {t("ShebaSetu Blood", "সেবাসেতু ব্লাড")}
-                </h3>
                 <p className="text-sm sm:text-base text-[var(--color-body)] leading-relaxed">
                   {t(
                     "Parallel dual-source discovery across consenting voluntary donors and participating blood banks, backed by hospital verification, Private Connect in-app chat (phone numbers never public; mutual consent only), and a 120-day post-donation cooldown.",
@@ -272,14 +254,14 @@ export default function LandingPage() {
 
               <div className="flex flex-wrap gap-2.5">
                 <Link
-                  href="/app/blood?tab=discovery"
+                  href="/app/blood"
                   className="inline-flex items-center justify-center gap-2 h-10 px-4 text-sm font-semibold rounded-[11px] bg-[#C81E3A] hover:bg-[#A61730] text-white transition-colors"
                 >
                   {t("Explore Blood Network", "ব্লাড নেটওয়ার্ক দেখুন")}
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </Link>
                 <Link
-                  href="/app/blood?tab=safety"
+                  href="/app/blood/safety?view=tracker"
                   className="inline-flex items-center justify-center gap-1.5 h-10 px-3.5 text-xs font-semibold rounded-[11px] border border-[var(--border-strong)] bg-[var(--surface-card)] text-[var(--color-heading)] hover:bg-[var(--surface-elevated)] transition-colors"
                 >
                   <ShieldCheck
@@ -292,23 +274,21 @@ export default function LandingPage() {
             </div>
           </div>
 
-          {/* Future Plans (Delivery Services & In-App Payments) + Future Institutional Expansion (Care) */}
+          {/* Future Plans + Postponed Care */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            <div className="rounded-[16px] bg-[var(--surface-card)] border border-[var(--border-default)] p-6 flex items-start justify-between gap-4">
+            <div className="rounded-[12px] bg-[var(--surface-card)] border border-[var(--border-default)] p-5 sm:p-6 flex items-start justify-between gap-4">
               <div className="space-y-1.5">
-                <p className="text-xs font-bold text-[#B45309] dark:text-[#FBBF24] inline-flex items-center gap-1.5">
-                  <Sparkles className="w-4 h-4" aria-hidden="true" />
-                  {t(
-                    "Future Plans · Post-Pilot Roadmap",
-                    "ভবিষ্যৎ পরিকল্পনা · পাইলট পরবর্তী ধাপ"
-                  )}
-                </p>
-                <h3 className="text-base sm:text-lg font-bold text-[var(--color-heading)]">
-                  {t(
-                    "Delivery Services & In-App Payments",
-                    "হোম ডেলিভারি ও ইন-অ্যাপ পেমেন্ট"
-                  )}
-                </h3>
+                <div className="flex items-center gap-2 flex-wrap">
+                  <h3 className="text-base sm:text-lg font-bold text-[var(--color-heading)]">
+                    {t(
+                      "Delivery Services & In-App Payments",
+                      "হোম ডেলিভারি ও ইন-অ্যাপ পেমেন্ট"
+                    )}
+                  </h3>
+                  <StatusBadge tone="warning">
+                    {t("Planned", "পরিকল্পিত")}
+                  </StatusBadge>
+                </div>
                 <p className="text-sm text-[var(--color-body)] leading-relaxed">
                   {t(
                     "Doorstep medicine delivery from verified neighbourhood pharmacies and optional MFS/card in-app checkout are planned right after the 8-week in-person pickup pilot validates stock accuracy.",
@@ -320,21 +300,19 @@ export default function LandingPage() {
                 href="/app/future-plans"
                 className="text-xs font-bold text-[var(--color-primary)] hover:underline whitespace-nowrap shrink-0 mt-1"
               >
-                {t("View Future Plans →", "ভবিষ্যৎ পরিকল্পনা →")}
+                {t("Roadmap →", "রোডম্যাপ →")}
               </Link>
             </div>
 
-            <div className="rounded-[16px] bg-[var(--surface-elevated)] border border-[var(--border-default)] p-6 space-y-1.5">
-              <p className="text-xs font-bold text-[var(--color-muted)] inline-flex items-center gap-1.5">
-                <Building2 className="w-4 h-4" aria-hidden="true" />
-                {t(
-                  "Future Expansion Only · Postponed",
-                  "ভবিষ্যৎ সম্প্রসারণ · স্থগিত"
-                )}
-              </p>
-              <h3 className="text-base sm:text-lg font-bold text-[var(--color-heading)]">
-                {t("ShebaSetu Care (ICU / CCU)", "সেবাসেতু কেয়ার (ICU / CCU)")}
-              </h3>
+            <div className="rounded-[12px] bg-[var(--surface-card)] border border-[var(--border-default)] p-5 sm:p-6 space-y-1.5">
+              <div className="flex items-center gap-2 flex-wrap">
+                <h3 className="text-base sm:text-lg font-bold text-[var(--color-heading)]">
+                  {t("ShebaSetu Care (ICU / CCU)", "সেবাসেতু কেয়ার (ICU / CCU)")}
+                </h3>
+                <StatusBadge tone="neutral">
+                  {t("Postponed", "স্থগিত")}
+                </StatusBadge>
+              </div>
               <p className="text-sm text-[var(--color-body)] leading-relaxed">
                 {t(
                   "ICU/CCU and hospital bed tracking, online medicine payment, delivery fleets, and automated blood-bank inventory sync are explicitly scoped for future expansion after the initial release.",
@@ -351,13 +329,7 @@ export default function LandingPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="max-w-2xl">
-              <StatusBadge tone="teal">
-                {t(
-                  "Pharma Business Model · Flat Monthly SaaS",
-                  "ফার্মা বিজনেস মডেল · নির্দিষ্ট মাসিক সাবস্ক্রিপশন"
-                )}
-              </StatusBadge>
-              <h2 className="font-display mt-3 text-3xl sm:text-4xl font-semibold text-[var(--color-heading)] leading-tight">
+              <h2 className="text-2xl sm:text-3xl font-bold text-[var(--color-heading)] leading-tight">
                 {t(
                   "Predictable flat monthly tiers for neighbourhood pharmacies",
                   "পাড়ার ফার্মেসিগুলোর জন্য সহজ ও নির্দিষ্ট মাসিক প্ল্যান"
@@ -380,10 +352,10 @@ export default function LandingPage() {
               <div
                 key={plan.id}
                 className={cn(
-                  "rounded-[18px] p-6 flex flex-col justify-between gap-6 border",
+                  "rounded-[12px] p-6 flex flex-col justify-between gap-6 border bg-[var(--surface-card)]",
                   plan.highlighted
-                    ? "bg-[var(--surface-card)] border-[var(--color-primary)] shadow-[var(--shadow-sm)]"
-                    : "bg-[var(--surface-card)] border-[var(--border-default)]"
+                    ? "border-[var(--color-primary)]"
+                    : "border-[var(--border-default)]"
                 )}
               >
                 <div className="space-y-4">
@@ -569,20 +541,16 @@ export default function LandingPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           {/* SDG 3.8 & SDG 17.17 */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <div className="bg-[var(--surface-card)] rounded-[18px] border border-[var(--border-default)] p-6 sm:p-7 space-y-3">
-              <p className="text-xs font-bold text-[var(--color-primary)] inline-flex items-center gap-1.5">
-                <Globe2 className="w-4 h-4" aria-hidden="true" />
-                {t(
-                  "SDG 3 · Target 3.8 — Essential Healthcare Access",
-                  "SDG 3 · লক্ষ্য ৩.৮ — অত্যাবশ্যক স্বাস্থ্যসেবা"
-                )}
-              </p>
-              <h3 className="font-display text-xl sm:text-2xl font-semibold text-[var(--color-heading)]">
-                {t(
-                  "Faster medicine discovery & safer voluntary blood access",
-                  "দ্রুত ওষুধ অনুসন্ধান ও নিরাপদ স্বেচ্ছায় রক্তদান"
-                )}
-              </h3>
+            <div className="bg-[var(--surface-card)] rounded-[12px] border border-[var(--border-default)] p-6 space-y-3">
+              <div className="flex items-center justify-between gap-2 flex-wrap">
+                <h3 className="text-lg sm:text-xl font-bold text-[var(--color-heading)]">
+                  {t(
+                    "Faster medicine discovery & safer voluntary blood access",
+                    "দ্রুত ওষুধ অনুসন্ধান ও নিরাপদ স্বেচ্ছায় রক্তদান"
+                  )}
+                </h3>
+                <StatusBadge tone="teal">SDG 3 · Target 3.8</StatusBadge>
+              </div>
               <ul className="space-y-2 text-xs sm:text-sm text-[var(--color-body)]">
                 <li>
                   •{" "}
@@ -608,20 +576,16 @@ export default function LandingPage() {
               </ul>
             </div>
 
-            <div className="bg-[var(--surface-card)] rounded-[18px] border border-[var(--border-default)] p-6 sm:p-7 space-y-3">
-              <p className="text-xs font-bold text-[var(--color-primary)] inline-flex items-center gap-1.5">
-                <HeartHandshake className="w-4 h-4" aria-hidden="true" />
-                {t(
-                  "SDG 17 · Target 17.17 — Multi-Stakeholder Partnerships",
-                  "SDG 17 · লক্ষ্য ১৭.১৭ — অংশীদারিত্ব"
-                )}
-              </p>
-              <h3 className="font-display text-xl sm:text-2xl font-semibold text-[var(--color-heading)]">
-                {t(
-                  "Built on hospitals, pharmacies, blood banks & universities",
-                  "হাসপাতাল, ফার্মেসি, ব্লাড ব্যাংক ও বিশ্ববিদ্যালয়ের সমন্বয়"
-                )}
-              </h3>
+            <div className="bg-[var(--surface-card)] rounded-[12px] border border-[var(--border-default)] p-6 space-y-3">
+              <div className="flex items-center justify-between gap-2 flex-wrap">
+                <h3 className="text-lg sm:text-xl font-bold text-[var(--color-heading)]">
+                  {t(
+                    "Built on hospitals, pharmacies, blood banks & universities",
+                    "হাসপাতাল, ফার্মেসি, ব্লাড ব্যাংক ও বিশ্ববিদ্যালয়ের সমন্বয়"
+                  )}
+                </h3>
+                <StatusBadge tone="teal">SDG 17 · Target 17.17</StatusBadge>
+              </div>
               <ul className="space-y-2 text-xs sm:text-sm text-[var(--color-body)]">
                 <li>
                   •{" "}
@@ -703,14 +667,16 @@ export default function LandingPage() {
               ].map((phase) => (
                 <div
                   key={phase.wk}
-                  className="bg-[var(--surface-card)] rounded-[14px] border border-[var(--border-default)] p-5 space-y-2"
+                  className="bg-[var(--surface-card)] rounded-[12px] border border-[var(--border-default)] p-5 space-y-1.5"
                 >
-                  <span className="text-xs font-bold text-[var(--color-primary)]">
-                    {phase.wk}
-                  </span>
-                  <h3 className="text-sm sm:text-base font-bold text-[var(--color-heading)]">
-                    {phase.title}
-                  </h3>
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="text-sm sm:text-base font-bold text-[var(--color-heading)]">
+                      {phase.title}
+                    </h3>
+                    <span className="font-mono text-xs font-semibold text-[var(--color-primary)] whitespace-nowrap">
+                      {phase.wk}
+                    </span>
+                  </div>
                   <p className="text-xs sm:text-sm text-[var(--color-body)] leading-relaxed">
                     {phase.desc}
                   </p>

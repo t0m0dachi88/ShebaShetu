@@ -335,6 +335,18 @@ export type PrivateConnectMessage = {
   timestamp: string;
 };
 
+/** One donor-specific conversation linked to a blood request. */
+export type PrivateConnectConversation = {
+  id: string;
+  requestId: string;
+  donorId: string;
+  requesterConsentToSharePhone: boolean;
+  donorConsentToSharePhone: boolean;
+  messages: PrivateConnectMessage[];
+  createdAt: string;
+  updatedAt: string;
+};
+
 export type BloodEmergencyRequest = {
   id: string;
   referenceCode: string;
@@ -351,6 +363,8 @@ export type BloodEmergencyRequest = {
   requesterConsentToSharePhone: boolean;
   donorConsentToSharePhone: boolean;
   messages: PrivateConnectMessage[];
+  /** Optional for compatibility with previously saved demo states. */
+  conversations?: PrivateConnectConversation[];
   createdAt: string;
 };
 

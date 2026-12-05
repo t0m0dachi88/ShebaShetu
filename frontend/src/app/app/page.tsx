@@ -3,7 +3,7 @@
 import React, { Suspense, useEffect } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { ArrowRight, ClipboardList, Droplets, FileScan, Pill } from "lucide-react";
+import { ArrowUpRight, ClipboardList, Droplets, FileScan, Pill } from "lucide-react";
 import { ConcentricServiceHub } from "@/components/hub/concentric-service-hub";
 import { useLanguage } from "@/context/language-context";
 
@@ -27,119 +27,92 @@ function PatientAppHomeHubInner() {
     }
   }, [router, searchParams]);
 
-  const quickActions = [
+  const quickEntries = [
     {
       href: "/app/medicines",
-      title: t("Find medicine", "ওষুধ খুঁজুন"),
-      description: t("Search nearby pharmacy stock", "কাছের ফার্মেসির স্টক খুঁজুন"),
+      title: t("Medicines", "ওষুধ খুঁজুন"),
+      sub: t("Nearby pharmacy stock", "নিকটস্থ ফার্মেসি স্টক"),
       icon: Pill,
-      accent: "teal",
+      blood: false,
     },
     {
       href: "/app/rx-scan",
-      title: t("Upload prescription", "প্রেসক্রিপশন আপলোড"),
-      description: t("Review medicines from a photo", "ছবি থেকে ওষুধের তথ্য যাচাই করুন"),
+      title: t("Upload Prescription", "প্রেসক্রিপশন আপলোড"),
+      sub: t("Handwriting assist", "হাতের লেখা পাঠ সহায়তা"),
       icon: FileScan,
-      accent: "teal",
+      blood: false,
     },
     {
-      href: "/app/blood?tab=discovery",
-      title: t("Find blood", "রক্ত খুঁজুন"),
-      description: t("Discover donors and blood banks", "রক্তদাতা ও ব্লাড ব্যাংক খুঁজুন"),
+      href: "/app/blood",
+      title: t("Blood Network", "ব্লাড নেটওয়ার্ক"),
+      sub: t("Donors & blood banks", "দাতা ও ব্লাড ব্যাংক"),
       icon: Droplets,
-      accent: "blood",
+      blood: true,
     },
     {
       href: "/app/reservations",
-      title: t("My reservations", "আমার রিজার্ভেশন"),
-      description: t("Track medicine pickup status", "ওষুধ সংগ্রহের অবস্থা দেখুন"),
+      title: t("Pickups", "সংগ্রহ ট্র্যাকিং"),
+      sub: t("5-step counter status", "কাউন্টার স্ট্যাটাস"),
       icon: ClipboardList,
-      accent: "teal",
+      blood: false,
     },
   ] as const;
 
   return (
-    <div className="w-full max-w-6xl mx-auto space-y-7">
-      <section aria-labelledby="app-hub-heading" className="space-y-2">
-        <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--color-primary)]">
-          {t("Patient workspace", "রোগী সেবা")}
+    <div className="w-full max-w-5xl mx-auto space-y-5">
+      <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--color-heading)]">
+          {t("ShebaSetu Workspace", "সেবাসেতু ওয়ার্কস্পেস")}
+        </h1>
+        <p className="text-xs sm:text-sm text-[var(--color-muted)]">
+          {t(
+            "Select any segment on the service dial or open a workspace directly.",
+            "ডায়ালের যেকোনো অংশে ক্লিক করুন অথবা নিচে সরাসরি সেবা খুলুন।"
+          )}
         </p>
-        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
-          <div className="space-y-1.5">
-            <h1
-              id="app-hub-heading"
-              className="font-display text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-[var(--color-heading)]"
+      </div>
+
+      <ConcentricServiceHub variant="hub-home" />
+
+      {/* Flat Structural Entry Strip — Single Divided Plane, Zero Card-Grid Clutter */}
+      <nav
+        aria-label={t("Direct workspace shortcuts", "সরাসরি সেবা সংযোগ")}
+        className="rounded-[12px] border border-[var(--border-default)] bg-[var(--surface-card)] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[var(--border-default)] overflow-hidden"
+      >
+        {quickEntries.map((entry) => {
+          const Icon = entry.icon;
+          return (
+            <Link
+              key={entry.href}
+              href={entry.href}
+              className="group px-4 py-3.5 flex items-center justify-between gap-3 hover:bg-[var(--surface-elevated)] transition-colors"
             >
-              {t("Choose a service to get started", "শুরু করতে একটি সেবা বেছে নিন")}
-            </h1>
-            <p className="text-xs sm:text-sm text-[var(--color-body)] max-w-2xl">
-              {t(
-                "Use the service wheel as your main entry point, or choose a quick action below.",
-                "মূল সেবা প্রবেশপথ হিসেবে সার্ভিস হুইল ব্যবহার করুন, অথবা নিচে দ্রুত সেবা বেছে নিন।"
-              )}
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section aria-labelledby="all-services-heading" className="space-y-3">
-        <div className="space-y-1">
-          <h2 id="all-services-heading" className="text-sm font-bold text-[var(--color-heading)]">
-            {t("Explore all services", "সব সেবা দেখুন")}
-          </h2>
-          <p className="text-xs text-[var(--color-muted)]">
-            {t(
-              "Choose any segment in the wheel to open the corresponding service.",
-              "হুইলের যেকোনো অংশ বেছে নিয়ে সংশ্লিষ্ট সেবায় প্রবেশ করুন।"
-            )}
-          </p>
-        </div>
-        <ConcentricServiceHub variant="hub-home" defaultCollapsed={false} />
-      </section>
-
-      <section aria-labelledby="quick-actions-heading" className="space-y-3">
-        <h2
-          id="quick-actions-heading"
-          className="text-sm font-bold text-[var(--color-heading)]"
-        >
-          {t("Quick actions", "দ্রুত সেবা")}
-        </h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
-          {quickActions.map((action) => {
-            const Icon = action.icon;
-            const isBlood = action.accent === "blood";
-
-            return (
-              <Link
-                key={action.href}
-                href={action.href}
-                className="group min-h-28 rounded-[16px] border border-[var(--border-default)] bg-[var(--surface-card)] p-4 flex flex-col justify-between gap-4 transition-colors hover:border-[var(--color-primary)] hover:bg-[var(--surface-elevated)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)]"
-              >
-                <div className="flex items-start justify-between gap-3">
-                  <span
-                    className={`w-9 h-9 rounded-[11px] flex items-center justify-center shrink-0 ${
-                      isBlood
-                        ? "bg-[#C81E3A]/10 text-[#E35A72]"
-                        : "bg-[var(--surface-tinted)] text-[var(--color-primary)]"
-                    }`}
-                  >
-                    <Icon className="w-4 h-4" aria-hidden="true" />
-                  </span>
-                  <ArrowRight className="w-4 h-4 text-[var(--color-muted)] transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-                </div>
-                <div className="space-y-0.5">
-                  <h3 className="text-sm font-bold text-[var(--color-heading)]">
-                    {action.title}
-                  </h3>
-                  <p className="text-[11px] leading-relaxed text-[var(--color-muted)]">
-                    {action.description}
+              <div className="flex items-center gap-3 min-w-0">
+                <Icon
+                  className={`w-4 h-4 shrink-0 ${
+                    entry.blood
+                      ? "text-[#BE1931] dark:text-[#FDA4AF]"
+                      : "text-[var(--color-primary)]"
+                  }`}
+                  aria-hidden="true"
+                />
+                <div className="min-w-0">
+                  <p className="text-sm font-semibold text-[var(--color-heading)] truncate">
+                    {entry.title}
+                  </p>
+                  <p className="text-xs text-[var(--color-muted)] truncate">
+                    {entry.sub}
                   </p>
                 </div>
-              </Link>
-            );
-          })}
-        </div>
-      </section>
+              </div>
+              <ArrowUpRight
+                className="w-4 h-4 text-[var(--color-muted)] group-hover:text-[var(--color-heading)] shrink-0 transition-colors"
+                aria-hidden="true"
+              />
+            </Link>
+          );
+        })}
+      </nav>
     </div>
   );
 }

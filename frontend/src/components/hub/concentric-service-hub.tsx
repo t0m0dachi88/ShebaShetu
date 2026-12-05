@@ -1,19 +1,14 @@
 "use client";
 
-import React, { Suspense, useEffect, useRef, useState } from "react";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import React, { Suspense, useState } from "react";
+import { useRouter } from "next/navigation";
 import {
   ArrowRight,
-  ChevronDown,
-  ChevronUp,
-  Compass,
-  Droplets,
+  ChevronRight,
   FileScan,
   HeartHandshake,
-  MapPin,
   MessageSquareLock,
   PackageCheck,
-  Pill,
   Search,
   ShieldCheck,
   Sparkles,
@@ -62,7 +57,7 @@ const PHARMA_SEGMENTS: HubSegmentSpec[] = [
     demoAccountId: "usr-patient-1",
     startDeg: 90,
     endDeg: 270,
-    fill: "#073B38",
+    fill: "#064E49",
   },
   {
     id: "pharma-247-search",
@@ -78,9 +73,9 @@ const PHARMA_SEGMENTS: HubSegmentSpec[] = [
     href: "/app/medicines",
     requiredRole: "patient",
     demoAccountId: "usr-patient-1",
-    startDeg: 92,
-    endDeg: 178.5,
-    fill: "#087F78",
+    startDeg: 91.5,
+    endDeg: 178.8,
+    fill: "#0B7A72",
   },
   {
     id: "pharma-live-stock",
@@ -96,9 +91,9 @@ const PHARMA_SEGMENTS: HubSegmentSpec[] = [
     href: "/app/medicines?source=all",
     requiredRole: "patient",
     demoAccountId: "usr-patient-1",
-    startDeg: 181.5,
-    endDeg: 268,
-    fill: "#066761",
+    startDeg: 181.2,
+    endDeg: 268.5,
+    fill: "#08625C",
   },
   {
     id: "pharma-ai-rx",
@@ -115,9 +110,9 @@ const PHARMA_SEGMENTS: HubSegmentSpec[] = [
     href: "/app/rx-scan",
     requiredRole: "patient",
     demoAccountId: "usr-patient-1",
-    startDeg: 92,
-    endDeg: 134,
-    fill: "#05524D",
+    startDeg: 91.5,
+    endDeg: 134.2,
+    fill: "#075650",
   },
   {
     id: "pharma-reserve",
@@ -134,9 +129,9 @@ const PHARMA_SEGMENTS: HubSegmentSpec[] = [
     href: "/app/reservations",
     requiredRole: "patient",
     demoAccountId: "usr-patient-1",
-    startDeg: 136,
-    endDeg: 178.5,
-    fill: "#0F8A82",
+    startDeg: 136.2,
+    endDeg: 178.8,
+    fill: "#0D877E",
   },
   {
     id: "pharma-nearby",
@@ -152,9 +147,9 @@ const PHARMA_SEGMENTS: HubSegmentSpec[] = [
     href: "/app/medicines?sort=distance",
     requiredRole: "patient",
     demoAccountId: "usr-patient-1",
-    startDeg: 181.5,
-    endDeg: 224,
-    fill: "#05524D",
+    startDeg: 181.2,
+    endDeg: 223.8,
+    fill: "#075650",
   },
   {
     id: "pharma-store-portal",
@@ -165,15 +160,15 @@ const PHARMA_SEGMENTS: HubSegmentSpec[] = [
     subEn: "Inventory & QR",
     subBn: "ইনভেন্টরি ও QR",
     descEn:
-      "Open Partner Pharmacy Portal for barcode/QR counter sales, register AI, and stock sync.",
+      "Open Partner Pharmacy Portal for barcode/QR counter sales, register digitization, and stock sync.",
     descBn:
       "পার্টনার ফার্মেসি পোর্টালে ইনভেন্টরি, রেজিস্টার ও কাউন্টার সেল পরিচালনা করুন।",
     href: "/pharmacy",
     requiredRole: "pharmacy",
     demoAccountId: "usr-pharma-1",
-    startDeg: 226,
-    endDeg: 268,
-    fill: "#0F8A82",
+    startDeg: 225.8,
+    endDeg: 268.5,
+    fill: "#0D877E",
   },
 ];
 
@@ -189,12 +184,12 @@ const BLOOD_SEGMENTS: HubSegmentSpec[] = [
     descEn:
       "100% free voluntary blood donor and blood bank discovery with privacy protection.",
     descBn: "সম্পূর্ণ বিনামূল্যে স্বেচ্ছাসেবী রক্তদাতা ও ব্লাড ব্যাংক সমন্বয় সেবা।",
-    href: "/app/blood?tab=discovery",
+    href: "/app/blood",
     requiredRole: "patient",
     demoAccountId: "usr-patient-1",
     startDeg: -90,
     endDeg: 90,
-    fill: "#430E18",
+    fill: "#4C0F1C",
   },
   {
     id: "blood-dual-group",
@@ -207,12 +202,12 @@ const BLOOD_SEGMENTS: HubSegmentSpec[] = [
     descEn:
       "Search consenting voluntary donors and participating blood banks in parallel.",
     descBn: "রক্তদাতা ও ব্লাড ব্যাংক—উভয় উৎসে একসাথে অনুসন্ধান করুন।",
-    href: "/app/blood?tab=discovery",
+    href: "/app/blood/find",
     requiredRole: "patient",
     demoAccountId: "usr-patient-1",
-    startDeg: -88,
-    endDeg: -1.5,
-    fill: "#B01B34",
+    startDeg: -88.5,
+    endDeg: -1.2,
+    fill: "#A6172D",
   },
   {
     id: "blood-donor-match",
@@ -225,12 +220,12 @@ const BLOOD_SEGMENTS: HubSegmentSpec[] = [
     descEn:
       "Match nearby donors with approximate area privacy and verified donation records.",
     descBn: "আনুমানিক এলাকা ও যাচাইকৃত রক্তদান ইতিহাসের ভিত্তিতে ম্যাচিং।",
-    href: "/app/blood?tab=discovery",
+    href: "/app/blood/find?source=donors",
     requiredRole: "patient",
     demoAccountId: "usr-patient-1",
-    startDeg: 1.5,
-    endDeg: 88,
-    fill: "#96162B",
+    startDeg: 1.2,
+    endDeg: 88.5,
+    fill: "#8C1427",
   },
   {
     id: "blood-urgent-req",
@@ -243,12 +238,12 @@ const BLOOD_SEGMENTS: HubSegmentSpec[] = [
     descEn:
       "Broadcast structured blood requests with hospital verification badges.",
     descBn: "হাসপাতাল যাচাইসহ জরুরি রক্তের রিকোয়েস্ট পাঠান।",
-    href: "/app/blood?tab=discovery",
+    href: "/app/blood/request",
     requiredRole: "patient",
     demoAccountId: "usr-patient-1",
-    startDeg: -88,
-    endDeg: -46,
-    fill: "#7D1324",
+    startDeg: -88.5,
+    endDeg: -45.8,
+    fill: "#751121",
   },
   {
     id: "blood-4mo-safe",
@@ -262,12 +257,12 @@ const BLOOD_SEGMENTS: HubSegmentSpec[] = [
       "Protects donor health by enforcing a 4-month (120-day) recovery window between donations.",
     descBn:
       "রক্তদাতার স্বাস্থ্য সুরক্ষায় ১২০ দিনের বিরতি স্বয়ংক্রিয়ভাবে নিশ্চিত করে।",
-    href: "/app/blood?tab=safety",
+    href: "/app/blood/safety?view=tracker",
     requiredRole: "patient",
     demoAccountId: "usr-patient-1",
-    startDeg: -44,
-    endDeg: -1.5,
-    fill: "#C81E3A",
+    startDeg: -43.8,
+    endDeg: -1.2,
+    fill: "#BE1931",
   },
   {
     id: "blood-private-chat",
@@ -280,12 +275,12 @@ const BLOOD_SEGMENTS: HubSegmentSpec[] = [
     descEn:
       "Coordinate privately with phone numbers hidden until mutual explicit consent.",
     descBn: "উভয় পক্ষের সম্মতি ছাড়া ফোন নম্বর গোপন রেখে নিরাপদ চ্যাট।",
-    href: "/app/blood?tab=connect",
+    href: "/app/blood/chat",
     requiredRole: "patient",
     demoAccountId: "usr-patient-1",
-    startDeg: 1.5,
-    endDeg: 44,
-    fill: "#7D1324",
+    startDeg: 1.2,
+    endDeg: 43.8,
+    fill: "#751121",
   },
   {
     id: "blood-req-track",
@@ -298,16 +293,15 @@ const BLOOD_SEGMENTS: HubSegmentSpec[] = [
     descEn:
       "Follow every emergency blood request from submission to hospital-confirmed fulfillment.",
     descBn: "আবেদন থেকে হাসপাতাল নিশ্চিতকরণ পর্যন্ত ৫টি ধাপ অনুসরণ করুন।",
-    href: "/app/blood?tab=connect",
+    href: "/app/blood/request",
     requiredRole: "patient",
     demoAccountId: "usr-patient-1",
-    startDeg: 46,
-    endDeg: 88,
-    fill: "#C81E3A",
+    startDeg: 45.8,
+    endDeg: 88.5,
+    fill: "#BE1931",
   },
 ];
 
-/* Polar geometry helpers (0 deg = positive X right, 90 deg = positive Y down) */
 function polar(cx: number, cy: number, r: number, deg: number) {
   const rad = (deg * Math.PI) / 180;
   return {
@@ -352,199 +346,131 @@ function describeAnnularWedge(
   ].join(" ");
 }
 
-const MOBILE_QUICK_ACTIONS = [
+const MOBILE_DIRECTORY = [
   {
     id: "m-pharma",
-    labelEn: "Pharma Search",
+    labelEn: "Medicine Search",
     labelBn: "ওষুধ খুঁজুন",
-    subEn: "Digital & manual stock",
     href: "/app/medicines",
     role: "patient" as const,
     accountId: "usr-patient-1",
     icon: Search,
-    accent: "teal" as const,
+    domain: "pharma" as const,
   },
   {
     id: "m-rx",
     labelEn: "Upload Prescription",
     labelBn: "প্রেসক্রিপশন আপলোড",
-    subEn: "Photo & handwriting assist",
     href: "/app/rx-scan",
     role: "patient" as const,
     accountId: "usr-patient-1",
     icon: FileScan,
-    accent: "teal" as const,
+    domain: "pharma" as const,
   },
   {
     id: "m-pickups",
-    labelEn: "My Pickups",
+    labelEn: "Reservations & Pickups",
     labelBn: "রিজার্ভেশন ট্র্যাক",
-    subEn: "5-step counter status",
     href: "/app/reservations",
     role: "patient" as const,
     accountId: "usr-patient-1",
     icon: PackageCheck,
-    accent: "teal" as const,
+    domain: "pharma" as const,
   },
   {
     id: "m-store",
-    labelEn: "Store Portal",
+    labelEn: "Partner Pharmacy Portal",
     labelBn: "ফার্মেসি পোর্টাল",
-    subEn: "Inventory & QR sales",
     href: "/pharmacy",
     role: "pharmacy" as const,
     accountId: "usr-pharma-1",
     icon: Store,
-    accent: "teal" as const,
+    domain: "pharma" as const,
   },
   {
     id: "m-blood",
-    labelEn: "Blood Discovery",
-    labelBn: "রক্ত অনুসন্ধান",
-    subEn: "Donors & blood banks",
-    href: "/app/blood?tab=discovery",
+    labelEn: "Blood Network Hub",
+    labelBn: "ব্লাড হাব",
+    href: "/app/blood",
     role: "patient" as const,
     accountId: "usr-patient-1",
     icon: HeartHandshake,
-    accent: "blood" as const,
+    domain: "blood" as const,
   },
   {
     id: "m-safety",
-    labelEn: "4-Mo Donor Safety",
-    labelBn: "৪-মাস সুরক্ষা",
-    subEn: "120-day health tracker",
-    href: "/app/blood?tab=safety",
+    labelEn: "Donor & 120-Day Safety",
+    labelBn: "১২০-দিন দাতা সুরক্ষা",
+    href: "/app/blood/safety",
     role: "patient" as const,
     accountId: "usr-patient-1",
     icon: ShieldCheck,
-    accent: "blood" as const,
+    domain: "blood" as const,
   },
   {
     id: "m-chat",
-    labelEn: "Private Connect",
+    labelEn: "Private Connect Chat",
     labelBn: "প্রাইভেট চ্যাট",
-    subEn: "Consent-based chat",
-    href: "/app/blood?tab=connect",
+    href: "/app/blood/chat",
     role: "patient" as const,
     accountId: "usr-patient-1",
     icon: MessageSquareLock,
-    accent: "blood" as const,
+    domain: "blood" as const,
   },
   {
     id: "m-future",
-    labelEn: "Future Plans",
+    labelEn: "Roadmap & Planned Modules",
     labelBn: "ভবিষ্যৎ পরিকল্পনা",
-    subEn: "Delivery & In-App Pay",
     href: "/app/future-plans",
     role: "patient" as const,
     accountId: "usr-patient-1",
     icon: Sparkles,
-    accent: "rescue" as const,
+    domain: "pharma" as const,
   },
   {
     id: "m-profile",
-    labelEn: "My Profile",
-    labelBn: "আমার প্রোফাইল",
-    subEn: "Account & saved areas",
+    labelEn: "Account & Saved Area",
+    labelBn: "প্রোফাইল",
     href: "/app/profile",
     role: "patient" as const,
     accountId: "usr-patient-1",
     icon: UserRound,
-    accent: "teal" as const,
+    domain: "pharma" as const,
   },
 ];
 
 function ConcentricServiceHubInner({
   className,
   variant = "landing",
-  defaultCollapsed = false,
+  onNavigate,
 }: {
   className?: string;
-  variant?: "landing" | "hub-home" | "app-nav";
+  variant?: "landing" | "hub-home" | "app-nav" | "modal";
   defaultCollapsed?: boolean;
+  onNavigate?: () => void;
 }) {
   const router = useRouter();
-  const pathname = usePathname();
-  const searchParams = useSearchParams();
   const { user, loginAsAccount } = useAuth();
   const { t } = useLanguage();
 
   const [activeSeg, setActiveSeg] = useState<HubSegmentSpec | null>(null);
-  const [collapsed, setCollapsed] = useState(
-    variant === "app-nav" || variant === "hub-home" ? defaultCollapsed : false
-  );
-  const manualOpenScrollYRef = useRef<number | null>(null);
 
-  const searchKey = searchParams?.toString() ?? "";
+  const cxL = 456;
+  const cxR = 624;
+  const cy = 246;
 
-  /* Auto-collapse on route or tab change when used as app-nav on subpages */
-  useEffect(() => {
-    if (variant === "landing") {
-      setCollapsed(false);
-      return;
-    }
-    if (variant === "app-nav") {
-      manualOpenScrollYRef.current = null;
-      setCollapsed(true);
-    }
-  }, [pathname, searchKey, variant]);
-
-  /* Auto-collapse once user scrolls down past the wheel in app-nav */
-  useEffect(() => {
-    if (variant !== "app-nav" || collapsed) return;
-    const onScroll = () => {
-      const y = window.scrollY;
-      if (manualOpenScrollYRef.current !== null) {
-        if (y - manualOpenScrollYRef.current > 280) {
-          manualOpenScrollYRef.current = null;
-          setCollapsed(true);
-        }
-        return;
-      }
-      if (y > 320) {
-        setCollapsed(true);
-      }
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, [variant, collapsed]);
-
-  /* Generous 24px buffer between inner semi-disks and central Dhaka Map phone frame */
-  const cxL = 450;
-  const cxR = 630;
-  const cy = 250;
-
-  const rInner = 86;
-  const rMidIn = 91;
-  const rMidOut = 156;
-  const rOuterIn = 161;
-  const rOuterOut = 252;
+  const rInner = 84;
+  const rMidIn = 88;
+  const rMidOut = 154;
+  const rOuterIn = 158;
+  const rOuterOut = 242;
 
   const navigateSegment = (seg: HubSegmentSpec) => {
     if (!user || user.role !== seg.requiredRole) {
       loginAsAccount(seg.demoAccountId);
     }
-
-    if (variant === "app-nav") {
-      manualOpenScrollYRef.current = null;
-      setCollapsed(true);
-    }
-
-    const isSameMedicinesPage =
-      variant === "app-nav" &&
-      pathname === "/app/medicines" &&
-      (seg.href === "/app/medicines" || seg.href.startsWith("/app/medicines?"));
-
+    onNavigate?.();
     router.push(seg.href);
-
-    if (isSameMedicinesPage) {
-      window.requestAnimationFrame(() => {
-        const target = document.getElementById("medicine-search-workspace");
-        if (target) {
-          target.scrollIntoView({ behavior: "smooth", block: "start" });
-        }
-      });
-    }
   };
 
   const renderWedge = (seg: HubSegmentSpec) => {
@@ -557,7 +483,7 @@ function ConcentricServiceHubInner({
 
     if (seg.ring === "inner") {
       d = describeSemidisk(cx, cy, rInner, seg.startDeg, seg.endDeg);
-      labelPos = polar(cx, cy, 46, isBlood ? 0 : 180);
+      labelPos = polar(cx, cy, 45, isBlood ? 0 : 180);
     } else if (seg.ring === "middle") {
       d = describeAnnularWedge(
         cx,
@@ -580,13 +506,7 @@ function ConcentricServiceHubInner({
       labelPos = polar(cx, cy, (rOuterIn + rOuterOut) / 2, midDeg);
     }
 
-    const strokeColor =
-      seg.ring === "inner"
-        ? isBlood
-          ? "rgba(251, 113, 133, 0.45)"
-          : "rgba(20, 184, 166, 0.45)"
-        : "rgba(255, 255, 255, 0.14)";
-
+    const isHovered = activeSeg?.id === seg.id;
     const title = t(seg.titleEn, seg.titleBn);
     const sub = t(seg.subEn, seg.subBn);
 
@@ -615,13 +535,13 @@ function ConcentricServiceHubInner({
             navigateSegment(seg);
           }
         }}
-        className={cn("hub-segment", isBlood && "hub-segment-blood")}
+        className="hub-segment"
       >
         <path
           d={d}
           fill={seg.fill}
-          stroke={strokeColor}
-          strokeWidth={seg.ring === "inner" ? 1.6 : 1}
+          stroke="var(--surface-card)"
+          strokeWidth={isHovered ? 2.2 : 1.5}
         />
 
         {seg.ring === "inner" ? (
@@ -629,42 +549,22 @@ function ConcentricServiceHubInner({
             transform={`translate(${labelPos.x}, ${labelPos.y})`}
             pointerEvents="none"
           >
-            {isBlood ? (
-              <path
-                d="M 0 -30 C -6 -21 -10 -16 -10 -11 A 10 10 0 1 0 10 -11 C 10 -16 6 -21 0 -30 Z"
-                fill="#FB7185"
-              />
-            ) : (
-              <g transform="translate(0, -20) rotate(-35)">
-                <rect
-                  x="-11"
-                  y="-5.5"
-                  width="22"
-                  height="11"
-                  rx="5.5"
-                  fill="#E6F6F0"
-                />
-                <path
-                  d="M 0 -5.5 L 5.5 -5.5 A 5.5 5.5 0 0 1 5.5 5.5 L 0 5.5 Z"
-                  fill="#2DD4BF"
-                />
-              </g>
-            )}
             <text
               x="0"
-              y="6"
+              y="-2"
               textAnchor="middle"
               fill="#FFFFFF"
-              fontSize="14"
-              fontWeight="800"
+              fontSize="14.5"
+              fontWeight="700"
+              letterSpacing="-0.01em"
             >
               {title}
             </text>
             <text
               x="0"
-              y="22"
+              y="14"
               textAnchor="middle"
-              fill={isBlood ? "#FECDD3" : "#CCFBF1"}
+              fill={isBlood ? "#FDA4AF" : "#99F6E4"}
               fontSize="10.5"
               fontWeight="600"
             >
@@ -688,9 +588,9 @@ function ConcentricServiceHubInner({
             </text>
             <text
               x="0"
-              y="12"
+              y="11.5"
               textAnchor="middle"
-              fill="rgba(255, 255, 255, 0.84)"
+              fill="rgba(255, 255, 255, 0.82)"
               fontSize="9.5"
               fontWeight="500"
             >
@@ -709,424 +609,278 @@ function ConcentricServiceHubInner({
         "সেবাসেতু সার্ভিস নেভিগেশন হুইল"
       )}
       className={cn(
-        "ss-glass-card rounded-[24px] p-4 sm:p-6 lg:p-7",
-        variant === "app-nav" && "rounded-[20px] p-3.5 sm:p-5",
+        variant === "modal"
+          ? "bg-transparent"
+          : "rounded-[12px] border border-[var(--border-default)] bg-[var(--surface-card)] overflow-hidden",
         className
       )}
     >
-      {variant === "app-nav" || variant === "hub-home" ? (
-        <div className="flex flex-wrap items-center justify-between gap-2.5">
-          <div className="flex items-center gap-2 min-w-0">
-            <span className="w-8 h-8 rounded-[10px] bg-[var(--surface-tinted)] border border-[var(--color-primary)]/30 text-[var(--color-primary)] flex items-center justify-center shrink-0">
-              <Compass className="w-4 h-4" aria-hidden="true" />
-            </span>
-            <div className="min-w-0">
-              <p className="text-xs sm:text-sm font-bold text-[var(--color-heading)] truncate">
-                {variant === "hub-home"
-                  ? t("All services", "সব সেবা")
-                  : t("ShebaSetu Navigation Wheel", "সেবাসেতু নেভিগেশন হুইল")}
-              </p>
-              <p className="text-[11px] text-[var(--color-muted)] truncate">
-                {t(
-                  "Single-click any slice to open Pharma, Upload Rx, Blood, or Store Portal",
-                  "যেকোনো অংশে একবার ক্লিক করে সরাসরি সেই মডিউলে যান"
-                )}
-              </p>
-            </div>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-1.5">
-            {variant === "app-nav" ? (
-              <button
-                type="button"
-                onClick={() => router.push("/app")}
-                className="min-h-9 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[10px] text-xs font-semibold whitespace-nowrap bg-[var(--surface-tinted)] border border-[var(--color-primary)]/35 text-[var(--color-primary)] hover:border-[var(--color-primary)] transition-colors"
-              >
-                <Compass className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                {t("Home Hub", "হোম হাব")}
-              </button>
-            ) : null}
-            {variant === "app-nav" ? (
-              <>
-                <button
-                  type="button"
-                  onClick={() => router.push("/app/future-plans")}
-                  className="min-h-9 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[10px] text-xs font-semibold whitespace-nowrap bg-[var(--surface-elevated)] border border-[#B45309]/35 text-[#B45309] dark:text-[#FBBF24] hover:border-[#B45309] transition-colors"
-                >
-                  <Sparkles className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                  {t("Future Plans", "ভবিষ্যৎ পরিকল্পনা")}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => router.push("/app/profile")}
-                  className="min-h-9 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[10px] text-xs font-semibold whitespace-nowrap bg-[var(--surface-elevated)] border border-[var(--border-strong)] text-[var(--color-heading)] hover:border-[var(--color-primary)] transition-colors"
-                >
-                  <UserRound className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                  {t("Profile", "প্রোফাইল")}
-                </button>
-              </>
-            ) : null}
-            {variant === "app-nav" || variant === "hub-home" ? (
-              <button
-                type="button"
-                aria-expanded={!collapsed}
-                onClick={() =>
-                  setCollapsed((prev) => {
-                    const next = !prev;
-                    manualOpenScrollYRef.current = next ? null : window.scrollY;
-                    return next;
-                  })
-                }
-                className="min-h-9 inline-flex items-center gap-1 px-3 py-1.5 rounded-[10px] text-xs font-semibold whitespace-nowrap bg-[var(--surface-card)] border border-[var(--border-strong)] text-[var(--color-heading)] hover:bg-[var(--surface-elevated)] transition-colors"
-              >
-                {collapsed ? (
-                  <>
-                    {variant === "hub-home"
-                      ? t("View all services", "সব সেবা খুলুন")
-                      : t("Open wheel", "হুইল খুলুন")}
-                    <ChevronDown className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                  </>
-                ) : (
-                  <>
-                    {variant === "hub-home"
-                      ? t("Hide services", "সেবা লুকান")
-                      : t("Hide wheel", "হুইল লুকান")}
-                    <ChevronUp className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                  </>
-                )}
-              </button>
-            ) : null}
-          </div>
-        </div>
-      ) : (
-        <div className="flex flex-wrap items-center justify-between gap-2 mb-2 text-center sm:text-left">
-          <p className="w-full text-center text-xs font-semibold text-[var(--color-primary)]">
-            {t(
-              "Click any segment on the left (Pharmacy) or right (Blood Network) to launch that module immediately",
-              "বাম পাশের (ফার্মেসি) বা ডান পাশের (ব্লাড নেটওয়ার্ক) যেকোনো অংশে ক্লিক করে সরাসরি সেই মডিউলে যান"
-            )}
-          </p>
-        </div>
-      )}
-
-      {!collapsed ? (
-        <div
-          className={cn(
-            (variant === "app-nav" || variant === "hub-home") &&
-              "mt-3 pt-3 border-t border-[var(--border-default)]"
+      {/* Architectural Concentric Transit Dial (Tablet & Desktop >= 640px) */}
+      <div className="hidden sm:block px-4 pt-4 pb-2 sm:px-6 sm:pt-5">
+        <svg
+          viewBox="0 0 1080 492"
+          role="group"
+          aria-label={t(
+            "Interactive ShebaSetu Pharmacy and Blood Network Dial",
+            "সেবাসেতু ফার্মেসি ও ব্লাড নেটওয়ার্ক ইন্টারেক্টিভ ডায়াল"
           )}
+          className="w-full h-auto max-h-[440px] select-none"
         >
-          {/* Desktop, Tablet & Mobile Interactive Concentric SVG Hub */}
-          <div className="w-full overflow-hidden">
-            <svg
-              viewBox="0 0 1080 500"
-              role="group"
-              aria-label={t(
-                "Interactive ShebaSetu Pharmacy and Blood Network Hub",
-                "সেবাসেতু ফার্মেসি ও ব্লাড নেটওয়ার্ক ইন্টারেক্টিভ হাব"
-              )}
-              className={cn(
-                "w-full h-auto select-none",
-                variant === "app-nav" ? "max-h-[410px]" : "max-h-[465px]"
-              )}
+          {/* Subtle Horizontal Axis Ticks */}
+          <line
+            x1="156"
+            y1="246"
+            x2="206"
+            y2="246"
+            stroke="var(--border-strong)"
+            strokeWidth="1"
+            strokeDasharray="3 3"
+          />
+          <line
+            x1="874"
+            y1="246"
+            x2="924"
+            y2="246"
+            stroke="var(--border-strong)"
+            strokeWidth="1"
+            strokeDasharray="3 3"
+          />
+
+          {/* Left Hemisphere: ShebaSetu Pharma */}
+          {PHARMA_SEGMENTS.map(renderWedge)}
+
+          {/* Right Hemisphere: ShebaSetu Blood */}
+          {BLOOD_SEGMENTS.map(renderWedge)}
+
+          {/* Precision Architectural Center Spine (Replaces Cartoon Phone Frame) */}
+          <g aria-hidden="true">
+            <rect
+              x="472"
+              y="84"
+              width="136"
+              height="324"
+              rx="18"
+              fill="var(--surface-card)"
+            />
+            <rect
+              x="480"
+              y="92"
+              width="120"
+              height="308"
+              rx="14"
+              fill="var(--surface-subtle)"
+              stroke="var(--border-strong)"
+              strokeWidth="1.25"
+            />
+
+            {/* Minimal Civic Bridge + Medical Cross Medallion */}
+            <circle
+              cx="540"
+              cy="158"
+              r="22"
+              fill="var(--surface-card)"
+              stroke="var(--border-strong)"
+              strokeWidth="1.2"
+            />
+            <path
+              d="M 540 148 V 164 M 532 156 H 548"
+              stroke="var(--color-primary)"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+            />
+            <path
+              d="M 527 170 Q 540 163 553 170"
+              fill="none"
+              stroke="#BE1931"
+              strokeWidth="2"
+              strokeLinecap="round"
+            />
+
+            {/* Coordinate Crosshair & Dual Domain Connectors */}
+            <line
+              x1="494"
+              y1="246"
+              x2="586"
+              y2="246"
+              stroke="var(--border-strong)"
+              strokeWidth="1"
+            />
+            <line
+              x1="540"
+              y1="204"
+              x2="540"
+              y2="296"
+              stroke="var(--border-strong)"
+              strokeWidth="1"
+            />
+
+            {/* Pharma Node (Left) */}
+            <circle
+              cx="516"
+              cy="246"
+              r="9"
+              fill="rgba(13, 135, 126, 0.24)"
+              className="pulse-pin"
+            />
+            <circle cx="516" cy="246" r="4.5" fill="#0D877E" />
+
+            {/* Blood Node (Right) */}
+            <circle
+              cx="564"
+              cy="246"
+              r="9"
+              fill="rgba(190, 25, 49, 0.24)"
+              className="pulse-pin"
+            />
+            <circle cx="564" cy="246" r="4.5" fill="#BE1931" />
+
+            {/* Crisp Station Label */}
+            <text
+              x="540"
+              y="338"
+              textAnchor="middle"
+              fill="var(--color-heading)"
+              fontSize="11"
+              fontWeight="700"
             >
-              {/* Subtle Decorative ECG Lifelines (<= 0.06 opacity so they never compete with labels) */}
-              <polyline
-                points="20,250 106,250 120,228 134,274 148,242 160,250 186,250"
-                fill="none"
-                stroke="#0F8A82"
-                strokeOpacity="0.06"
-                strokeWidth="1.75"
-                strokeLinecap="round"
-                strokeLinejoin="round"
+              ShebaSetu
+            </text>
+            <text
+              x="540"
+              y="354"
+              textAnchor="middle"
+              fill="var(--color-muted)"
+              fontSize="9.5"
+              fontWeight="600"
+            >
+              {t("Dhaka Corridor", "ঢাকা করিডোর")}
+            </text>
+          </g>
+        </svg>
+      </div>
+
+      {/* Single-Line Readout Footer (>= 640px) — Zero Layout Shift */}
+      <div
+        role="status"
+        aria-atomic="true"
+        className={cn(
+          "hidden sm:flex min-h-11 px-5 py-2.5 items-center justify-between gap-4 text-xs",
+          variant === "modal"
+            ? "rounded-[10px] bg-[var(--surface-subtle)]"
+            : "border-t border-[var(--border-default)] bg-[var(--surface-subtle)]"
+        )}
+      >
+        {activeSeg ? (
+          <>
+            <div className="flex items-center gap-2.5 min-w-0">
+              <span
+                className={cn(
+                  "w-2 h-2 rounded-full shrink-0",
+                  activeSeg.domain === "blood"
+                    ? "bg-[#BE1931]"
+                    : "bg-[#0B7A72]"
+                )}
+                aria-hidden="true"
               />
-              <polyline
-                points="894,250 920,250 932,242 946,274 960,228 974,250 1060,250"
-                fill="none"
-                stroke="#C81E3A"
-                strokeOpacity="0.06"
-                strokeWidth="1.75"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-
-              {/* Left Hemisphere: ShebaSetu Pharma */}
-              {PHARMA_SEGMENTS.map(renderWedge)}
-
-              {/* Right Hemisphere: ShebaSetu Blood */}
-              {BLOOD_SEGMENTS.map(renderWedge)}
-
-              {/* Centerpiece Smartphone Frame w/ Clean 8px Buffer Ring (cx = 540, x = 474..606) */}
-              <g aria-hidden="true">
-                {/* Clean protective surface buffer ring separating arcs from phone frame */}
-                <rect
-                  x="466"
-                  y="80"
-                  width="148"
-                  height="340"
-                  rx="30"
-                  fill="var(--surface-canvas)"
-                  fillOpacity="0.92"
+              <span className="font-bold text-[var(--color-heading)] whitespace-nowrap">
+                {t(activeSeg.titleEn, activeSeg.titleBn)}
+              </span>
+              <span className="text-[var(--color-muted)]" aria-hidden="true">
+                —
+              </span>
+              <span className="text-[var(--color-body)] truncate">
+                {t(activeSeg.descEn, activeSeg.descBn)}
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={() => navigateSegment(activeSeg)}
+              className="font-semibold text-[var(--color-primary)] hover:underline inline-flex items-center gap-1 whitespace-nowrap shrink-0"
+            >
+              {t("Open", "খুলুন")}
+              <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            </button>
+          </>
+        ) : (
+          <div className="w-full flex items-center justify-between gap-4 text-[var(--color-muted)]">
+            <div className="flex items-center gap-4">
+              <span className="inline-flex items-center gap-1.5 font-semibold text-[var(--color-heading)]">
+                <span
+                  className="w-2 h-2 rounded-full bg-[#0B7A72]"
+                  aria-hidden="true"
                 />
-                <rect
-                  x="474"
-                  y="88"
-                  width="132"
-                  height="324"
-                  rx="24"
-                  fill="var(--surface-card)"
-                  stroke="var(--border-strong)"
-                  strokeWidth="2.5"
+                {t("Pharma", "ফার্মেসি")}
+              </span>
+              <span className="inline-flex items-center gap-1.5 font-semibold text-[var(--color-heading)]">
+                <span
+                  className="w-2 h-2 rounded-full bg-[#BE1931]"
+                  aria-hidden="true"
                 />
-                <rect
-                  x="479"
-                  y="93"
-                  width="122"
-                  height="314"
-                  rx="20"
-                  fill="var(--surface-elevated)"
-                  stroke="var(--color-primary)"
-                  strokeOpacity="0.55"
-                  strokeWidth="1.2"
-                />
-                {/* Speaker Notch */}
-                <rect
-                  x="518"
-                  y="103"
-                  width="44"
-                  height="4.5"
-                  rx="2.25"
-                  fill="var(--border-strong)"
-                />
-
-                {/* Medical Cross Emblem */}
-                <circle
-                  cx="540"
-                  cy="154"
-                  r="22"
-                  fill="rgba(15, 138, 130, 0.16)"
-                  stroke="#0F8A82"
-                  strokeWidth="1.5"
-                />
-                <path
-                  d="M 540 144 V 164 M 530 154 H 550"
-                  stroke="#2DD4BF"
-                  strokeWidth="3.5"
-                  strokeLinecap="round"
-                />
-
-                {/* Subtle Dhaka Street Grid Lines inside Phone */}
-                <g stroke="var(--border-default)" strokeOpacity="0.72" strokeWidth="1">
-                  <line x1="484" y1="205" x2="596" y2="255" />
-                  <line x1="484" y1="275" x2="596" y2="215" />
-                  <line x1="484" y1="315" x2="596" y2="345" />
-                  <line x1="515" y1="190" x2="502" y2="355" />
-                  <line x1="568" y1="190" x2="578" y2="355" />
-                </g>
-
-                {/* Dual Service Connection Arcs */}
-                <path
-                  d="M 484 282 Q 522 312 564 268"
-                  fill="none"
-                  stroke="#14B8A6"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                />
-                <path
-                  d="M 512 288 Q 555 296 596 248"
-                  fill="none"
-                  stroke="#FB7185"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                />
-
-                {/* Pulsing Pharma Pin */}
-                <circle
-                  cx="516"
-                  cy="291"
-                  r="11"
-                  fill="rgba(20, 184, 166, 0.28)"
-                  className="pulse-pin"
-                />
-                <circle
-                  cx="516"
-                  cy="291"
-                  r="5.5"
-                  fill="#14B8A6"
-                  stroke="#FFFFFF"
-                  strokeWidth="1.6"
-                />
-
-                {/* Pulsing Blood Pin */}
-                <circle
-                  cx="565"
-                  cy="268"
-                  r="11"
-                  fill="rgba(251, 113, 133, 0.28)"
-                  className="pulse-pin"
-                />
-                <circle
-                  cx="565"
-                  cy="268"
-                  r="5.5"
-                  fill="#FB7185"
-                  stroke="#FFFFFF"
-                  strokeWidth="1.6"
-                />
-
-                {/* Bottom Map Badge */}
-                <rect
-                  x="490"
-                  y="358"
-                  width="100"
-                  height="26"
-                  rx="13"
-                  fill="var(--surface-card)"
-                  stroke="var(--border-default)"
-                  strokeWidth="1"
-                />
-                <text
-                  x="540"
-                  y="374.5"
-                  textAnchor="middle"
-                  fill="var(--color-heading)"
-                  fontSize="9.5"
-                  fontWeight="700"
-                >
-                  {t("Dhaka Demo Map", "ঢাকা ডেমো ম্যাপ")}
-                </text>
-              </g>
-            </svg>
+                {t("Blood Network", "ব্লাড নেটওয়ার্ক")}
+              </span>
+            </div>
+            <span className="tabular-nums">
+              {t("Select any segment to open", "যেকোনো অংশে ক্লিক করে খুলুন")}
+            </span>
           </div>
+        )}
+      </div>
 
-          {/* Fixed-Height Hover/Focus Preview Bar (Zero Layout Shift on Pointer Enter) */}
-          <div
-            role="status"
-            aria-atomic="true"
-            className="mt-2 min-h-12 ss-recessed rounded-[14px] px-4 py-2.5 flex items-center justify-between gap-3"
-          >
-            {activeSeg ? (
-              <>
-                <div className="flex items-center gap-2.5 min-w-0">
-                  <span
+      {/* Mobile Directory List (< 640px) — Clean Structural Hairlines, Zero Box Clutter */}
+      <ul className="sm:hidden divide-y divide-[var(--border-default)]">
+        {MOBILE_DIRECTORY.map((item) => {
+          const Icon = item.icon;
+          const isBlood = item.domain === "blood";
+          return (
+            <li key={item.id}>
+              <button
+                type="button"
+                onClick={() => {
+                  if (!user || user.role !== item.role) {
+                    loginAsAccount(item.accountId);
+                  }
+                  onNavigate?.();
+                  router.push(item.href);
+                }}
+                className="w-full min-h-12 px-4 py-3 text-left flex items-center justify-between gap-3 hover:bg-[var(--surface-elevated)] transition-colors"
+              >
+                <span className="flex items-center gap-3 min-w-0">
+                  <Icon
                     className={cn(
-                      "inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold text-white whitespace-nowrap shrink-0",
-                      activeSeg.domain === "blood"
-                        ? "bg-[#C81E3A]"
-                        : "bg-[var(--color-primary)]"
+                      "w-4 h-4 shrink-0",
+                      isBlood ? "text-[#BE1931] dark:text-[#FDA4AF]" : "text-[var(--color-primary)]"
                     )}
-                  >
-                    {activeSeg.domain === "blood" ? (
-                      <Droplets className="w-3 h-3 shrink-0" aria-hidden="true" />
-                    ) : (
-                      <Pill className="w-3 h-3 shrink-0" aria-hidden="true" />
-                    )}
-                    {t(activeSeg.titleEn, activeSeg.titleBn)}
-                  </span>
-                  <p className="text-xs sm:text-sm text-[var(--color-heading)] font-medium truncate">
-                    {t(activeSeg.descEn, activeSeg.descBn)}
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => navigateSegment(activeSeg)}
-                  className="text-xs font-bold text-[var(--color-primary)] hover:underline inline-flex items-center gap-1 whitespace-nowrap shrink-0"
-                >
-                  {t("Open module", "খুলুন")}
-                  <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                </button>
-              </>
-            ) : (
-              <div className="w-full flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--color-muted)]">
-                <span className="inline-flex items-center gap-1.5 min-w-0 truncate">
-                  <MapPin
-                    className="w-3.5 h-3.5 text-[var(--color-primary)] shrink-0"
                     aria-hidden="true"
                   />
-                  <span className="truncate">
-                    {t(
-                      "Single-click any wheel slice to open that module directly.",
-                      "যেকোনো স্লাইসে একবার ক্লিক করলেই সরাসরি সেই মডিউল খুলবে।"
-                    )}
+                  <span className="text-sm font-semibold text-[var(--color-heading)] truncate">
+                    {t(item.labelEn, item.labelBn)}
                   </span>
                 </span>
-                <span className="font-semibold text-[var(--color-heading)] whitespace-nowrap shrink-0">
-                  {t("14 interactive slices", "১৪টি মডিউল")}
-                </span>
-              </div>
-            )}
-          </div>
-
-          {/* Mobile Touch-First Quick Grid (< 640px) */}
-          <div className="sm:hidden mt-4 pt-4 border-t border-[var(--border-default)] grid grid-cols-2 gap-2">
-            {MOBILE_QUICK_ACTIONS.map((item) => {
-              const Icon = item.icon;
-              const isBlood = item.accent === "blood";
-              const isRescue = item.accent === "rescue";
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => {
-                    if (!user || user.role !== item.role) {
-                      loginAsAccount(item.accountId);
-                    }
-                    if (variant === "app-nav") {
-                      manualOpenScrollYRef.current = null;
-                      setCollapsed(true);
-                    }
-                    router.push(item.href);
-                  }}
-                  className={cn(
-                    "min-h-12 text-left rounded-[12px] border p-2.5 flex items-center gap-2.5 transition-colors",
-                    isBlood
-                      ? "border-[#C81E3A]/35 bg-[var(--surface-elevated)] hover:border-[#C81E3A]"
-                      : isRescue
-                      ? "border-[#B45309]/35 bg-[var(--surface-elevated)] hover:border-[#B45309]"
-                      : "border-[var(--border-strong)] bg-[var(--surface-elevated)] hover:border-[var(--color-primary)]"
-                  )}
-                >
-                  <span
-                    className={cn(
-                      "w-8 h-8 rounded-lg flex items-center justify-center shrink-0 text-white",
-                      isBlood
-                        ? "bg-[#C81E3A]"
-                        : isRescue
-                        ? "bg-[#B45309]"
-                        : "bg-[var(--color-primary)]"
-                    )}
-                  >
-                    <Icon className="w-4 h-4" aria-hidden="true" />
-                  </span>
-                  <span className="min-w-0">
-                    <span className="block text-xs font-bold text-[var(--color-heading)] truncate">
-                      {t(item.labelEn, item.labelBn)}
-                    </span>
-                    <span className="block text-[10px] text-[var(--color-muted)] truncate">
-                      {item.subEn}
-                    </span>
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      ) : null}
+                <ChevronRight
+                  className="w-4 h-4 text-[var(--color-muted)] shrink-0"
+                  aria-hidden="true"
+                />
+              </button>
+            </li>
+          );
+        })}
+      </ul>
     </nav>
   );
 }
 
 export function ConcentricServiceHub(props: {
   className?: string;
-  variant?: "landing" | "hub-home" | "app-nav";
+  variant?: "landing" | "hub-home" | "app-nav" | "modal";
   defaultCollapsed?: boolean;
+  onNavigate?: () => void;
 }) {
   return (
     <Suspense
       fallback={
         <div
           aria-hidden="true"
-          className="ss-glass-card rounded-[20px] h-16"
+          className="rounded-[12px] border border-[var(--border-default)] bg-[var(--surface-card)] h-64"
         />
       }
     >

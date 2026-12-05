@@ -43,12 +43,12 @@ export function ConfirmDialog({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0C2A32]/55 overscroll-contain"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 overscroll-contain"
       role="dialog"
       aria-modal="true"
       aria-labelledby="confirm-dialog-title"
     >
-      <div className="w-full max-w-md bg-white rounded-[16px] border border-[var(--border-default)] shadow-[var(--shadow-md)] p-6">
+      <div className="w-full max-w-md bg-[var(--surface-card)] rounded-[14px] border border-[var(--border-strong)] shadow-[var(--shadow-md)] p-5 sm:p-6">
         <div className="flex items-start justify-between gap-3">
           <h2
             id="confirm-dialog-title"

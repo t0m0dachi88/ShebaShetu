@@ -100,8 +100,8 @@ export default function RescuePlannedConceptPage() {
         </div>
       </div>
 
-      {/* Interactive Flowchart Walkthrough (Matches Mermaid Diagram 4) */}
-      <section className="bg-white rounded-[16px] border border-[#FDE68A] border-t-4 border-t-[#D97706] p-6 sm:p-8 shadow-[var(--shadow-sm)] space-y-6">
+      {/* Interactive Flowchart Walkthrough */}
+      <section className="bg-[var(--surface-card)] rounded-[12px] border border-[var(--border-default)] p-6 sm:p-7 space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <h2 className="text-lg sm:text-xl font-bold text-[var(--color-heading)] flex items-center gap-2">
             <Ambulance

@@ -22,9 +22,9 @@ type ButtonBaseProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
 };
 
 const sizeClasses = {
-  sm: "h-9 px-3.5 text-sm rounded-[10px]",
-  md: "h-10 px-4 text-sm rounded-[11px]",
-  lg: "h-12 px-6 text-base rounded-[12px]",
+  sm: "h-9 px-3.5 text-xs sm:text-sm rounded-[8px]",
+  md: "h-10 px-4 text-sm rounded-[9px]",
+  lg: "h-11 px-5 text-sm sm:text-base rounded-[10px]",
 };
 
 export function PrimaryButton({
@@ -37,7 +37,7 @@ export function PrimaryButton({
     <button
       type="button"
       className={cn(
-        "inline-flex items-center justify-center gap-2 font-semibold text-white bg-[var(--color-primary)] hover:bg-[var(--color-primary-hover)] active:translate-y-[0.5px] transition-[background-color,transform] duration-150 shadow-[var(--shadow-xs)] disabled:opacity-50 disabled:pointer-events-none",
+        "inline-flex items-center justify-center gap-2 font-semibold text-white bg-[var(--color-primary)] hover:bg-[var(--color-primary-hover)] active:translate-y-[0.5px] transition-[background-color,transform] duration-150 disabled:opacity-50 disabled:pointer-events-none",
         sizeClasses[size],
         className
       )}
@@ -58,7 +58,7 @@ export function SecondaryButton({
     <button
       type="button"
       className={cn(
-        "inline-flex items-center justify-center gap-2 font-semibold text-[var(--color-heading)] bg-white border border-[var(--border-strong)] hover:bg-[var(--surface-tinted)] hover:border-[var(--color-primary)]/40 active:translate-y-[0.5px] transition-[background-color,border-color,transform] duration-150 disabled:opacity-50 disabled:pointer-events-none",
+        "inline-flex items-center justify-center gap-2 font-semibold text-[var(--color-heading)] bg-[var(--surface-card)] border border-[var(--border-strong)] hover:bg-[var(--surface-elevated)] active:translate-y-[0.5px] transition-[background-color,border-color,transform] duration-150 disabled:opacity-50 disabled:pointer-events-none",
         sizeClasses[size],
         className
       )}
@@ -124,10 +124,10 @@ export function LinkButton({
 }) {
   const variantClasses =
     variant === "primary"
-      ? "text-white bg-[var(--color-primary)] hover:bg-[var(--color-primary-hover)] shadow-[var(--shadow-xs)]"
+      ? "text-white bg-[var(--color-primary)] hover:bg-[var(--color-primary-hover)]"
       : variant === "secondary"
-      ? "text-[var(--color-heading)] bg-white border border-[var(--border-strong)] hover:bg-[var(--neutral-50)] hover:border-[var(--color-heading)]/35 shadow-[var(--shadow-xs)]"
-      : "text-[var(--color-heading)] hover:bg-[var(--surface-tinted)]";
+      ? "text-[var(--color-heading)] bg-[var(--surface-card)] border border-[var(--border-strong)] hover:bg-[var(--surface-elevated)]"
+      : "text-[var(--color-heading)] hover:bg-[var(--surface-elevated)]";
 
   return (
     <Link
@@ -210,7 +210,6 @@ export function StatusBadge({
 /* -------------------------------------------------------------------------- */
 
 export function SectionHeading({
-  eyebrow,
   title,
   description,
   align = "left",
@@ -230,16 +229,11 @@ export function SectionHeading({
         className
       )}
     >
-      {eyebrow ? (
-        <p className="text-sm font-semibold text-[var(--color-primary)] mb-2">
-          {eyebrow}
-        </p>
-      ) : null}
-      <h2 className="text-2xl sm:text-3xl lg:text-[2.15rem] font-bold tracking-tight text-[var(--color-heading)] leading-[1.18]">
+      <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-[var(--color-heading)] leading-tight">
         {title}
       </h2>
       {description ? (
-        <p className="mt-3 text-base sm:text-lg text-[var(--color-body)] leading-relaxed">
+        <p className="mt-2 text-sm sm:text-base text-[var(--color-body)] leading-relaxed max-w-[68ch]">
           {description}
         </p>
       ) : null}
@@ -259,20 +253,22 @@ export function PageHeader({
   actions?: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between pb-6 border-b border-[var(--border-default)]">
-      <div className="min-w-0">
-        {badge ? <div className="mb-2.5">{badge}</div> : null}
-        <h1 className="text-2xl sm:text-3xl font-bold text-[var(--color-heading)] tracking-tight">
-          {title}
-        </h1>
+    <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between pb-5 border-b border-[var(--border-default)]">
+      <div className="min-w-0 space-y-1">
+        <div className="flex flex-wrap items-center gap-2.5">
+          <h1 className="text-xl sm:text-2xl font-bold text-[var(--color-heading)] tracking-tight">
+            {title}
+          </h1>
+          {badge ? <div className="flex flex-wrap items-center gap-1.5">{badge}</div> : null}
+        </div>
         {subtitle ? (
-          <p className="mt-1.5 text-sm sm:text-base text-[var(--color-body)] max-w-2xl">
+          <p className="text-xs sm:text-sm text-[var(--color-body)] max-w-[70ch]">
             {subtitle}
           </p>
         ) : null}
       </div>
       {actions ? (
-        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
           {actions}
         </div>
       ) : null}
@@ -302,7 +298,7 @@ export function FeatureCard({
   return (
     <div
       className={cn(
-        "flex flex-col justify-between bg-white border border-[var(--border-default)] rounded-[14px] p-6 shadow-[var(--shadow-xs)]",
+        "flex flex-col justify-between bg-[var(--surface-card)] border border-[var(--border-default)] rounded-[12px] p-5",
         className
       )}
     >
@@ -347,12 +343,12 @@ export function StatCard({
   return (
     <div
       className={cn(
-        "rounded-[14px] border p-5",
+        "rounded-[12px] border p-4 sm:p-5",
         tone === "mint"
-          ? "bg-[var(--surface-subtle)] border-[#C8E4DE]"
+          ? "bg-[var(--surface-tinted)] border-[var(--border-strong)]"
           : tone === "warning"
-          ? "bg-[#FFFBF2] border-[var(--status-warning-border)]"
-          : "bg-white border-[var(--border-default)]"
+          ? "bg-[var(--status-warning-bg)] border-[var(--status-warning-border)]"
+          : "bg-[var(--surface-card)] border-[var(--border-default)]"
       )}
     >
       <div className="flex items-center justify-between gap-3">
@@ -389,7 +385,7 @@ export function EmptyState({
   action?: React.ReactNode;
 }) {
   return (
-    <div className="rounded-[14px] border border-dashed border-[var(--border-strong)] bg-[var(--neutral-50)] px-6 py-10 text-center">
+    <div className="rounded-[12px] border border-[var(--border-default)] bg-[var(--surface-card)] px-6 py-9 text-center">
       {icon ? (
         <div className="mx-auto mb-3 w-11 h-11 rounded-full bg-[var(--surface-tinted)] text-[var(--color-primary)] flex items-center justify-center">
           {icon}
@@ -446,7 +442,7 @@ export function SearchInput({
           value={value}
           onChange={(e) => onChange(e.target.value)}
           placeholder={placeholder}
-          className="w-full h-11 pl-10 pr-10 rounded-[11px] bg-white border border-[var(--border-strong)] text-sm text-[var(--color-heading)] placeholder:text-[var(--color-muted)] focus:border-[var(--color-primary)] transition-colors"
+          className="w-full h-10 pl-10 pr-10 rounded-[9px] bg-[var(--surface-card)] border border-[var(--border-strong)] text-sm text-[var(--color-heading)] placeholder:text-[var(--color-muted)] focus:border-[var(--color-primary)] transition-colors"
         />
         {value ? (
           <button

@@ -73,3 +73,23 @@ The selected visual direction is **Theme 2: Deep Navy & Electric Cyan**.
 - Parsed all TypeScript/TSX source files with the TypeScript transpiler; no syntax diagnostics.
 - Checked the archive integrity after packaging.
 - Full Next.js production build and automated tests were not run because project dependencies are not installed in this execution environment. Run `npm ci`, `npm test` and `npm run build` locally before deployment.
+
+## Private Connect inbox update
+
+- Replaced the single large chat panel in both `/app/blood` and `/demo/blood` with a reusable inbox layout.
+- Desktop uses a conversation list on the left and the selected conversation on the right. Mobile starts with the inbox list and opens a full-screen conversation after selection.
+- Added conversation search, donor/blood-group/request context, message previews, a compact privacy-consent bar, quick replies, and a message composer.
+- Added donor-specific conversation records to the active blood request. Each donor thread has its own messages and requester phone-sharing consent, so switching chats does not mix message histories.
+- Opening Private Chat from donor discovery creates a thread if one does not already exist. Existing saved demo state without the new `conversations` property is adapted at read time from the previous single-chat fields.
+- The existing `bloodRequest.messages`, `activeDonorId`, and phone-consent fields remain synchronized to the currently selected thread for compatibility with the current hospital/demo workflows.
+- Added tests for legacy-state adaptation, thread separation, and active-thread synchronization.
+
+### Scope note
+
+The current prototype still stores one active blood request at a time. The inbox can list multiple donor-specific conversations attached to that active request. Persistent inbox history across multiple separate blood requests requires a request collection or backend conversation store and is not simulated by inventing old chats.
+
+### Validation
+
+- TypeScript/TSX transpile syntax check: 73 source files parsed with no syntax diagnostics.
+- Private Connect helper smoke tests: legacy-state adaptation, separate donor thread isolation, and active-thread synchronization passed.
+- Full `tsc`, Vitest, and Next.js build were not completed because dependency installation timed out in this environment.

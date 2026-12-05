@@ -17,17 +17,16 @@ export default function AdminLayout({
   return (
     <RoleGuard allowedRole="admin">
       <div className="min-h-screen flex flex-col bg-[var(--surface-canvas)]">
-        <header className="sticky top-0 z-40 h-15 bg-[var(--surface-card)]/95 backdrop-blur-md border-b border-[var(--border-default)]">
+        <header className="sticky top-0 z-40 h-14 bg-[var(--surface-card)] border-b border-[var(--border-default)]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2.5">
               <BrandMark href="/admin" compact />
-              <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[var(--surface-elevated)] border border-[var(--border-strong)] text-[var(--color-heading)]">
+              <span className="hidden sm:inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-semibold bg-[var(--surface-subtle)] border border-[var(--border-strong)] text-[var(--color-heading)]">
                 <ShieldCheck className="w-3 h-3 text-[var(--color-primary)]" aria-hidden="true" />
-                Platform Admin
+                Admin
               </span>
-              <span className="hidden md:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[var(--surface-elevated)] border border-[var(--border-default)] text-[var(--color-muted)]">
-                <FlaskConical className="w-3 h-3" aria-hidden="true" />
-                Demo mode
+              <span className="px-2 py-0.5 rounded text-[11px] font-semibold bg-[var(--surface-subtle)] border border-[var(--border-default)] text-[var(--color-muted)]">
+                Demo
               </span>
             </div>
 

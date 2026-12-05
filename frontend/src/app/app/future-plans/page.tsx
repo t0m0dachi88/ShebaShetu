@@ -122,34 +122,24 @@ export default function FuturePlansPage() {
 
   return (
     <div className="space-y-6">
-      {/* Header */}
-      <section className="ss-glass-card rounded-[18px] p-5 sm:p-7 space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="space-y-1.5">
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--color-primary)]">
-              <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
-              {t(
-                "Roadmap · Planned Post-Pilot Capabilities",
-                "রোডম্যাপ · ভবিষ্যৎ পরিকল্পিত সেবা"
-              )}
-            </span>
-            <h1 className="font-display text-2xl sm:text-3xl font-semibold text-[var(--color-heading)]">
-              {t("ShebaSetu Future Plans", "সেবাসেতু ভবিষ্যৎ পরিকল্পনা")}
-            </h1>
-            <p className="text-sm text-[var(--color-body)] max-w-3xl leading-relaxed">
-              {t(
-                "Our initial release stays disciplined on in-person pharmacy pickup (zero buyer fee), Upload Prescription with human confirmation, and our free 120-day protected Blood network. Below are the planned capabilities coming in future phases.",
-                "আমাদের প্রাথমিক সংস্করণটি সরাসরি ফার্মেসি সংগ্রহ, প্রেসক্রিপশন আপলোড এবং বিনামূল্যে ১২০-দিন সুরক্ষিত ব্লাড নেটওয়ার্কে কেন্দ্রীভূত। নিচে পরবর্তী ধাপগুলোর পরিকল্পিত সেবাগুলো দেওয়া হলো।"
-              )}
-            </p>
-          </div>
-
-          <LinkButton href="/app" variant="secondary" size="sm">
-            <Compass className="w-4 h-4" aria-hidden="true" />
-            {t("Back to App Home", "অ্যাপ হোমে ফিরুন")}
-          </LinkButton>
+      <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[var(--border-default)]">
+        <div className="space-y-1">
+          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[var(--color-heading)]">
+            {t("Planned Roadmap", "ভবিষ্যৎ পরিকল্পনা")}
+          </h1>
+          <p className="text-xs sm:text-sm text-[var(--color-body)] max-w-2xl">
+            {t(
+              "Capabilities planned for post-pilot phases after in-person pharmacy pickup and voluntary Blood workflows mature.",
+              "সরাসরি ফার্মেসি সংগ্রহ এবং ব্লাড সেবা পূর্ণাঙ্গ হওয়ার পরবর্তী ধাপের পরিকল্পিত সেবাসমূহ।"
+            )}
+          </p>
         </div>
-      </section>
+
+        <LinkButton href="/app" variant="secondary" size="sm">
+          <Compass className="w-4 h-4" aria-hidden="true" />
+          {t("Back to Hub", "হাবে ফিরুন")}
+        </LinkButton>
+      </div>
 
       {/* Planned Feature Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
